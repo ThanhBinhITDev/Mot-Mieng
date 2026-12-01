@@ -4,13 +4,50 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Một Miếng</title>
+  <link rel="icon" type="image/png" href="assets/img/logo/MotMieng-64.png">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
 </head>
 <body>
   <div id="site-header"></div>
 
+  <section id="homeSlider" class="carousel slide carousel-fade" data-bs-ride="carousel" aria-label="Slider sản phẩm Một Miếng">
+    <div class="carousel-indicators">
+      <button type="button" data-bs-target="#homeSlider" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+      <button type="button" data-bs-target="#homeSlider" data-bs-slide-to="1" aria-label="Slide 2"></button>
+      <button type="button" data-bs-target="#homeSlider" data-bs-slide-to="2" aria-label="Slide 3"></button>
+      <button type="button" data-bs-target="#homeSlider" data-bs-slide-to="3" aria-label="Slide 4"></button>
+      <button type="button" data-bs-target="#homeSlider" data-bs-slide-to="4" aria-label="Slide 5"></button>
+    </div>
+    <div class="carousel-inner">
+      <div class="carousel-item active" data-bs-interval="5000">
+        <img src="assets/img/givral/banner/banner-web-KEM2-1536x747.jpg" class="d-block w-100" alt="Banner bánh kem" fetchpriority="high">
+      </div>
+      <div class="carousel-item" data-bs-interval="5000">
+        <img src="assets/img/givral/news/3aa-1536x746.jpg" class="d-block w-100" alt="Bánh tươi Một Miếng" loading="lazy">
+      </div>
+      <div class="carousel-item" data-bs-interval="5000">
+        <img src="assets/img/givral/news/12-OK-1536x747.jpg" class="d-block w-100" alt="Bánh kem Một Miếng" loading="lazy">
+      </div>
+      <div class="carousel-item" data-bs-interval="5000">
+        <img src="assets/img/givral/news/4a-1536x746.jpg" class="d-block w-100" alt="Tinh hoa nghệ nhân Một Miếng" loading="lazy">
+      </div>
+      <div class="carousel-item" data-bs-interval="5000">
+        <img src="assets/img/givral/product/kem-ok2-1536x746.jpg" class="d-block w-100" alt="Bánh kem Một Miếng" loading="lazy">
+      </div>
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#homeSlider" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Trước</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#homeSlider" data-bs-slide="next">
+      <span class="carousel-control-next-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Sau</span>
+    </button>
+  </section>
+
   <main class="container py-4">
-    <!-- Nội dung trang của bạn -->
+    <!-- đây là trang nội dung mọi người viết nội dung đây  -->
   </main>
 
   <div id="site-footer"></div>

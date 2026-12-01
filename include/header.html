@@ -1,6 +1,117 @@
-<header class="border-bottom">
-  <div class="container py-3">
-    <!-- Header của bạn -->
-     <!-- chị oanh tạo cho em cái siler ảnh trượt trượt với cái navbar cho em  -->
+<header style="--bs-body-bg: #FDF5E9; background-color: #FDF5E9;">
+  <div class="container">
+    <div class="d-flex align-items-center justify-content-between py-3 gap-4">
+      <a class="navbar-brand mb-0" href="index.html">
+        <img src="assets/img/logo/MotMieng-256.png" alt="Một Miếng" style="height: 55px;">
+      </a>
+
+      <form class="flex-grow-1 mx-lg-4" role="search">
+        <div class="input-group rounded-pill overflow-hidden border border-secondary-subtle bg-white" style="height: 46px;">
+          <input class="form-control border-0 shadow-none ps-4 bg-transparent" type="search" placeholder="Bạn muốn tìm bánh gì..." aria-label="Tìm bánh">
+          <button class="btn border-0 pe-4 text-dark" type="submit" aria-label="Tìm kiếm">
+            <i class="bi bi-search"></i>
+          </button>
+        </div>
+      </form>
+
+      <div class="d-flex align-items-center gap-3 flex-shrink-0">
+        <a class="position-relative text-secondary text-decoration-none" href="#" aria-label="Giỏ hàng">
+          <i class="bi bi-cart3 fs-3 text-secondary"></i>
+          <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">0</span>
+        </a>
+        <a class="text-secondary text-decoration-none" href="#" aria-label="Tài khoản">
+          <i class="bi bi-person-circle fs-3 text-secondary"></i>
+        </a>
+        <a class="btn btn-danger rounded-pill px-4 py-2 fw-semibold d-flex align-items-center gap-2 text-nowrap" href="#">
+          <i class="bi bi-cake2"></i>
+          Đặt bánh
+        </a>
+        <a class="text-decoration-none" href="#" aria-label="Ngôn ngữ Việt Nam">
+          <span class="fs-6" aria-hidden="true">🇻🇳</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="d-flex align-items-center justify-content-between pb-3 pt-1">
+      <button class="btn border-0 p-0 fw-bold fs-5 d-flex align-items-center gap-2 text-dark text-nowrap me-4" type="button" data-bs-toggle="collapse" data-bs-target="#megaMenuPanel" aria-controls="megaMenuPanel" aria-expanded="false">
+        <i class="bi bi-list fs-3"></i>
+        Menu
+      </button>
+
+      <nav class="nav flex-nowrap overflow-x-auto align-items-center justify-content-between flex-grow-1 gap-4 fw-semibold fs-6">
+        <a class="nav-link text-nowrap text-dark text-decoration-none" href="#">New Collection</a>
+        <a class="nav-link text-nowrap text-dark text-decoration-none" href="#">Bánh Kem</a>
+        <a class="nav-link text-nowrap text-dark text-decoration-none" href="#">Bánh Bắp</a>
+        <a class="nav-link text-nowrap text-dark text-decoration-none" href="#">Cheese Cake</a>
+        <a class="nav-link text-nowrap text-dark text-decoration-none" href="#">Rau Câu</a>
+        <a class="nav-link text-nowrap text-dark text-decoration-none" href="#">Bánh Cưới</a>
+        <a class="nav-link text-nowrap text-dark text-decoration-none" href="#">Tea Break</a>
+        <a class="nav-link text-nowrap text-dark text-decoration-none" href="#">Bánh Nướng</a>
+        <i class="bi bi-chevron-right text-secondary ms-3"></i>
+      </nav>
+    </div>
+  </div>
+
+  <div class="collapse w-100 text-white py-5" id="megaMenuPanel" style="background-image: url('assets/img/givral/svg/bg-noti.svg'); background-size: cover; background-position: center; background-repeat: no-repeat;">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-3 border-end border-white border-opacity-50">
+          <nav class="nav flex-column gap-3 fw-bold text-uppercase">
+            <a class="nav-link text-white text-decoration-none" href="#">GIỚI THIỆU</a>
+            <a class="nav-link text-white text-decoration-none" href="#">SẢN PHẨM</a>
+            <a class="nav-link text-white text-decoration-none" href="#">TIN TỨC</a>
+            <a class="nav-link text-white text-decoration-none" href="#">HỆ THỐNG CỬA HÀNG</a>
+            <a class="nav-link text-white text-decoration-none" href="#">LIÊN HỆ</a>
+          </nav>
+        </div>
+
+        <div class="col-lg-6 ps-lg-5">
+          <div class="row">
+            <div class="col-6">
+              <h6 class="fw-bold text-uppercase mb-3 d-flex align-items-center gap-2">
+                <i class="bi bi-cake2 fs-5"></i>
+                SẢN PHẨM NỔI BẬT
+              </h6>
+              <div class="d-flex flex-column gap-2 text-white">
+                <a class="text-white text-decoration-none" href="#">Bánh Kem</a>
+                <a class="text-white text-decoration-none" href="#">Bánh Kem Phô Mai Dubai</a>
+                <a class="text-white text-decoration-none" href="#">Bánh Bắp</a>
+                <a class="text-white text-decoration-none" href="#">Bánh Nướng</a>
+              </div>
+            </div>
+            <div class="col-6">
+              <h6 class="fw-bold text-uppercase mb-3 d-flex align-items-center gap-2">
+                <i class="bi bi-cake2 fs-5"></i>
+                SẢN PHẨM NỔI BẬT
+              </h6>
+              <div class="d-flex flex-column gap-2 text-white">
+                <a class="text-white text-decoration-none" href="#">Bánh Bắp</a>
+                <a class="text-white text-decoration-none" href="#">Bánh Nướng</a>
+                <a class="text-white text-decoration-none" href="#">Givral Gelato</a>
+                <a class="text-white text-decoration-none" href="#">Kem Tràng Tiền</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-3 d-flex flex-column justify-content-end align-items-lg-end">
+          <p class="small mb-2">Liên hệ với chúng tôi</p>
+          <div class="d-flex gap-2">
+            <a class="btn btn-light btn-sm rounded-circle d-flex align-items-center justify-content-center" style="width: 32px; height: 32px; color: #C4122F;" href="#" aria-label="Facebook">
+              <i class="bi bi-facebook"></i>
+            </a>
+            <a class="btn btn-light btn-sm rounded-circle d-flex align-items-center justify-content-center" style="width: 32px; height: 32px; color: #C4122F;" href="#" aria-label="YouTube">
+              <i class="bi bi-youtube"></i>
+            </a>
+            <a class="btn btn-light btn-sm rounded-circle d-flex align-items-center justify-content-center" style="width: 32px; height: 32px; color: #C4122F;" href="#" aria-label="TikTok">
+              <i class="bi bi-tiktok"></i>
+            </a>
+            <a class="btn btn-light btn-sm rounded-circle d-flex align-items-center justify-content-center" style="width: 32px; height: 32px; color: #C4122F;" href="#" aria-label="Instagram">
+              <i class="bi bi-instagram"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 </header>
