@@ -66,22 +66,29 @@
         Menu
       </button>
 
-      <!-- Thanh danh mục sản phẩm (hỗ trợ cuộn ngang trên màn hình nhỏ) -->
-      <nav class="nav flex-nowrap overflow-x-auto align-items-center justify-content-between flex-grow-1 gap-4 fw-semibold fs-6">
-        <a class="nav-link text-nowrap text-dark text-decoration-none" href="pages/san-pham/san-pham-new-collection.html">New Collection</a>
-        <a class="nav-link text-nowrap text-dark text-decoration-none" href="pages/san-pham/san-pham-banh-kem.html">Bánh Kem</a>
-        <a class="nav-link text-nowrap text-dark text-decoration-none" href="pages/san-pham/san-pham-banh-bap.html">Bánh Bắp</a>
-        <a class="nav-link text-nowrap text-dark text-decoration-none" href="pages/san-pham/san-pham-cheese-cake.html">Cheese Cake</a>
-        <a class="nav-link text-nowrap text-dark text-decoration-none" href="pages/san-pham/san-pham-rau-cau.html">Rau Câu</a>
-        <a class="nav-link text-nowrap text-dark text-decoration-none" href="pages/san-pham/san-pham-banh-cuoi.html">Bánh Cưới</a>
-        <a class="nav-link text-nowrap text-dark text-decoration-none" href="pages/san-pham/san-pham-tea-break.html">Tea Break</a>
-        <a class="nav-link text-nowrap text-dark text-decoration-none" href="pages/san-pham/san-pham-banh-nuong.html">Bánh Nướng</a>
-        <a class="nav-link text-nowrap text-dark text-decoration-none" href="pages/san-pham/san-pham-gateaux.html">Gateaux</a>
-        <a class="nav-link text-nowrap text-dark text-decoration-none" href="pages/san-pham/san-pham-muffin.html">Muffin</a>
-        <a class="nav-link text-nowrap text-dark text-decoration-none" href="pages/san-pham/san-pham-cookies.html">Cookies</a>
-        <a class="nav-link text-nowrap text-dark text-decoration-none" href="pages/san-pham/san-pham-kem.html">Kem</a>
-        <i class="bi bi-chevron-right text-secondary ms-3"></i>
-      </nav>
+      <!-- Thanh danh mục sản phẩm: ẩn thanh cuộn ngang, dùng 2 nút mũi tên để cuộn (xử lý trong main.js) -->
+      <div class="d-flex align-items-center flex-grow-1 gap-2 overflow-hidden">
+        <button class="btn border-0 p-0 text-secondary" type="button" data-category-scroll="-1" aria-label="Cuộn danh mục sang trái">
+          <i class="bi bi-chevron-left fs-5"></i>
+        </button>
+        <nav class="nav flex-nowrap overflow-hidden align-items-center gap-4 fw-semibold fs-6 flex-grow-1" id="categoryMenu" aria-label="Danh mục sản phẩm">
+          <a class="nav-link text-nowrap text-dark text-decoration-none" href="pages/san-pham/san-pham-new-collection.html">New Collection</a>
+          <a class="nav-link text-nowrap text-dark text-decoration-none" href="pages/san-pham/san-pham-banh-kem.html">Bánh Kem</a>
+          <a class="nav-link text-nowrap text-dark text-decoration-none" href="pages/san-pham/san-pham-banh-bap.html">Bánh Bắp</a>
+          <a class="nav-link text-nowrap text-dark text-decoration-none" href="pages/san-pham/san-pham-cheese-cake.html">Cheese Cake</a>
+          <a class="nav-link text-nowrap text-dark text-decoration-none" href="pages/san-pham/san-pham-rau-cau.html">Rau Câu</a>
+          <a class="nav-link text-nowrap text-dark text-decoration-none" href="pages/san-pham/san-pham-banh-cuoi.html">Bánh Cưới</a>
+          <a class="nav-link text-nowrap text-dark text-decoration-none" href="pages/san-pham/san-pham-tea-break.html">Tea Break</a>
+          <a class="nav-link text-nowrap text-dark text-decoration-none" href="pages/san-pham/san-pham-banh-nuong.html">Bánh Nướng</a>
+          <a class="nav-link text-nowrap text-dark text-decoration-none" href="pages/san-pham/san-pham-gateaux.html">Gateaux</a>
+          <a class="nav-link text-nowrap text-dark text-decoration-none" href="pages/san-pham/san-pham-muffin.html">Muffin</a>
+          <a class="nav-link text-nowrap text-dark text-decoration-none" href="pages/san-pham/san-pham-cookies.html">Cookies</a>
+          <a class="nav-link text-nowrap text-dark text-decoration-none" href="pages/san-pham/san-pham-kem.html">Kem</a>
+        </nav>
+        <button class="btn border-0 p-0 text-secondary" type="button" data-category-scroll="1" aria-label="Cuộn danh mục sang phải">
+          <i class="bi bi-chevron-right fs-5"></i>
+        </button>
+      </div>
     </div>
   </div>
 

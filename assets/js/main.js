@@ -68,6 +68,38 @@ function normalizePartialPaths(container) {
 }
 
 /**
+ * Cuộn ngang thanh danh mục sản phẩm trên header bằng 2 nút mũi tên.
+ * Thanh danh mục ẩn thanh cuộn (overflow-hidden) và được cuộn bằng scrollBy.
+ * Nút mũi tên tự mờ/khóa khi danh mục đã ở đầu hoặc cuối.
+ */
+function initCategoryMenuScroll(container) {
+  const menu = container.querySelector("#categoryMenu");
+  const buttons = container.querySelectorAll("[data-category-scroll]");
+  if (!menu || !buttons.length) return;
+
+  const updateButtons = () => {
+    const maxScroll = menu.scrollWidth - menu.clientWidth;
+    buttons.forEach((button) => {
+      const direction = Number(button.dataset.categoryScroll);
+      const atEdge = direction < 0 ? menu.scrollLeft <= 0 : menu.scrollLeft >= maxScroll - 1;
+      button.disabled = atEdge;
+      button.classList.toggle("opacity-25", atEdge);
+    });
+  };
+
+  buttons.forEach((button) => {
+    button.addEventListener("click", () => {
+      const distance = Number(button.dataset.categoryScroll) * 240;
+      menu.scrollBy({ left: distance, behavior: "smooth" });
+    });
+  });
+
+  menu.addEventListener("scroll", updateButtons);
+  window.addEventListener("resize", updateButtons);
+  updateButtons();
+}
+
+/**
  * Nạp một partial HTML vào selector đích.
  * @param {string} selector - CSS selector của thẻ chứa (vd: "#site-header").
  * @param {string} partialPath - Đường dẫn partial tính từ gốc (vd: "include/header.html").
@@ -81,6 +113,7 @@ async function loadPartial(selector, partialPath) {
 
   target.innerHTML = await response.text();
   normalizePartialPaths(target);
+  initCategoryMenuScroll(target);
 }
 
 // Khởi chạy sau khi DOM đã sẵn sàng; yêu cầu nạp Bootstrap JS trước file này.

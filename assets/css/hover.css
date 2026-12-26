@@ -57,16 +57,16 @@
 }
 
 /* Nút đỏ thương hiệu đang tô nền bằng inline style (vd "Xem chi tiết", "Mua Ngay"):
-   đổi sang đỏ đậm hơn khi hover */
+   đổi sang đỏ nhạt hơn khi hover */
 .btn[style*="#C5001D"]:hover {
-  background-color: #9E0017 !important;
-  border-color: #9E0017 !important;
+  background-color: #D62844 !important;
+  border-color: #D62844 !important;
 }
 
-/* Nút "Đặt bánh" trên header (btn-danger): đổi sang đỏ đậm hơn khi hover */
+/* Nút "Đặt bánh" trên header (btn-danger): đổi sang đỏ nhạt hơn khi hover */
 .btn.btn-danger:hover {
-  background-color: #9E0017 !important;
-  border-color: #9E0017 !important;
+  background-color: #D62844 !important;
+  border-color: #D62844 !important;
   color: #fff !important;
 }
 
@@ -79,8 +79,8 @@
 }
 
 .btn[data-bs-toggle="tab"].active:hover {
-  background-color: #9E0017 !important;
-  border-color: #9E0017 !important;
+  background-color: #D62844 !important;
+  border-color: #D62844 !important;
   color: #fff !important;
 }
 
