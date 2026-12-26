@@ -12,25 +12,152 @@
 
   <!--
     Trang: Tuyển dụng (pages/thong-tin/tuyen-dung.html)
+    Bố cục: Header -> Tiêu đề + breadcrumb -> Bộ lọc vị trí + số lượng kết quả
+            -> Lưới thẻ vị trí tuyển dụng -> Banner gửi hồ sơ -> Footer.
+    Bộ lọc chỉ là form tĩnh (minh họa), dữ liệu vị trí là HTML tĩnh.
     Header và footer được nạp tự động từ include/ qua assets/js/main.js.
   -->
   <div id="site-header"></div>
 
   <main>
-    <section class="container py-5">
-      <nav aria-label="breadcrumb">
-        <ol class="breadcrumb">
-          <li class="breadcrumb-item"><a href="../../index.html" class="text-decoration-none" style="color: #C5001D;">Trang chủ</a></li>
-          <li class="breadcrumb-item active" aria-current="page">Tuyển dụng</li>
-        </ol>
-      </nav>
-      <h1 class="fw-bold mb-3" style="font-family: Georgia, serif;">Tuyển dụng</h1>
-      <p class="text-secondary mb-0">Nội dung trang đang cập nhật.</p>
+
+    <!-- Tiêu đề trang và breadcrumb -->
+    <section class="pt-4 pb-4" style="background-color: #FFFBF0; background-image: url('../../assets/img/givral/svg/slc-grid.svg');">
+      <div class="container">
+        <h1 class="fw-bold mb-2" style="font-family: Georgia, serif;">Tuyển Dụng</h1>
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb mb-0">
+            <li class="breadcrumb-item"><a href="../../index.html" class="text-decoration-none" style="color: #C5001D;">Trang chủ</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Tuyển dụng</li>
+          </ol>
+        </nav>
+      </div>
     </section>
+
+    <!--
+      Bộ lọc vị trí và dòng đếm kết quả
+      Form lọc nằm cùng hàng trên desktop (d-flex align-items-end), xếp dọc trên mobile.
+    -->
+    <section class="py-4">
+      <div class="container">
+
+        <form class="bg-white border rounded-4 p-3 p-lg-4 shadow-sm mb-4">
+          <div class="row g-3 align-items-end">
+
+            <div class="col-md-4">
+              <label for="jobRegion" class="form-label small fw-semibold">Theo khu vực</label>
+              <select class="form-select" id="jobRegion">
+                <option value="hcm" selected>Hồ Chí Minh</option>
+              </select>
+            </div>
+
+            <div class="col-md-4">
+              <label for="jobPosition" class="form-label small fw-semibold">Vị trí</label>
+              <select class="form-select" id="jobPosition">
+                <option value="" selected>Tất cả vị trí</option>
+                <option value="tho-lam-banh">Thợ làm bánh</option>
+                <option value="nhan-vien-ban-hang">Nhân viên bán hàng</option>
+              </select>
+            </div>
+
+            <div class="col-md-4">
+              <button type="submit" class="btn w-100 text-white fw-semibold" style="background-color: #C5001D;">
+                <i class="bi bi-search me-1"></i>Tìm kiếm
+              </button>
+            </div>
+
+          </div>
+        </form>
+
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+          <span class="text-secondary small">1-2 của 2 vị trí</span>
+          <div class="btn-group" role="group" aria-label="Phân trang tuyển dụng">
+            <button type="button" class="btn btn-outline-secondary btn-sm disabled" aria-label="Trang trước"><i class="bi bi-chevron-left"></i></button>
+            <button type="button" class="btn btn-outline-secondary btn-sm disabled" aria-label="Trang sau"><i class="bi bi-chevron-right"></i></button>
+          </div>
+        </div>
+
+        <!-- Danh sách vị trí: 1 cột mobile, 2 cột tablet, 3 cột desktop -->
+        <div class="row g-4">
+
+          <div class="col-md-6 col-lg-4">
+            <div class="card h-100 border-0 shadow-sm">
+              <div class="card-body p-4 d-flex flex-column">
+                <h2 class="h6 fw-bold text-uppercase mb-3">
+                  <a href="lien-he.html" class="text-decoration-none text-dark">Tuyển dụng Thợ bánh, Phụ bánh và Hỗ trợ</a>
+                </h2>
+                <div class="d-flex flex-wrap align-items-center gap-3 small mt-auto">
+                  <span class="d-flex align-items-center gap-1 text-secondary">
+                    <i class="bi bi-geo-alt" style="color: #C5001D;"></i>Hồ Chí Minh
+                  </span>
+                  <span class="badge rounded-pill" style="background-color: #FFF1F1; color: #C5001D;">Đã hết thời hạn</span>
+                </div>
+                <a href="lien-he.html" class="btn btn-sm btn-outline-danger rounded-pill mt-3 align-self-start">
+                  Liên hệ ứng tuyển <i class="bi bi-arrow-right ms-1"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <div class="card h-100 border-0 shadow-sm">
+              <div class="card-body p-4 d-flex flex-column">
+                <h2 class="h6 fw-bold text-uppercase mb-3">
+                  <a href="lien-he.html" class="text-decoration-none text-dark">Tuyển dụng Nhân viên bán hàng</a>
+                </h2>
+                <div class="d-flex flex-wrap align-items-center gap-3 small mt-auto">
+                  <span class="d-flex align-items-center gap-1 text-secondary">
+                    <i class="bi bi-geo-alt" style="color: #C5001D;"></i>Hồ Chí Minh
+                  </span>
+                  <span class="badge rounded-pill" style="background-color: #FFF1F1; color: #C5001D;">Đã hết thời hạn</span>
+                </div>
+                <a href="lien-he.html" class="btn btn-sm btn-outline-danger rounded-pill mt-3 align-self-start">
+                  Liên hệ ứng tuyển <i class="bi bi-arrow-right ms-1"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Banner gửi hồ sơ ứng tuyển -->
+    <section class="pb-4 pb-lg-5">
+      <div class="container">
+        <div class="rounded-4 p-4 p-lg-5 text-white position-relative overflow-hidden" style="background-color: #C5001D;">
+          <div class="row align-items-center g-4">
+            <div class="col-lg-8">
+              <h2 class="fw-bold mb-2" style="font-family: Georgia, serif;">Bạn muốn gia nhập đội ngũ Một Miếng?</h2>
+              <p class="mb-0 opacity-75">
+                Gửi hồ sơ của bạn đến chúng tôi qua email <strong class="text-white">info@saigongivral.com</strong> hoặc điền vào
+                biểu mẫu liên hệ – bộ phận nhân sự sẽ phản hồi trong thời gian sớm nhất.
+              </p>
+            </div>
+            <div class="col-lg-4 d-flex flex-column flex-sm-row flex-lg-column gap-2 justify-content-lg-end">
+              <a href="lien-he.html" class="btn btn-light rounded-pill fw-semibold px-4" style="color: #C5001D;">
+                <i class="bi bi-envelope me-2"></i>Gửi hồ sơ ứng tuyển
+              </a>
+              <a href="mailto:info@saigongivral.com" class="btn btn-outline-light rounded-pill fw-semibold px-4">
+                info@saigongivral.com
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <div id="site-footer"></div>
 
+  <!--
+    Thứ tự nạp script bắt buộc:
+      1. Popper.js (phụ thuộc của Bootstrap cho dropdown/tooltip).
+      2. Bootstrap 5.3.9 JS (xử lý collapse Mega Menu).
+      3. assets/js/main.js (nạp header/footer và chuẩn hóa đường dẫn).
+  -->
   <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.min.js" integrity="sha384-89aa4glufciPv46aKltztWQEmk+Tu9W2RhzXr6VcnUUEub7F8+06RcL2RYLCOHUq" crossorigin="anonymous"></script>
   <script src="../../assets/js/main.js"></script>

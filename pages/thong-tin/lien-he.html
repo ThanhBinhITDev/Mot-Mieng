@@ -12,25 +12,174 @@
 
   <!--
     Trang: Liên hệ (pages/thong-tin/lien-he.html)
+    Bố cục: Header -> Tiêu đề + breadcrumb -> Form gửi liên hệ (col-lg-8)
+            + thông tin liên hệ & kênh nhanh (col-lg-4) -> Footer.
+    Form chỉ minh họa phía client, không gửi dữ liệu đi đâu.
     Header và footer được nạp tự động từ include/ qua assets/js/main.js.
   -->
   <div id="site-header"></div>
 
   <main>
-    <section class="container py-5">
-      <nav aria-label="breadcrumb">
-        <ol class="breadcrumb">
-          <li class="breadcrumb-item"><a href="../../index.html" class="text-decoration-none" style="color: #C5001D;">Trang chủ</a></li>
-          <li class="breadcrumb-item active" aria-current="page">Liên hệ</li>
-        </ol>
-      </nav>
-      <h1 class="fw-bold mb-3" style="font-family: Georgia, serif;">Liên hệ</h1>
-      <p class="text-secondary mb-0">Nội dung trang đang cập nhật.</p>
+
+    <!-- Tiêu đề trang và breadcrumb -->
+    <section class="pt-4 pb-4" style="background-color: #FFFBF0; background-image: url('../../assets/img/givral/svg/slc-grid.svg');">
+      <div class="container">
+        <h1 class="fw-bold mb-2" style="font-family: Georgia, serif;">Liên Hệ</h1>
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb mb-0">
+            <li class="breadcrumb-item"><a href="../../index.html" class="text-decoration-none" style="color: #C5001D;">Trang chủ</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Liên hệ</li>
+          </ol>
+        </nav>
+      </div>
     </section>
+
+    <section class="py-4 py-lg-5">
+      <div class="container">
+        <div class="row g-4">
+
+          <!-- Form gửi liên hệ -->
+          <div class="col-lg-8">
+            <div class="bg-white border rounded-4 p-4 p-lg-5 shadow-sm">
+              <h2 class="h4 fw-bold mb-1" style="font-family: Georgia, serif;">Gửi liên hệ đến Một Miếng</h2>
+              <p class="text-secondary small mb-4">Vui lòng điền thông tin bên dưới, chúng tôi sẽ liên hệ lại trong thời gian sớm nhất.</p>
+
+              <form class="row g-3" novalidate>
+                <div class="col-md-6">
+                  <label for="contactName" class="form-label">Họ và Tên <span class="text-danger">*</span></label>
+                  <input type="text" class="form-control" id="contactName" name="your-name" placeholder="Nhập họ và tên" maxlength="400" required>
+                </div>
+
+                <div class="col-md-6">
+                  <label for="contactPhone" class="form-label">Số điện thoại <span class="text-danger">*</span></label>
+                  <input type="tel" class="form-control" id="contactPhone" name="tel-231" placeholder="Nhập số điện thoại" maxlength="10" minlength="10" required>
+                </div>
+
+                <div class="col-md-6">
+                  <label for="contactEmail" class="form-label">Email <span class="text-danger">*</span></label>
+                  <input type="email" class="form-control" id="contactEmail" name="your-email" placeholder="Nhập email" maxlength="400" required>
+                </div>
+
+                <div class="col-md-6">
+                  <label for="contactSubject" class="form-label">Yêu cầu <span class="text-danger">*</span></label>
+                  <select class="form-select" id="contactSubject" name="select-169" required>
+                    <option value="Báo giá" selected>Báo giá</option>
+                    <option value="Hợp tác">Hợp tác</option>
+                    <option value="Quảng cáo">Quảng cáo</option>
+                    <option value="Góp ý">Góp ý</option>
+                    <option value="Khác">Khác</option>
+                  </select>
+                </div>
+
+                <div class="col-12">
+                  <label for="contactMessage" class="form-label">Nội dung chi tiết <span class="text-danger">*</span></label>
+                  <textarea class="form-control" id="contactMessage" name="your-message" rows="6" maxlength="2000" placeholder="Nhập nội dung chi tiết" required></textarea>
+                </div>
+
+                <div class="col-12 d-flex flex-wrap align-items-center justify-content-between gap-2">
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" value="" id="contactAgree" required>
+                    <label class="form-check-label small text-secondary" for="contactAgree">
+                      Tôi đồng ý với <a href="../chinh-sach/bao-mat-thong-tin.html" class="text-decoration-none" style="color: #C5001D;">chính sách bảo mật</a>
+                    </label>
+                  </div>
+                  <button type="submit" class="btn rounded-pill px-4 fw-semibold text-white" style="background-color: #C5001D;">
+                    Gửi thông tin
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <!-- Thông tin liên hệ và kênh hỗ trợ -->
+          <div class="col-lg-4">
+
+            <div class="bg-white border rounded-4 p-4 shadow-sm mb-4">
+              <h2 class="h5 fw-bold mb-3" style="font-family: Georgia, serif;">Thông tin liên hệ</h2>
+
+              <div class="d-flex align-items-start gap-3 mb-3">
+                <i class="bi bi-building fs-5" style="color: #C5001D;"></i>
+                <div>
+                  <div class="fw-semibold">Công ty cổ phần Bánh Một Miếng</div>
+                  <div class="small text-secondary">Lô II-1B Lê Trọng Tấn, KCN Tân Bình, P. Tây Thạnh, TP.HCM</div>
+                </div>
+              </div>
+
+              <div class="d-flex align-items-start gap-3 mb-3">
+                <i class="bi bi-telephone fs-5" style="color: #C5001D;"></i>
+                <div class="small">
+                  <div><span class="text-secondary">Điện thoại:</span> <a href="tel:02839797350" class="text-decoration-none text-dark fw-semibold">(028) 3979 7350</a></div>
+                  <div><span class="text-secondary">Fax:</span> (028) 3979 7403</div>
+                </div>
+              </div>
+
+              <div class="d-flex align-items-start gap-3 mb-3">
+                <i class="bi bi-headset fs-5" style="color: #C5001D;"></i>
+                <div class="small">
+                  <div><span class="text-secondary">Hotline TP.HCM:</span> <a href="tel:0944630055" class="text-decoration-none text-dark fw-semibold">0944 630 055</a></div>
+                  <div><span class="text-secondary">CSKH:</span> <a href="tel:0906990898" class="text-decoration-none text-dark fw-semibold">0906 990 898</a></div>
+                </div>
+              </div>
+
+              <div class="d-flex align-items-start gap-3 mb-3">
+                <i class="bi bi-envelope fs-5" style="color: #C5001D;"></i>
+                <div class="small">
+                  <a href="mailto:info@saigongivral.com" class="text-decoration-none text-dark fw-semibold">info@saigongivral.com</a>
+                </div>
+              </div>
+
+              <div class="d-flex align-items-start gap-3">
+                <i class="bi bi-clock fs-5" style="color: #C5001D;"></i>
+                <div class="small">
+                  <span class="text-secondary">Giờ hoạt động:</span> <span class="fw-semibold">06:00 - 22:00, Thứ 2 đến Chủ nhật</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Liên hệ nhanh -->
+            <div class="bg-white border rounded-4 p-4 shadow-sm mb-4">
+              <h2 class="h6 fw-bold text-uppercase mb-3" style="font-family: Georgia, serif;">Liên hệ nhanh</h2>
+              <div class="d-flex flex-column gap-2">
+                <a href="#" class="btn btn-outline-danger rounded-pill text-start d-flex align-items-center gap-2">
+                  <img src="../../assets/img/givral/svg/Facebook_Messenger_logo_2025-1.svg" alt="" style="height: 22px;">
+                  <span class="fw-semibold">Chat Messenger</span>
+                </a>
+                <a href="#" class="btn btn-outline-danger rounded-pill text-start d-flex align-items-center gap-2">
+                  <img src="../../assets/img/givral/svg/Icon_of_Zalo-1.svg" alt="" style="height: 22px;">
+                  <span class="fw-semibold">Chat Zalo</span>
+                </a>
+                <a href="tel:0944630055" class="btn btn-outline-danger rounded-pill text-start d-flex align-items-center gap-2">
+                  <img src="../../assets/img/givral/svg/Group-1000005171.svg" alt="" style="height: 22px;">
+                  <span class="fw-semibold">Gọi hotline 0944 630 055</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Liên kết hệ thống cửa hàng -->
+            <a href="he-thong-cua-hang.html" class="d-flex align-items-center justify-content-between text-decoration-none rounded-4 p-4 text-white shadow-sm" style="background-color: #C5001D;">
+              <div>
+                <div class="fw-bold">Tìm cửa hàng gần bạn</div>
+                <div class="small opacity-75">37+ cửa hàng trên toàn TP.HCM</div>
+              </div>
+              <i class="bi bi-arrow-right fs-4"></i>
+            </a>
+
+          </div>
+
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <div id="site-footer"></div>
 
+  <!--
+    Thứ tự nạp script bắt buộc:
+      1. Popper.js (phụ thuộc của Bootstrap cho dropdown/tooltip).
+      2. Bootstrap 5.3.9 JS (xử lý collapse Mega Menu).
+      3. assets/js/main.js (nạp header/footer và chuẩn hóa đường dẫn).
+  -->
   <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.min.js" integrity="sha384-89aa4glufciPv46aKltztWQEmk+Tu9W2RhzXr6VcnUUEub7F8+06RcL2RYLCOHUq" crossorigin="anonymous"></script>
   <script src="../../assets/js/main.js"></script>

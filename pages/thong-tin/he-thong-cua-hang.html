@@ -12,25 +12,993 @@
 
   <!--
     Trang: Hệ thống cửa hàng (pages/thong-tin/he-thong-cua-hang.html)
+    Bố cục: Header -> Tiêu đề + breadcrumb -> Khối giới thiệu 37+ cửa hàng
+            + bộ lọc (khu vực, phường, tìm kiếm) -> Lưới 37 cửa hàng -> Footer.
+    Bộ lọc chỉ là form tĩnh (minh họa), dữ liệu cửa hàng là HTML tĩnh.
     Header và footer được nạp tự động từ include/ qua assets/js/main.js.
   -->
   <div id="site-header"></div>
 
   <main>
-    <section class="container py-5">
-      <nav aria-label="breadcrumb">
-        <ol class="breadcrumb">
-          <li class="breadcrumb-item"><a href="../../index.html" class="text-decoration-none" style="color: #C5001D;">Trang chủ</a></li>
-          <li class="breadcrumb-item active" aria-current="page">Hệ thống cửa hàng</li>
-        </ol>
-      </nav>
-      <h1 class="fw-bold mb-3" style="font-family: Georgia, serif;">Hệ thống cửa hàng</h1>
-      <p class="text-secondary mb-0">Nội dung trang đang cập nhật.</p>
+
+    <!-- Tiêu đề trang và breadcrumb -->
+    <section class="pt-4 pb-4" style="background-color: #FFFBF0; background-image: url('../../assets/img/givral/svg/slc-grid.svg');">
+      <div class="container">
+        <h1 class="fw-bold mb-2" style="font-family: Georgia, serif;">Hệ Thống Cửa Hàng</h1>
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb mb-0">
+            <li class="breadcrumb-item"><a href="../../index.html" class="text-decoration-none" style="color: #C5001D;">Trang chủ</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Hệ thống cửa hàng</li>
+          </ol>
+        </nav>
+      </div>
     </section>
+
+    <!--
+      Khối giới thiệu + bộ lọc
+      Lưới 2 cột: số liệu & mô tả (col-lg-6), form tìm cửa hàng (col-lg-6).
+    -->
+    <section class="py-4 py-lg-5">
+      <div class="container">
+        <div class="row g-4 align-items-center">
+
+          <div class="col-lg-6">
+            <div class="d-flex align-items-baseline gap-2 mb-2">
+              <span class="display-4 fw-bold" style="color: #C5001D; font-family: Georgia, serif;">37</span>
+              <span class="fs-2 fw-bold" style="color: #C5001D;">+</span>
+              <span class="fs-5 fw-semibold text-uppercase ms-1">Cửa Hàng Trải Khắp Việt Nam</span>
+            </div>
+            <p class="text-secondary lh-lg mb-0">
+              <strong class="text-dark">Một Miếng là một thương hiệu bánh danh tiếng tại Sài Gòn</strong> với bề dày lịch sử hơn 75 năm.
+              Ra đời vào đầu những năm thập niên 50 bởi một ông chủ người Pháp tên là Alain Portier, Một Miếng thực sự mang
+              nét tao nhã, tinh tế của nền văn hóa ẩm thực Pháp, làm đắm say biết bao thế hệ những người tiêu dùng Việt.
+            </p>
+          </div>
+
+          <div class="col-lg-6">
+            <form class="bg-white border rounded-4 p-4 shadow-sm">
+              <div class="row g-3">
+
+                <div class="col-md-6">
+                  <label for="storeRegion" class="form-label small fw-semibold">Khu vực</label>
+                  <div class="input-group">
+                    <span class="input-group-text bg-white"><i class="bi bi-geo-alt" style="color: #C5001D;"></i></span>
+                    <select class="form-select" id="storeRegion">
+                      <option value="hcm" selected>Hồ Chí Minh</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="col-md-6">
+                  <label for="storeWard" class="form-label small fw-semibold">Quận/Huyện</label>
+                  <select class="form-select" id="storeWard">
+                    <option value="" selected>Tất cả quận/huyện</option>
+                <option value="Sài Gòn">Sài Gòn</option>
+                <option value="Tân Định">Tân Định</option>
+                <option value="Bến Thành">Bến Thành</option>
+                <option value="Bàn Cờ">Bàn Cờ</option>
+                <option value="Nhiêu Lộc">Nhiêu Lộc</option>
+                <option value="Thủ Đức">Thủ Đức</option>
+                <option value="Tăng Nhơn Phú">Tăng Nhơn Phú</option>
+                <option value="Tân Sơn Nhì">Tân Sơn Nhì</option>
+                <option value="Bình Trưng">Bình Trưng</option>
+                <option value="Phú Thạnh">Phú Thạnh</option>
+                <option value="Phú Thọ Hòa">Phú Thọ Hòa</option>
+                <option value="Bảy Hiền">Bảy Hiền</option>
+                <option value="Thạnh Mỹ Tây">Thạnh Mỹ Tây</option>
+                <option value="Bình Lợi Trung">Bình Lợi Trung</option>
+                <option value="Gia Định">Gia Định</option>
+                <option value="An Nhơn">An Nhơn</option>
+                <option value="Gò Vấp">Gò Vấp</option>
+                <option value="An Hội Đông">An Hội Đông</option>
+                <option value="Cầu Kiệu">Cầu Kiệu</option>
+                <option value="Phú Nhuận">Phú Nhuận</option>
+                <option value="Hòa Hưng">Hòa Hưng</option>
+                <option value="Tân Thới Hiệp">Tân Thới Hiệp</option>
+                <option value="Trung Mỹ Tây">Trung Mỹ Tây</option>
+                <option value="Đông Hưng Thuận">Đông Hưng Thuận</option>
+                <option value="Phú Thọ">Phú Thọ</option>
+                <option value="Diên Hồng">Diên Hồng</option>
+                <option value="Chánh Hưng">Chánh Hưng</option>
+                <option value="Tân Thuận">Tân Thuận</option>
+                <option value="Phú Lâm">Phú Lâm</option>
+                <option value="Bình Tây">Bình Tây</option>
+                <option value="An Đông">An Đông</option>
+                <option value="Xóm Chiếu">Xóm Chiếu</option>
+                <option value="Khánh Hội">Khánh Hội</option>
+                  </select>
+                </div>
+
+                <div class="col-12">
+                  <label for="storeKeyword" class="form-label small fw-semibold">Tìm cửa hàng</label>
+                  <div class="input-group">
+                    <input type="text" class="form-control" id="storeKeyword" name="mona_search" placeholder="Nhập tên cửa hàng">
+                    <button class="btn text-white" type="submit" style="background-color: #C5001D;">
+                      <i class="bi bi-search me-1"></i>Tìm kiếm
+                    </button>
+                  </div>
+                </div>
+
+              </div>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!--
+      Danh sách cửa hàng: lưới 2 cột tablet (col-md-6), 3 cột desktop (col-lg-4).
+      Mỗi cửa hàng là một Bootstrap Card; thông tin lấy từ trang hệ thống cửa hàng gốc.
+    -->
+    <section class="pb-4 pb-lg-5">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-4">
+            <div class="card h-100 border-0 shadow-sm">
+              <div class="card-body">
+                <h2 class="h6 fw-bold mb-3">Cửa hàng 96 Hàm Nghi</h2>
+                <div class="d-flex align-items-start gap-2 small mb-2">
+                  <i class="bi bi-geo-alt mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Địa chỉ:</span> 96 Hàm Nghi, Phường Sài Gòn</span>
+                </div>
+                <div class="d-flex align-items-start gap-2 small mb-2">
+                  <i class="bi bi-telephone mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Hotline:</span> <a href="tel:0565307936" class="text-decoration-none text-secondary">0565307936</a></span>
+                </div>
+                <div class="d-flex align-items-start gap-2 small mb-2">
+                  <i class="bi bi-envelope mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Email:</span> <a href="mailto:info@saigongivral.com" class="text-decoration-none text-secondary">info@saigongivral.com</a></span>
+                </div>
+                <div class="d-flex align-items-start gap-2 small mb-0">
+                  <i class="bi bi-clock mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Giờ hoạt động:</span> 06:00 - 22:00, Thứ 2 đến Chủ nhật</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="card h-100 border-0 shadow-sm">
+              <div class="card-body">
+                <h2 class="h6 fw-bold mb-3">Cửa hàng 282 Hai Bà Trưng</h2>
+                <div class="d-flex align-items-start gap-2 small mb-2">
+                  <i class="bi bi-geo-alt mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Địa chỉ:</span> 282 Hai Bà Trưng, Phường Tân Định</span>
+                </div>
+                <div class="d-flex align-items-start gap-2 small mb-2">
+                  <i class="bi bi-telephone mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Hotline:</span> <a href="tel:0909654950" class="text-decoration-none text-secondary">0909 654 950</a></span>
+                </div>
+                <div class="d-flex align-items-start gap-2 small mb-2">
+                  <i class="bi bi-envelope mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Email:</span> <a href="mailto:girvalbakery@gmail.com" class="text-decoration-none text-secondary">girvalbakery@gmail.com</a></span>
+                </div>
+                <div class="d-flex align-items-start gap-2 small mb-0">
+                  <i class="bi bi-clock mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Giờ hoạt động:</span> 06:00 - 22:00, Thứ 2 đến Chủ nhật</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="card h-100 border-0 shadow-sm">
+              <div class="card-body">
+                <h2 class="h6 fw-bold mb-3">Cửa hàng 40 Trần Hưng Đạo</h2>
+                <div class="d-flex align-items-start gap-2 small mb-2">
+                  <i class="bi bi-geo-alt mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Địa chỉ:</span> 40 Trần Hưng Đạo, Phường Bến Thành</span>
+                </div>
+                <div class="d-flex align-items-start gap-2 small mb-2">
+                  <i class="bi bi-telephone mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Hotline:</span> <a href="tel:0911866708" class="text-decoration-none text-secondary">0911866708</a></span>
+                </div>
+                <div class="d-flex align-items-start gap-2 small mb-2">
+                  <i class="bi bi-envelope mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Email:</span> <a href="mailto:info@saigongivral.com" class="text-decoration-none text-secondary">info@saigongivral.com</a></span>
+                </div>
+                <div class="d-flex align-items-start gap-2 small mb-0">
+                  <i class="bi bi-clock mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Giờ hoạt động:</span> 06:00 - 22:00, Thứ 2 đến Chủ nhật</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="card h-100 border-0 shadow-sm">
+              <div class="card-body">
+                <h2 class="h6 fw-bold mb-3">Cửa hàng 39C Cao Thắng</h2>
+                <div class="d-flex align-items-start gap-2 small mb-2">
+                  <i class="bi bi-geo-alt mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Địa chỉ:</span> 39C Cao Thắng, Phường Bàn Cờ</span>
+                </div>
+                <div class="d-flex align-items-start gap-2 small mb-2">
+                  <i class="bi bi-telephone mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Hotline:</span> <a href="tel:0705338112" class="text-decoration-none text-secondary">0705338112</a></span>
+                </div>
+                <div class="d-flex align-items-start gap-2 small mb-2">
+                  <i class="bi bi-envelope mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Email:</span> <a href="mailto:info@saigongivral.com" class="text-decoration-none text-secondary">info@saigongivral.com</a></span>
+                </div>
+                <div class="d-flex align-items-start gap-2 small mb-0">
+                  <i class="bi bi-clock mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Giờ hoạt động:</span> 06:00 - 22:00, Thứ 2 đến Chủ nhật</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="card h-100 border-0 shadow-sm">
+              <div class="card-body">
+                <h2 class="h6 fw-bold mb-3">Cửa hàng 316 Lê Văn Sỹ</h2>
+                <div class="d-flex align-items-start gap-2 small mb-2">
+                  <i class="bi bi-geo-alt mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Địa chỉ:</span> 316 Lê Văn Sỹ, Phường Nhiêu Lộc</span>
+                </div>
+                <div class="d-flex align-items-start gap-2 small mb-2">
+                  <i class="bi bi-telephone mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Hotline:</span> <a href="tel:0911926708" class="text-decoration-none text-secondary">0911926708</a></span>
+                </div>
+                <div class="d-flex align-items-start gap-2 small mb-2">
+                  <i class="bi bi-envelope mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Email:</span> <a href="mailto:info@saigongivral.com" class="text-decoration-none text-secondary">info@saigongivral.com</a></span>
+                </div>
+                <div class="d-flex align-items-start gap-2 small mb-0">
+                  <i class="bi bi-clock mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Giờ hoạt động:</span> 06:00 - 22:00, Thứ 2 đến Chủ nhật</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="card h-100 border-0 shadow-sm">
+              <div class="card-body">
+                <h2 class="h6 fw-bold mb-3">Cửa hàng 11 Võ Văn Ngân</h2>
+                <div class="d-flex align-items-start gap-2 small mb-2">
+                  <i class="bi bi-geo-alt mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Địa chỉ:</span> 11 Võ Văn Ngân, Phường Thủ Đức</span>
+                </div>
+                <div class="d-flex align-items-start gap-2 small mb-2">
+                  <i class="bi bi-telephone mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Hotline:</span> <a href="tel:0767819599" class="text-decoration-none text-secondary">0767819599</a></span>
+                </div>
+                <div class="d-flex align-items-start gap-2 small mb-2">
+                  <i class="bi bi-envelope mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Email:</span> <a href="mailto:info@saigongivral.com" class="text-decoration-none text-secondary">info@saigongivral.com</a></span>
+                </div>
+                <div class="d-flex align-items-start gap-2 small mb-0">
+                  <i class="bi bi-clock mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Giờ hoạt động:</span> 06:00 - 22:00, Thứ 2 đến Chủ nhật</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="card h-100 border-0 shadow-sm">
+              <div class="card-body">
+                <h2 class="h6 fw-bold mb-3">Cửa hàng 121 Lê Văn Việt</h2>
+                <div class="d-flex align-items-start gap-2 small mb-2">
+                  <i class="bi bi-geo-alt mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Địa chỉ:</span> 121 Lê Văn Việt, Phường Tăng Nhơn Phú</span>
+                </div>
+                <div class="d-flex align-items-start gap-2 small mb-2">
+                  <i class="bi bi-telephone mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Hotline:</span> <a href="tel:0911926908" class="text-decoration-none text-secondary">0911926908</a></span>
+                </div>
+                <div class="d-flex align-items-start gap-2 small mb-2">
+                  <i class="bi bi-envelope mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Email:</span> <a href="mailto:info@saigongivral.com" class="text-decoration-none text-secondary">info@saigongivral.com</a></span>
+                </div>
+                <div class="d-flex align-items-start gap-2 small mb-0">
+                  <i class="bi bi-clock mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Giờ hoạt động:</span> 06:00 - 22:00, Thứ 2 đến Chủ nhật</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="card h-100 border-0 shadow-sm">
+              <div class="card-body">
+                <h2 class="h6 fw-bold mb-3">Cửa hàng 79 Tân Sơn Nhì</h2>
+                <div class="d-flex align-items-start gap-2 small mb-2">
+                  <i class="bi bi-geo-alt mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Địa chỉ:</span> 79 Tân Sơn Nhì, Phường Tân Sơn Nhì</span>
+                </div>
+                <div class="d-flex align-items-start gap-2 small mb-2">
+                  <i class="bi bi-telephone mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Hotline:</span> <a href="tel:0909861321" class="text-decoration-none text-secondary">0909861321</a></span>
+                </div>
+                <div class="d-flex align-items-start gap-2 small mb-2">
+                  <i class="bi bi-envelope mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Email:</span> <a href="mailto:info@saigongivral.com" class="text-decoration-none text-secondary">info@saigongivral.com</a></span>
+                </div>
+                <div class="d-flex align-items-start gap-2 small mb-0">
+                  <i class="bi bi-clock mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Giờ hoạt động:</span> 06:00 - 22:00, Thứ 2 đến Chủ nhật</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="card h-100 border-0 shadow-sm">
+              <div class="card-body">
+                <h2 class="h6 fw-bold mb-3">Cửa hàng 627 Nguyễn Duy Trinh</h2>
+                <div class="d-flex align-items-start gap-2 small mb-2">
+                  <i class="bi bi-geo-alt mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Địa chỉ:</span> 627 Nguyễn Duy Trinh, Phường Bình Trưng</span>
+                </div>
+                <div class="d-flex align-items-start gap-2 small mb-2">
+                  <i class="bi bi-telephone mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Hotline:</span> <a href="tel:0906890473" class="text-decoration-none text-secondary">0906890473</a></span>
+                </div>
+                <div class="d-flex align-items-start gap-2 small mb-2">
+                  <i class="bi bi-envelope mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Email:</span> <a href="mailto:info@saigongivral.com" class="text-decoration-none text-secondary">info@saigongivral.com</a></span>
+                </div>
+                <div class="d-flex align-items-start gap-2 small mb-0">
+                  <i class="bi bi-clock mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Giờ hoạt động:</span> 06:00 - 22:00, Thứ 2 đến Chủ nhật</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="card h-100 border-0 shadow-sm">
+              <div class="card-body">
+                <h2 class="h6 fw-bold mb-3">Cửa hàng 218 Hòa Bình</h2>
+                <div class="d-flex align-items-start gap-2 small mb-2">
+                  <i class="bi bi-geo-alt mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Địa chỉ:</span> 218 Hòa Bình, Phường Phú Thạnh</span>
+                </div>
+                <div class="d-flex align-items-start gap-2 small mb-2">
+                  <i class="bi bi-telephone mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Hotline:</span> <a href="tel:0355249400" class="text-decoration-none text-secondary">0355249400</a></span>
+                </div>
+                <div class="d-flex align-items-start gap-2 small mb-2">
+                  <i class="bi bi-envelope mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Email:</span> <a href="mailto:info@saigongivral.com" class="text-decoration-none text-secondary">info@saigongivral.com</a></span>
+                </div>
+                <div class="d-flex align-items-start gap-2 small mb-0">
+                  <i class="bi bi-clock mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Giờ hoạt động:</span> 06:00 - 22:00, Thứ 2 đến Chủ nhật</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="card h-100 border-0 shadow-sm">
+              <div class="card-body">
+                <h2 class="h6 fw-bold mb-3">Cửa hàng 112A Tân Hương</h2>
+                <div class="d-flex align-items-start gap-2 small mb-2">
+                  <i class="bi bi-geo-alt mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Địa chỉ:</span> 112A Tân Hương, Phường Phú Thọ Hòa</span>
+                </div>
+                <div class="d-flex align-items-start gap-2 small mb-2">
+                  <i class="bi bi-telephone mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Hotline:</span> <a href="tel:0911899508" class="text-decoration-none text-secondary">0911899508</a></span>
+                </div>
+                <div class="d-flex align-items-start gap-2 small mb-2">
+                  <i class="bi bi-envelope mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Email:</span> <a href="mailto:info@saigongivral.com" class="text-decoration-none text-secondary">info@saigongivral.com</a></span>
+                </div>
+                <div class="d-flex align-items-start gap-2 small mb-0">
+                  <i class="bi bi-clock mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Giờ hoạt động:</span> 06:00 - 22:00, Thứ 2 đến Chủ nhật</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="card h-100 border-0 shadow-sm">
+              <div class="card-body">
+                <h2 class="h6 fw-bold mb-3">Cửa hàng 154 Cộng Hòa</h2>
+                <div class="d-flex align-items-start gap-2 small mb-2">
+                  <i class="bi bi-geo-alt mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Địa chỉ:</span> 154 Cộng Hòa, Phường Bảy Hiền</span>
+                </div>
+                <div class="d-flex align-items-start gap-2 small mb-2">
+                  <i class="bi bi-telephone mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Hotline:</span> <a href="tel:0866949014" class="text-decoration-none text-secondary">0866949014</a></span>
+                </div>
+                <div class="d-flex align-items-start gap-2 small mb-2">
+                  <i class="bi bi-envelope mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Email:</span> <a href="mailto:info@saigongivral.com" class="text-decoration-none text-secondary">info@saigongivral.com</a></span>
+                </div>
+                <div class="d-flex align-items-start gap-2 small mb-0">
+                  <i class="bi bi-clock mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Giờ hoạt động:</span> 06:00 - 22:00, Thứ 2 đến Chủ nhật</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="card h-100 border-0 shadow-sm">
+              <div class="card-body">
+                <h2 class="h6 fw-bold mb-3">Cửa hàng 30 Nguyễn Gia Trí</h2>
+                <div class="d-flex align-items-start gap-2 small mb-2">
+                  <i class="bi bi-geo-alt mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Địa chỉ:</span> 30 Nguyễn Gia Trí, Phường Thạnh Mỹ Tây</span>
+                </div>
+                <div class="d-flex align-items-start gap-2 small mb-2">
+                  <i class="bi bi-telephone mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Hotline:</span> <a href="tel:0911019021" class="text-decoration-none text-secondary">0911019021</a></span>
+                </div>
+                <div class="d-flex align-items-start gap-2 small mb-2">
+                  <i class="bi bi-envelope mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Email:</span> <a href="mailto:info@saigongivral.com" class="text-decoration-none text-secondary">info@saigongivral.com</a></span>
+                </div>
+                <div class="d-flex align-items-start gap-2 small mb-0">
+                  <i class="bi bi-clock mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Giờ hoạt động:</span> 06:00 - 22:00, Thứ 2 đến Chủ nhật</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="card h-100 border-0 shadow-sm">
+              <div class="card-body">
+                <h2 class="h6 fw-bold mb-3">Cửa hàng 382 Nơ Trang Long</h2>
+                <div class="d-flex align-items-start gap-2 small mb-2">
+                  <i class="bi bi-geo-alt mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Địa chỉ:</span> 382 Nơ Trang Long, Phường Bình Lợi Trung</span>
+                </div>
+                <div class="d-flex align-items-start gap-2 small mb-2">
+                  <i class="bi bi-telephone mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Hotline:</span> <a href="tel:0969216184" class="text-decoration-none text-secondary">0969216184</a></span>
+                </div>
+                <div class="d-flex align-items-start gap-2 small mb-2">
+                  <i class="bi bi-envelope mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Email:</span> <a href="mailto:info@saigongivral.com" class="text-decoration-none text-secondary">info@saigongivral.com</a></span>
+                </div>
+                <div class="d-flex align-items-start gap-2 small mb-0">
+                  <i class="bi bi-clock mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Giờ hoạt động:</span> 06:00 - 22:00, Thứ 2 đến Chủ nhật</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="card h-100 border-0 shadow-sm">
+              <div class="card-body">
+                <h2 class="h6 fw-bold mb-3">Cửa hàng 113 Lê Văn Duyệt</h2>
+                <div class="d-flex align-items-start gap-2 small mb-2">
+                  <i class="bi bi-geo-alt mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Địa chỉ:</span> 113 Lê Văn Duyệt, Phường Gia Định</span>
+                </div>
+                <div class="d-flex align-items-start gap-2 small mb-2">
+                  <i class="bi bi-telephone mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Hotline:</span> <a href="tel:0937842824" class="text-decoration-none text-secondary">0937842824</a></span>
+                </div>
+                <div class="d-flex align-items-start gap-2 small mb-2">
+                  <i class="bi bi-envelope mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Email:</span> <a href="mailto:info@saigongivral.com" class="text-decoration-none text-secondary">info@saigongivral.com</a></span>
+                </div>
+                <div class="d-flex align-items-start gap-2 small mb-0">
+                  <i class="bi bi-clock mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Giờ hoạt động:</span> 06:00 - 22:00, Thứ 2 đến Chủ nhật</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="card h-100 border-0 shadow-sm">
+              <div class="card-body">
+                <h2 class="h6 fw-bold mb-3">Cửa hàng 208 Xô Viết Nghệ Tĩnh</h2>
+                <div class="d-flex align-items-start gap-2 small mb-2">
+                  <i class="bi bi-geo-alt mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Địa chỉ:</span> 208 Xô Viết Nghệ Tĩnh, Phường Thạnh Mỹ Tây</span>
+                </div>
+                <div class="d-flex align-items-start gap-2 small mb-2">
+                  <i class="bi bi-telephone mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Hotline:</span> <a href="tel:0778780208" class="text-decoration-none text-secondary">0778780208</a></span>
+                </div>
+                <div class="d-flex align-items-start gap-2 small mb-2">
+                  <i class="bi bi-envelope mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Email:</span> <a href="mailto:info@saigongivral.com" class="text-decoration-none text-secondary">info@saigongivral.com</a></span>
+                </div>
+                <div class="d-flex align-items-start gap-2 small mb-0">
+                  <i class="bi bi-clock mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Giờ hoạt động:</span> 06:00 - 22:00, Thứ 2 đến Chủ nhật</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="card h-100 border-0 shadow-sm">
+              <div class="card-body">
+                <h2 class="h6 fw-bold mb-3">Cửa hàng 24 Nguyễn Văn Nghi</h2>
+                <div class="d-flex align-items-start gap-2 small mb-2">
+                  <i class="bi bi-geo-alt mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Địa chỉ:</span> 24 Nguyễn Văn Nghi, Phường An Nhơn</span>
+                </div>
+                <div class="d-flex align-items-start gap-2 small mb-2">
+                  <i class="bi bi-telephone mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Hotline:</span> <a href="tel:0798350026" class="text-decoration-none text-secondary">0798350026</a></span>
+                </div>
+                <div class="d-flex align-items-start gap-2 small mb-2">
+                  <i class="bi bi-envelope mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Email:</span> <a href="mailto:info@saigongivral.com" class="text-decoration-none text-secondary">info@saigongivral.com</a></span>
+                </div>
+                <div class="d-flex align-items-start gap-2 small mb-0">
+                  <i class="bi bi-clock mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Giờ hoạt động:</span> 06:00 - 22:00, Thứ 2 đến Chủ nhật</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="card h-100 border-0 shadow-sm">
+              <div class="card-body">
+                <h2 class="h6 fw-bold mb-3">Cửa hàng 150 Nguyễn Oanh</h2>
+                <div class="d-flex align-items-start gap-2 small mb-2">
+                  <i class="bi bi-geo-alt mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Địa chỉ:</span> 150 Nguyễn Oanh, Phường Gò Vấp</span>
+                </div>
+                <div class="d-flex align-items-start gap-2 small mb-2">
+                  <i class="bi bi-telephone mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Hotline:</span> <a href="tel:0937904672" class="text-decoration-none text-secondary">0937904672</a></span>
+                </div>
+                <div class="d-flex align-items-start gap-2 small mb-2">
+                  <i class="bi bi-envelope mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Email:</span> <a href="mailto:info@saigongivral.com" class="text-decoration-none text-secondary">info@saigongivral.com</a></span>
+                </div>
+                <div class="d-flex align-items-start gap-2 small mb-0">
+                  <i class="bi bi-clock mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Giờ hoạt động:</span> 06:00 - 22:00, Thứ 2 đến Chủ nhật</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="card h-100 border-0 shadow-sm">
+              <div class="card-body">
+                <h2 class="h6 fw-bold mb-3">Cửa hàng 408 Lê Văn Thọ</h2>
+                <div class="d-flex align-items-start gap-2 small mb-2">
+                  <i class="bi bi-geo-alt mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Địa chỉ:</span> 408 Lê Văn Thọ, Phường An Hội Đông</span>
+                </div>
+                <div class="d-flex align-items-start gap-2 small mb-2">
+                  <i class="bi bi-telephone mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Hotline:</span> <a href="tel:0911925108" class="text-decoration-none text-secondary">0911925108</a></span>
+                </div>
+                <div class="d-flex align-items-start gap-2 small mb-2">
+                  <i class="bi bi-envelope mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Email:</span> <a href="mailto:info@saigongivral.com" class="text-decoration-none text-secondary">info@saigongivral.com</a></span>
+                </div>
+                <div class="d-flex align-items-start gap-2 small mb-0">
+                  <i class="bi bi-clock mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Giờ hoạt động:</span> 06:00 - 22:00, Thứ 2 đến Chủ nhật</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="card h-100 border-0 shadow-sm">
+              <div class="card-body">
+                <h2 class="h6 fw-bold mb-3">Cửa hàng 513 Quang Trung</h2>
+                <div class="d-flex align-items-start gap-2 small mb-2">
+                  <i class="bi bi-geo-alt mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Địa chỉ:</span> 513 Quang Trung, Phường Gò Vấp</span>
+                </div>
+                <div class="d-flex align-items-start gap-2 small mb-2">
+                  <i class="bi bi-telephone mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Hotline:</span> <a href="tel:0385805985" class="text-decoration-none text-secondary">0385805985</a></span>
+                </div>
+                <div class="d-flex align-items-start gap-2 small mb-2">
+                  <i class="bi bi-envelope mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Email:</span> <a href="mailto:info@saigongivral.com" class="text-decoration-none text-secondary">info@saigongivral.com</a></span>
+                </div>
+                <div class="d-flex align-items-start gap-2 small mb-0">
+                  <i class="bi bi-clock mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Giờ hoạt động:</span> 06:00 - 22:00, Thứ 2 đến Chủ nhật</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="card h-100 border-0 shadow-sm">
+              <div class="card-body">
+                <h2 class="h6 fw-bold mb-3">Cửa hàng 77 Quang Trung</h2>
+                <div class="d-flex align-items-start gap-2 small mb-2">
+                  <i class="bi bi-geo-alt mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Địa chỉ:</span> 77 Quang Trung, Phường Gò Vấp</span>
+                </div>
+                <div class="d-flex align-items-start gap-2 small mb-2">
+                  <i class="bi bi-telephone mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Hotline:</span> <a href="tel:0903873578" class="text-decoration-none text-secondary">0903873578</a></span>
+                </div>
+                <div class="d-flex align-items-start gap-2 small mb-2">
+                  <i class="bi bi-envelope mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Email:</span> <a href="mailto:info@saigongivral.com" class="text-decoration-none text-secondary">info@saigongivral.com</a></span>
+                </div>
+                <div class="d-flex align-items-start gap-2 small mb-0">
+                  <i class="bi bi-clock mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Giờ hoạt động:</span> 06:00 - 22:00, Thứ 2 đến Chủ nhật</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="card h-100 border-0 shadow-sm">
+              <div class="card-body">
+                <h2 class="h6 fw-bold mb-3">Cửa hàng 206 Phan Xích Long</h2>
+                <div class="d-flex align-items-start gap-2 small mb-2">
+                  <i class="bi bi-geo-alt mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Địa chỉ:</span> 206 Phan Xích Long, Phường Cầu Kiệu</span>
+                </div>
+                <div class="d-flex align-items-start gap-2 small mb-2">
+                  <i class="bi bi-telephone mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Hotline:</span> <a href="tel:0903201206" class="text-decoration-none text-secondary">0903201206</a></span>
+                </div>
+                <div class="d-flex align-items-start gap-2 small mb-2">
+                  <i class="bi bi-envelope mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Email:</span> <a href="mailto:info@saigongivral.com" class="text-decoration-none text-secondary">info@saigongivral.com</a></span>
+                </div>
+                <div class="d-flex align-items-start gap-2 small mb-0">
+                  <i class="bi bi-clock mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Giờ hoạt động:</span> 06:00 - 22:00, Thứ 2 đến Chủ nhật</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="card h-100 border-0 shadow-sm">
+              <div class="card-body">
+                <h2 class="h6 fw-bold mb-3">Cửa hàng 98 Nguyễn Văn Trỗi</h2>
+                <div class="d-flex align-items-start gap-2 small mb-2">
+                  <i class="bi bi-geo-alt mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Địa chỉ:</span> 98 Nguyễn Văn Trỗi, Phường Phú Nhuận</span>
+                </div>
+                <div class="d-flex align-items-start gap-2 small mb-2">
+                  <i class="bi bi-telephone mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Hotline:</span> <a href="tel:0902797040" class="text-decoration-none text-secondary">0902797040</a></span>
+                </div>
+                <div class="d-flex align-items-start gap-2 small mb-2">
+                  <i class="bi bi-envelope mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Email:</span> <a href="mailto:info@saigongivral.com" class="text-decoration-none text-secondary">info@saigongivral.com</a></span>
+                </div>
+                <div class="d-flex align-items-start gap-2 small mb-0">
+                  <i class="bi bi-clock mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Giờ hoạt động:</span> 06:00 - 22:00, Thứ 2 đến Chủ nhật</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="card h-100 border-0 shadow-sm">
+              <div class="card-body">
+                <h2 class="h6 fw-bold mb-3">Cửa hàng 770E Sư Vạn Hạnh</h2>
+                <div class="d-flex align-items-start gap-2 small mb-2">
+                  <i class="bi bi-geo-alt mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Địa chỉ:</span> 770E Sư Vạn Hạnh, Phường Hòa Hưng</span>
+                </div>
+                <div class="d-flex align-items-start gap-2 small mb-2">
+                  <i class="bi bi-telephone mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Hotline:</span> <a href="tel:0909827985" class="text-decoration-none text-secondary">0909827985</a></span>
+                </div>
+                <div class="d-flex align-items-start gap-2 small mb-2">
+                  <i class="bi bi-envelope mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Email:</span> <a href="mailto:info@saigongivral.com" class="text-decoration-none text-secondary">info@saigongivral.com</a></span>
+                </div>
+                <div class="d-flex align-items-start gap-2 small mb-0">
+                  <i class="bi bi-clock mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Giờ hoạt động:</span> 06:00 - 22:00, Thứ 2 đến Chủ nhật</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="card h-100 border-0 shadow-sm">
+              <div class="card-body">
+                <h2 class="h6 fw-bold mb-3">Cửa hàng Số 10 Nguyễn Ảnh Thủ</h2>
+                <div class="d-flex align-items-start gap-2 small mb-2">
+                  <i class="bi bi-geo-alt mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Địa chỉ:</span> Số 10 Nguyễn Ảnh Thủ, Phường Tân Thới Hiệp</span>
+                </div>
+                <div class="d-flex align-items-start gap-2 small mb-2">
+                  <i class="bi bi-telephone mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Hotline:</span> <a href="tel:0779792335" class="text-decoration-none text-secondary">0779792335</a></span>
+                </div>
+                <div class="d-flex align-items-start gap-2 small mb-2">
+                  <i class="bi bi-envelope mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Email:</span> <a href="mailto:info@saigongivral.com" class="text-decoration-none text-secondary">info@saigongivral.com</a></span>
+                </div>
+                <div class="d-flex align-items-start gap-2 small mb-0">
+                  <i class="bi bi-clock mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Giờ hoạt động:</span> 06:00 - 22:00, Thứ 2 đến Chủ nhật</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="card h-100 border-0 shadow-sm">
+              <div class="card-body">
+                <h2 class="h6 fw-bold mb-3">Cửa hàng 352A Nguyễn Ảnh Thủ</h2>
+                <div class="d-flex align-items-start gap-2 small mb-2">
+                  <i class="bi bi-geo-alt mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Địa chỉ:</span> 352A Nguyễn Ảnh Thủ, Phường Trung Mỹ Tây</span>
+                </div>
+                <div class="d-flex align-items-start gap-2 small mb-2">
+                  <i class="bi bi-telephone mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Hotline:</span> <a href="tel:0867348479" class="text-decoration-none text-secondary">0867348479</a></span>
+                </div>
+                <div class="d-flex align-items-start gap-2 small mb-2">
+                  <i class="bi bi-envelope mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Email:</span> <a href="mailto:info@saigongivral.com" class="text-decoration-none text-secondary">info@saigongivral.com</a></span>
+                </div>
+                <div class="d-flex align-items-start gap-2 small mb-0">
+                  <i class="bi bi-clock mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Giờ hoạt động:</span> 06:00 - 22:00, Thứ 2 đến Chủ nhật</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="card h-100 border-0 shadow-sm">
+              <div class="card-body">
+                <h2 class="h6 fw-bold mb-3">Cửa hàng 07 Phan Văn Hớn</h2>
+                <div class="d-flex align-items-start gap-2 small mb-2">
+                  <i class="bi bi-geo-alt mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Địa chỉ:</span> 07 Phan Văn Hớn, Phường Đông Hưng Thuận</span>
+                </div>
+                <div class="d-flex align-items-start gap-2 small mb-2">
+                  <i class="bi bi-telephone mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Hotline:</span> <a href="tel:0911511608" class="text-decoration-none text-secondary">0911511608</a></span>
+                </div>
+                <div class="d-flex align-items-start gap-2 small mb-2">
+                  <i class="bi bi-envelope mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Email:</span> <a href="mailto:info@saigongivral.com" class="text-decoration-none text-secondary">info@saigongivral.com</a></span>
+                </div>
+                <div class="d-flex align-items-start gap-2 small mb-0">
+                  <i class="bi bi-clock mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Giờ hoạt động:</span> 06:00 - 22:00, Thứ 2 đến Chủ nhật</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="card h-100 border-0 shadow-sm">
+              <div class="card-body">
+                <h2 class="h6 fw-bold mb-3">Cửa hàng 305 Lê Đại Hành</h2>
+                <div class="d-flex align-items-start gap-2 small mb-2">
+                  <i class="bi bi-geo-alt mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Địa chỉ:</span> 305 Lê Đại Hành, Phường Phú Thọ</span>
+                </div>
+                <div class="d-flex align-items-start gap-2 small mb-2">
+                  <i class="bi bi-telephone mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Hotline:</span> <a href="tel:0911272608" class="text-decoration-none text-secondary">0911272608</a></span>
+                </div>
+                <div class="d-flex align-items-start gap-2 small mb-2">
+                  <i class="bi bi-envelope mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Email:</span> <a href="mailto:info@saigongivral.com" class="text-decoration-none text-secondary">info@saigongivral.com</a></span>
+                </div>
+                <div class="d-flex align-items-start gap-2 small mb-0">
+                  <i class="bi bi-clock mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Giờ hoạt động:</span> 06:00 - 22:00, Thứ 2 đến Chủ nhật</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="card h-100 border-0 shadow-sm">
+              <div class="card-body">
+                <h2 class="h6 fw-bold mb-3">Cửa hàng 97 Thành Thái</h2>
+                <div class="d-flex align-items-start gap-2 small mb-2">
+                  <i class="bi bi-geo-alt mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Địa chỉ:</span> 97 Thành Thái, Phường Diên Hồng</span>
+                </div>
+                <div class="d-flex align-items-start gap-2 small mb-2">
+                  <i class="bi bi-telephone mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Hotline:</span> <a href="tel:0911928508" class="text-decoration-none text-secondary">0911928508</a></span>
+                </div>
+                <div class="d-flex align-items-start gap-2 small mb-2">
+                  <i class="bi bi-envelope mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Email:</span> <a href="mailto:info@saigongivral.com" class="text-decoration-none text-secondary">info@saigongivral.com</a></span>
+                </div>
+                <div class="d-flex align-items-start gap-2 small mb-0">
+                  <i class="bi bi-clock mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Giờ hoạt động:</span> 06:00 - 22:00, Thứ 2 đến Chủ nhật</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="card h-100 border-0 shadow-sm">
+              <div class="card-body">
+                <h2 class="h6 fw-bold mb-3">Cửa hàng 322A Phạm Hùng</h2>
+                <div class="d-flex align-items-start gap-2 small mb-2">
+                  <i class="bi bi-geo-alt mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Địa chỉ:</span> 322A Phạm Hùng, Phường Chánh Hưng</span>
+                </div>
+                <div class="d-flex align-items-start gap-2 small mb-2">
+                  <i class="bi bi-telephone mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Hotline:</span> <a href="tel:0908777617" class="text-decoration-none text-secondary">0908777617</a></span>
+                </div>
+                <div class="d-flex align-items-start gap-2 small mb-2">
+                  <i class="bi bi-envelope mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Email:</span> <a href="mailto:info@saigongivral.com" class="text-decoration-none text-secondary">info@saigongivral.com</a></span>
+                </div>
+                <div class="d-flex align-items-start gap-2 small mb-0">
+                  <i class="bi bi-clock mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Giờ hoạt động:</span> 06:00 - 22:00, Thứ 2 đến Chủ nhật</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="card h-100 border-0 shadow-sm">
+              <div class="card-body">
+                <h2 class="h6 fw-bold mb-3">Cửa hàng 299 Nguyễn Thị Thập</h2>
+                <div class="d-flex align-items-start gap-2 small mb-2">
+                  <i class="bi bi-geo-alt mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Địa chỉ:</span> 299 Nguyễn Thị Thập, P.Tân Phú, Q. 7</span>
+                </div>
+                <div class="d-flex align-items-start gap-2 small mb-2">
+                  <i class="bi bi-telephone mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Hotline:</span> <a href="tel:0911519708" class="text-decoration-none text-secondary">0911519708</a></span>
+                </div>
+                <div class="d-flex align-items-start gap-2 small mb-2">
+                  <i class="bi bi-envelope mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Email:</span> <a href="mailto:info@saigongivral.com" class="text-decoration-none text-secondary">info@saigongivral.com</a></span>
+                </div>
+                <div class="d-flex align-items-start gap-2 small mb-0">
+                  <i class="bi bi-clock mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Giờ hoạt động:</span> 06:00 - 22:00, Thứ 2 đến Chủ nhật</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="card h-100 border-0 shadow-sm">
+              <div class="card-body">
+                <h2 class="h6 fw-bold mb-3">Cửa hàng 561 Huỳnh Tấn Phát</h2>
+                <div class="d-flex align-items-start gap-2 small mb-2">
+                  <i class="bi bi-geo-alt mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Địa chỉ:</span> 561 Huỳnh Tấn Phát, Phường Tân Thuận</span>
+                </div>
+                <div class="d-flex align-items-start gap-2 small mb-2">
+                  <i class="bi bi-telephone mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Hotline:</span> <a href="tel:0911271608" class="text-decoration-none text-secondary">0911271608</a></span>
+                </div>
+                <div class="d-flex align-items-start gap-2 small mb-2">
+                  <i class="bi bi-envelope mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Email:</span> <a href="mailto:info@saigongivral.com" class="text-decoration-none text-secondary">info@saigongivral.com</a></span>
+                </div>
+                <div class="d-flex align-items-start gap-2 small mb-0">
+                  <i class="bi bi-clock mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Giờ hoạt động:</span> 06:00 - 22:00, Thứ 2 đến Chủ nhật</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="card h-100 border-0 shadow-sm">
+              <div class="card-body">
+                <h2 class="h6 fw-bold mb-3">Cửa hàng 127A1 Bà Hom</h2>
+                <div class="d-flex align-items-start gap-2 small mb-2">
+                  <i class="bi bi-geo-alt mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Địa chỉ:</span> 127A1 Bà Hom, Phường Phú Lâm</span>
+                </div>
+                <div class="d-flex align-items-start gap-2 small mb-2">
+                  <i class="bi bi-telephone mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Hotline:</span> <a href="tel:0911927708" class="text-decoration-none text-secondary">0911927708</a></span>
+                </div>
+                <div class="d-flex align-items-start gap-2 small mb-2">
+                  <i class="bi bi-envelope mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Email:</span> <a href="mailto:info@saigongivral.com" class="text-decoration-none text-secondary">info@saigongivral.com</a></span>
+                </div>
+                <div class="d-flex align-items-start gap-2 small mb-0">
+                  <i class="bi bi-clock mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Giờ hoạt động:</span> 06:00 - 22:00, Thứ 2 đến Chủ nhật</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="card h-100 border-0 shadow-sm">
+              <div class="card-body">
+                <h2 class="h6 fw-bold mb-3">Cửa hàng 281A Hậu Giang</h2>
+                <div class="d-flex align-items-start gap-2 small mb-2">
+                  <i class="bi bi-geo-alt mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Địa chỉ:</span> 281A Hậu Giang, Phường Bình Tây</span>
+                </div>
+                <div class="d-flex align-items-start gap-2 small mb-2">
+                  <i class="bi bi-telephone mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Hotline:</span> <a href="tel:0799723281" class="text-decoration-none text-secondary">0799723281</a></span>
+                </div>
+                <div class="d-flex align-items-start gap-2 small mb-2">
+                  <i class="bi bi-envelope mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Email:</span> <a href="mailto:info@saigongivral.com" class="text-decoration-none text-secondary">info@saigongivral.com</a></span>
+                </div>
+                <div class="d-flex align-items-start gap-2 small mb-0">
+                  <i class="bi bi-clock mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Giờ hoạt động:</span> 06:00 - 22:00, Thứ 2 đến Chủ nhật</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="card h-100 border-0 shadow-sm">
+              <div class="card-body">
+                <h2 class="h6 fw-bold mb-3">Cửa hàng 531 Nguyễn Trãi</h2>
+                <div class="d-flex align-items-start gap-2 small mb-2">
+                  <i class="bi bi-geo-alt mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Địa chỉ:</span> 531 Nguyễn Trãi, Phường An Đông</span>
+                </div>
+                <div class="d-flex align-items-start gap-2 small mb-2">
+                  <i class="bi bi-telephone mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Hotline:</span> <a href="tel:0383991780" class="text-decoration-none text-secondary">0383991780</a></span>
+                </div>
+                <div class="d-flex align-items-start gap-2 small mb-2">
+                  <i class="bi bi-envelope mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Email:</span> <a href="mailto:info@saigongivral.com" class="text-decoration-none text-secondary">info@saigongivral.com</a></span>
+                </div>
+                <div class="d-flex align-items-start gap-2 small mb-0">
+                  <i class="bi bi-clock mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Giờ hoạt động:</span> 06:00 - 22:00, Thứ 2 đến Chủ nhật</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="card h-100 border-0 shadow-sm">
+              <div class="card-body">
+                <h2 class="h6 fw-bold mb-3">Cửa hàng 118 Nguyễn Tất Thành</h2>
+                <div class="d-flex align-items-start gap-2 small mb-2">
+                  <i class="bi bi-geo-alt mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Địa chỉ:</span> 118 Nguyễn Tất Thành, Phường Xóm Chiếu</span>
+                </div>
+                <div class="d-flex align-items-start gap-2 small mb-2">
+                  <i class="bi bi-telephone mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Hotline:</span> <a href="tel:0347182677" class="text-decoration-none text-secondary">0347182677</a></span>
+                </div>
+                <div class="d-flex align-items-start gap-2 small mb-2">
+                  <i class="bi bi-envelope mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Email:</span> <a href="mailto:info@saigongivral.com" class="text-decoration-none text-secondary">info@saigongivral.com</a></span>
+                </div>
+                <div class="d-flex align-items-start gap-2 small mb-0">
+                  <i class="bi bi-clock mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Giờ hoạt động:</span> 06:00 - 22:00, Thứ 2 đến Chủ nhật</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="card h-100 border-0 shadow-sm">
+              <div class="card-body">
+                <h2 class="h6 fw-bold mb-3">Cửa hàng 236 Khánh Hội</h2>
+                <div class="d-flex align-items-start gap-2 small mb-2">
+                  <i class="bi bi-geo-alt mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Địa chỉ:</span> 236 Khánh Hội, Phường Khánh Hội</span>
+                </div>
+                <div class="d-flex align-items-start gap-2 small mb-2">
+                  <i class="bi bi-telephone mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Hotline:</span> <a href="tel:0985002540" class="text-decoration-none text-secondary">0985002540</a></span>
+                </div>
+                <div class="d-flex align-items-start gap-2 small mb-2">
+                  <i class="bi bi-envelope mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Email:</span> <a href="mailto:info@saigongivral.com" class="text-decoration-none text-secondary">info@saigongivral.com</a></span>
+                </div>
+                <div class="d-flex align-items-start gap-2 small mb-0">
+                  <i class="bi bi-clock mt-1" style="color: #C5001D;"></i>
+                  <span class="text-secondary"><span class="fw-semibold text-dark">Giờ hoạt động:</span> 06:00 - 22:00, Thứ 2 đến Chủ nhật</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <div id="site-footer"></div>
 
+  <!--
+    Thứ tự nạp script bắt buộc:
+      1. Popper.js (phụ thuộc của Bootstrap cho dropdown/tooltip).
+      2. Bootstrap 5.3.9 JS (xử lý collapse Mega Menu).
+      3. assets/js/main.js (nạp header/footer và chuẩn hóa đường dẫn).
+  -->
   <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.min.js" integrity="sha384-89aa4glufciPv46aKltztWQEmk+Tu9W2RhzXr6VcnUUEub7F8+06RcL2RYLCOHUq" crossorigin="anonymous"></script>
   <script src="../../assets/js/main.js"></script>
