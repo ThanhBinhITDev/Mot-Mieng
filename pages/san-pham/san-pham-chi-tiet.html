@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Chi tiết sản phẩm - Một Miếng</title>
+  <title>B-002N (Số 1) - Một Miếng</title>
   <link rel="icon" type="image/png" href="../../assets/img/logo/MotMieng-64.png">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
@@ -12,26 +12,265 @@
 
   <!--
     Trang: Chi tiết sản phẩm (pages/san-pham/san-pham-chi-tiet.html)
+    Bố cục: Header -> Breadcrumb -> Khối sản phẩm (ảnh + thông tin + liên hệ)
+            -> Sản phẩm liên quan -> Footer.
+    Modal báo giá (#quoteModal) dùng Bootstrap Modal, mở từ nút "Liên hệ để nhận báo giá".
     Header và footer được nạp tự động từ include/ qua assets/js/main.js.
   -->
   <div id="site-header"></div>
 
   <main>
-    <section class="container py-5">
-      <nav aria-label="breadcrumb">
-        <ol class="breadcrumb">
-          <li class="breadcrumb-item"><a href="../../index.html" class="text-decoration-none" style="color: #C5001D;">Trang chủ</a></li>
-          <li class="breadcrumb-item"><a href="san-pham.html" class="text-decoration-none" style="color: #C5001D;">Sản phẩm</a></li>
-          <li class="breadcrumb-item active" aria-current="page">Chi tiết sản phẩm</li>
-        </ol>
-      </nav>
-      <h1 class="fw-bold mb-3" style="font-family: Georgia, serif;">Chi tiết sản phẩm</h1>
-      <p class="text-secondary mb-0">Nội dung trang đang cập nhật.</p>
+
+    <!--
+      Khối chi tiết sản phẩm
+      Lưới 2 cột: ảnh sản phẩm (col-lg-5) và thông tin (col-lg-7).
+    -->
+    <section class="py-4 py-lg-5">
+      <div class="container">
+
+        <nav aria-label="breadcrumb" class="mb-4">
+          <ol class="breadcrumb mb-0">
+            <li class="breadcrumb-item"><a href="../../index.html" class="text-decoration-none" style="color: #C5001D;">Trang chủ</a></li>
+            <li class="breadcrumb-item"><a href="san-pham.html" class="text-decoration-none" style="color: #C5001D;">Danh sách sản phẩm</a></li>
+            <li class="breadcrumb-item"><a href="san-pham-banh-bap.html" class="text-decoration-none" style="color: #C5001D;">Bánh Bắp</a></li>
+            <li class="breadcrumb-item active" aria-current="page">B-002N (Số 1)</li>
+          </ol>
+        </nav>
+
+        <div class="row g-4 g-lg-5">
+
+          <!-- Cột trái: ảnh sản phẩm và nút chia sẻ -->
+          <div class="col-lg-5">
+            <div class="bg-white border rounded-4 p-3 shadow-sm">
+              <img src="../../assets/img/san-pham/banh-bap/banh-bap-b-002n.png"
+                   alt="B-002N (Số 1)"
+                   class="img-fluid w-100 d-block"
+                   style="aspect-ratio: 1; object-fit: contain;">
+            </div>
+            <div class="d-flex align-items-center gap-3 mt-3">
+              <span class="small text-secondary text-uppercase fw-semibold">Chia sẻ</span>
+              <a href="#" class="btn btn-outline-secondary btn-sm rounded-circle d-flex align-items-center justify-content-center" style="width: 34px; height: 34px;" aria-label="Chia sẻ Facebook">
+                <i class="bi bi-facebook"></i>
+              </a>
+              <button type="button" class="btn btn-outline-secondary btn-sm rounded-circle d-flex align-items-center justify-content-center" style="width: 34px; height: 34px;" aria-label="Sao chép liên kết">
+                <i class="bi bi-link-45deg"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Cột phải: tên, SKU, giá, mô tả, nút liên hệ, chính sách -->
+          <div class="col-lg-7">
+            <h1 class="h2 fw-bold mb-2" style="font-family: Georgia, serif;">B-002N (Số 1)</h1>
+            <div class="text-secondary small mb-3">
+              SKU: <span class="fw-semibold text-dark">B-002N</span>
+            </div>
+
+            <div class="fs-3 fw-bold mb-3" style="color: #C5001D;">Liên hệ</div>
+
+            <p class="text-secondary mb-1">
+              Sản phẩm được giao sau 2 giờ kể từ khi đặt bánh.<br>
+              (Đơn đặt sau 17h00 sẽ được giao vào ngày hôm sau)
+            </p>
+            <p class="text-secondary mb-4">
+              Mẫu bánh sẽ được giao ngẫu nhiên, tùy theo mẫu có sẵn tại cửa hàng.
+            </p>
+
+            <!-- Nút mở modal báo giá và các kênh liên hệ nhanh -->
+            <div class="d-flex flex-wrap align-items-center gap-3 mb-4">
+              <button type="button" class="btn rounded-pill px-4 fw-semibold text-white" style="background-color: #C5001D;" data-bs-toggle="modal" data-bs-target="#quoteModal">
+                <i class="bi bi-telephone me-2"></i>Liên hệ để nhận báo giá
+              </button>
+              <div class="d-flex align-items-center gap-2">
+                <span class="small text-secondary">Hoặc liên hệ qua</span>
+                <a href="#" aria-label="Messenger"><img src="../../assets/img/givral/svg/Facebook_Messenger_logo_2025-1.svg" alt="Messenger" style="height: 30px;"></a>
+                <a href="#" aria-label="Zalo"><img src="../../assets/img/givral/svg/Icon_of_Zalo-1.svg" alt="Zalo" style="height: 30px;"></a>
+                <a href="tel:0944630055" aria-label="Gọi điện"><img src="../../assets/img/givral/svg/Group-1000005171.svg" alt="Gọi điện" style="height: 30px;"></a>
+              </div>
+            </div>
+
+            <!--
+              Dải chính sách: 3 cột trên desktop (col-md-4), 1 cột trên mobile.
+              Icon nằm trong assets/img/givral/svg/ (đã tải nội bộ).
+            -->
+            <div class="row g-3 border-top pt-4">
+              <div class="col-md-4">
+                <div class="d-flex align-items-start gap-2">
+                  <img src="../../assets/img/givral/svg/ship-icon.svg" alt="" style="height: 24px;">
+                  <div class="small text-secondary">Giao hàng với đơn hàng từ <strong class="text-dark">200.000đ</strong> trở lên</div>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="d-flex align-items-start gap-2">
+                  <img src="../../assets/img/givral/svg/store-icon.svg" alt="" style="height: 24px;">
+                  <div class="small text-secondary">Ưu đãi mỗi tuần</div>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="d-flex align-items-start gap-2">
+                  <img src="../../assets/img/givral/svg/return-icon.svg" alt="" style="height: 24px;">
+                  <div class="small text-secondary">Bánh tươi mỗi ngày</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
     </section>
+
+    <!--
+      Sản phẩm liên quan
+      Lưới 4 cột desktop (col-lg-3), 2 cột mobile (col-6).
+    -->
+    <section class="py-4 py-lg-5" style="background-color: #FFFBF0; background-image: url('../../assets/img/givral/svg/slc-grid.svg');">
+      <div class="container">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-4">
+          <h2 class="fw-bold mb-0" style="font-family: Georgia, serif;">Sản Phẩm Liên Quan</h2>
+          <a href="san-pham.html" class="text-decoration-none fw-semibold" style="color: #C5001D;">Xem tất cả sản phẩm →</a>
+        </div>
+
+        <div class="row g-4">
+
+          <!-- Sản phẩm liên quan 1 -->
+          <div class="col-6 col-lg-3">
+            <div class="card h-100 border-0 text-center shadow-sm">
+              <img src="../../assets/img/san-pham/banh-bap/b-013.png" class="card-img-top p-3" alt="B-013" style="aspect-ratio: 1; object-fit: contain;" loading="lazy">
+              <div class="card-body">
+                <h3 class="h6 card-title text-uppercase fw-bold">B-013</h3>
+                <a href="san-pham-chi-tiet.html" class="btn btn-sm rounded-pill text-white" style="background-color: #C5001D;">
+                  <i class="bi bi-bag me-1"></i>Xem chi tiết
+                </a>
+                <div class="mt-2 text-secondary small">Liên hệ</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sản phẩm liên quan 2 -->
+          <div class="col-6 col-lg-3">
+            <div class="card h-100 border-0 text-center shadow-sm">
+              <img src="../../assets/img/san-pham/banh-bap/b-009.png" class="card-img-top p-3" alt="B-009" style="aspect-ratio: 1; object-fit: contain;" loading="lazy">
+              <div class="card-body">
+                <h3 class="h6 card-title text-uppercase fw-bold">B-009</h3>
+                <a href="san-pham-chi-tiet.html" class="btn btn-sm rounded-pill text-white" style="background-color: #C5001D;">
+                  <i class="bi bi-bag me-1"></i>Xem chi tiết
+                </a>
+                <div class="mt-2 text-secondary small">Liên hệ</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sản phẩm liên quan 3 -->
+          <div class="col-6 col-lg-3">
+            <div class="card h-100 border-0 text-center shadow-sm">
+              <img src="../../assets/img/san-pham/banh-bap/b-008.png" class="card-img-top p-3" alt="B-008" style="aspect-ratio: 1; object-fit: contain;" loading="lazy">
+              <div class="card-body">
+                <h3 class="h6 card-title text-uppercase fw-bold">B-008</h3>
+                <a href="san-pham-chi-tiet.html" class="btn btn-sm rounded-pill text-white" style="background-color: #C5001D;">
+                  <i class="bi bi-bag me-1"></i>Xem chi tiết
+                </a>
+                <div class="mt-2 text-secondary small">Liên hệ</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sản phẩm liên quan 4 -->
+          <div class="col-6 col-lg-3">
+            <div class="card h-100 border-0 text-center shadow-sm">
+              <img src="../../assets/img/san-pham/banh-bap/b-007.png" class="card-img-top p-3" alt="B-007" style="aspect-ratio: 1; object-fit: contain;" loading="lazy">
+              <div class="card-body">
+                <h3 class="h6 card-title text-uppercase fw-bold">B-007</h3>
+                <a href="san-pham-chi-tiet.html" class="btn btn-sm rounded-pill text-white" style="background-color: #C5001D;">
+                  <i class="bi bi-bag me-1"></i>Xem chi tiết
+                </a>
+                <div class="mt-2 text-secondary small">Liên hệ</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <div id="site-footer"></div>
 
+  <!--
+    Modal gửi yêu cầu báo giá (#quoteModal)
+    Dùng Bootstrap Modal; form chỉ minh họa phía client, không gửi dữ liệu đi đâu.
+  -->
+  <div class="modal fade" id="quoteModal" tabindex="-1" aria-labelledby="quoteModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content rounded-4 border-0">
+        <div class="modal-header border-0">
+          <h2 class="modal-title h5 fw-bold" id="quoteModalLabel" style="font-family: Georgia, serif;">Gửi yêu cầu báo giá đến Một Miếng</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+        </div>
+        <div class="modal-body">
+
+          <!-- Tóm tắt sản phẩm đang yêu cầu -->
+          <div class="d-flex align-items-center gap-3 border rounded-3 p-3 mb-4">
+            <img src="../../assets/img/san-pham/banh-bap/banh-bap-b-002n.png" alt="B-002N (Số 1)" style="width: 72px; height: 72px; object-fit: contain;">
+            <div>
+              <div class="fw-semibold">B-002N (Số 1)</div>
+              <div class="text-secondary small">Liên hệ</div>
+            </div>
+          </div>
+
+          <form class="row g-3" novalidate>
+            <input type="hidden" name="ten-san-pham" value="B-002N (Số 1)">
+
+            <div class="col-md-6">
+              <label for="quoteName" class="form-label">Họ và Tên <span class="text-danger">*</span></label>
+              <input type="text" class="form-control" id="quoteName" name="your-name" placeholder="Họ và tên" required>
+            </div>
+
+            <div class="col-md-6">
+              <label for="quotePhone" class="form-label">Số điện thoại <span class="text-danger">*</span></label>
+              <input type="tel" class="form-control" id="quotePhone" name="tel" placeholder="Số điện thoại" maxlength="10" required>
+            </div>
+
+            <div class="col-md-6">
+              <label for="quoteEmail" class="form-label">Email <span class="text-danger">*</span></label>
+              <input type="email" class="form-control" id="quoteEmail" name="your-email" placeholder="Nhập email" required>
+            </div>
+
+            <div class="col-md-6">
+              <label for="quoteSubject" class="form-label">Yêu cầu <span class="text-danger">*</span></label>
+              <select class="form-select" id="quoteSubject" name="your-subject" required>
+                <option value="Báo giá" selected>Báo giá</option>
+                <option value="Đặt hàng">Đặt hàng</option>
+                <option value="Khác">Khác</option>
+              </select>
+            </div>
+
+            <div class="col-12">
+              <label for="quoteMessage" class="form-label">Nội dung yêu cầu <span class="text-danger">*</span></label>
+              <textarea class="form-control" id="quoteMessage" name="your-message" rows="4" placeholder="Nội dung yêu cầu" required></textarea>
+            </div>
+
+            <div class="col-12 d-flex flex-wrap align-items-center justify-content-between gap-2">
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" value="" id="quoteAgree">
+                <label class="form-check-label small text-secondary" for="quoteAgree">
+                  Tôi đồng ý với <a href="../chinh-sach/bao-mat-thong-tin.html" class="text-decoration-none" style="color: #C5001D;">chính sách bảo mật</a>
+                </label>
+              </div>
+              <button type="submit" class="btn rounded-pill px-4 fw-semibold text-white" style="background-color: #C5001D;">Gửi yêu cầu</button>
+            </div>
+          </form>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!--
+    Thứ tự nạp script bắt buộc:
+      1. Popper.js (phụ thuộc của Bootstrap cho dropdown/tooltip).
+      2. Bootstrap 5.3.9 JS (xử lý collapse Mega Menu, modal báo giá).
+      3. assets/js/main.js (nạp header/footer và chuẩn hóa đường dẫn).
+  -->
   <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.min.js" integrity="sha384-89aa4glufciPv46aKltztWQEmk+Tu9W2RhzXr6VcnUUEub7F8+06RcL2RYLCOHUq" crossorigin="anonymous"></script>
   <script src="../../assets/js/main.js"></script>

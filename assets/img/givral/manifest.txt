@@ -308,3 +308,7 @@ assets/img/givral/news/BANNER-TIN-TUC-2000X1125-1.jpg	https://givralbakery.com.v
 assets/img/givral/svg/line-svg.svg	https://givralbakery.com.vn/template/assets/images/line-svg.svg	31000
 assets/img/givral/svg/slc-grid.svg	https://givralbakery.com.vn/template/assets/images/slc-grid.svg	419600
 assets/img/givral/other/bg-ft.png	https://givralbakery.com.vn/template/assets/images/bg-ft.png	285800
+assets/img/givral/svg/ship-icon.svg	https://givralbakery.com.vn/wp-content/uploads/2025/03/ship-icon.svg	6309
+assets/img/givral/svg/store-icon.svg	https://givralbakery.com.vn/wp-content/uploads/2025/03/store-icon.svg	5408
+assets/img/givral/svg/return-icon.svg	https://givralbakery.com.vn/wp-content/uploads/2025/03/return-icon.svg	3324
+assets/img/givral/banner/dat-banh-24h-ok.jpg	https://givralbakery.com.vn/wp-content/uploads/2025/05/dat-banh-24h-ok.jpg	68608
