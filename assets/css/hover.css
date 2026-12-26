@@ -56,35 +56,52 @@
   box-shadow: none;
 }
 
-/* Nút đỏ thương hiệu đang tô nền bằng inline style (vd "Xem chi tiết", "Mua Ngay"):
-   đổi sang đỏ nhạt hơn khi hover */
-.btn[style*="#C5001D"]:hover {
-  background-color: #D62844 !important;
-  border-color: #D62844 !important;
+/* 6. Nút tô nền đỏ thương hiệu (chữ trắng: "Đặt bánh", "Xem chi tiết", "Mua Ngay"...):
+   hover đảo sang nền hồng nhạt, chữ đỏ */
+.btn[style*="#C5001D"]:hover,
+.btn.btn-danger:hover,
+.btn[data-bs-toggle="tab"].active:hover {
+  background-color: #FFE9ED !important;
+  border-color: #C5001D !important;
+  color: #C5001D !important;
 }
 
-/* Nút "Đặt bánh" trên header (btn-danger): đổi sang đỏ nhạt hơn khi hover */
-.btn.btn-danger:hover {
-  background-color: #D62844 !important;
-  border-color: #D62844 !important;
-  color: #fff !important;
-}
-
-/* 6. Thanh tab sản phẩm (Bootstrap Tabs): tab đang chọn tô nền đỏ thương hiệu,
-   tab khác chỉ viền đỏ nên màu sáng theo đúng tab đang mở */
+/* 7. Thanh tab sản phẩm: tab đang chọn tô nền đỏ thương hiệu, tab khác chỉ viền đỏ */
 .btn[data-bs-toggle="tab"].active {
   background-color: #C5001D;
   border-color: #C5001D;
   color: #fff;
 }
 
-.btn[data-bs-toggle="tab"].active:hover {
-  background-color: #D62844 !important;
-  border-color: #D62844 !important;
+/* 8. Nút viền (nền trắng, chữ màu): hover đảo sang nền đỏ thương hiệu, chữ trắng */
+.btn-outline-danger:hover,
+.btn-outline-secondary:hover,
+.btn-outline-primary:hover {
+  background-color: #C5001D !important;
+  border-color: #C5001D !important;
   color: #fff !important;
 }
 
-/* 7. Liên kết dạng chữ: gạch chân khi hover (bỏ qua nút, khối nội dung và menu) */
+/* 9. Nút nền sáng (btn-light): hover chuyển sang nền đỏ thương hiệu, chữ trắng */
+.btn-light:hover {
+  background-color: #C5001D !important;
+  border-color: #C5001D !important;
+  color: #fff !important;
+}
+
+/* 10. Nút viền sáng trên nền tối (btn-outline-light): hover nền trắng, chữ đỏ */
+.btn-outline-light:hover {
+  background-color: #fff !important;
+  border-color: #fff !important;
+  color: #C5001D !important;
+}
+
+/* 11. Nút dạng chữ (btn-link, nút xóa trong giỏ): hover chuyển sang đỏ thương hiệu */
+.btn-link:hover {
+  color: #C5001D !important;
+}
+
+/* 12. Liên kết dạng chữ: gạch chân khi hover (bỏ qua nút, khối nội dung và menu) */
 a.text-decoration-none:not(.btn):not(.d-flex):not(.nav-link):hover,
 footer a:hover {
   text-decoration: underline !important;
@@ -95,12 +112,12 @@ footer a:hover {
   text-decoration: none !important;
 }
 
-/* 8. Liên kết danh mục ở sidebar lọc: đổi màu đỏ khi hover */
+/* 13. Liên kết danh mục ở sidebar lọc: đổi màu đỏ khi hover */
 .list-unstyled a.text-secondary:hover {
   color: #C5001D !important;
 }
 
-/* 9. Ảnh bảng giỏ hàng phóng nhẹ khi hover vào dòng sản phẩm */
+/* 14. Ảnh bảng giỏ hàng phóng nhẹ khi hover vào dòng sản phẩm */
 .table img {
   transition: transform .25s ease;
 }
@@ -109,7 +126,7 @@ footer a:hover {
   transform: scale(1.08);
 }
 
-/* 10. Ảnh banner/tile bọc trong liên kết dạng khối: phóng nhẹ khi hover */
+/* 15. Ảnh banner/tile bọc trong liên kết dạng khối: phóng nhẹ khi hover */
 a.d-block.rounded-4 {
   overflow: hidden;
 }
