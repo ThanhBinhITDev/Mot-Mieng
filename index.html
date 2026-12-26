@@ -9,8 +9,23 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
 </head>
 <body>
+
+  <!--
+    Trang chủ: Một Miếng (index.html)
+    Bố cục từ trên xuống: Header -> Hero Slider -> Main (6 section) -> Footer.
+    Header và footer được nạp động từ include/header.html và include/footer.html
+    thông qua assets/js/main.js.
+    Thứ tự script cuối trang: Popper -> Bootstrap 5.3.9 JS -> assets/js/main.js.
+  -->
+
+  <!-- Điểm gắn partial Header (nguồn: include/header.html) -->
   <div id="site-header"></div>
 
+  <!--
+    Hero Slider đầu trang (#homeSlider)
+    Component: Bootstrap Carousel (hiệu ứng carousel-fade, tự chuyển mỗi 5000ms).
+    Số lượng indicator (0-9) phải khớp với số phần tử .carousel-item.
+  -->
   <section id="homeSlider" class="carousel slide carousel-fade" data-bs-ride="carousel" aria-label="Slider sản phẩm Một Miếng">
     <div class="carousel-indicators">
       <button type="button" data-bs-target="#homeSlider" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
@@ -18,10 +33,30 @@
       <button type="button" data-bs-target="#homeSlider" data-bs-slide-to="2" aria-label="Slide 3"></button>
       <button type="button" data-bs-target="#homeSlider" data-bs-slide-to="3" aria-label="Slide 4"></button>
       <button type="button" data-bs-target="#homeSlider" data-bs-slide-to="4" aria-label="Slide 5"></button>
+      <button type="button" data-bs-target="#homeSlider" data-bs-slide-to="5" aria-label="Slide 6"></button>
+      <button type="button" data-bs-target="#homeSlider" data-bs-slide-to="6" aria-label="Slide 7"></button>
+      <button type="button" data-bs-target="#homeSlider" data-bs-slide-to="7" aria-label="Slide 8"></button>
+      <button type="button" data-bs-target="#homeSlider" data-bs-slide-to="8" aria-label="Slide 9"></button>
+      <button type="button" data-bs-target="#homeSlider" data-bs-slide-to="9" aria-label="Slide 10"></button>
     </div>
     <div class="carousel-inner">
       <div class="carousel-item active" data-bs-interval="5000">
-        <img src="assets/img/givral/banner/banner-web-KEM2-1536x747.jpg" class="d-block w-100" alt="Banner bánh kem" fetchpriority="high">
+        <img src="assets/img/givral/banner/BANNER-WEB.jpg" class="d-block w-100" alt="Banner One Miếng" fetchpriority="high">
+      </div>
+      <div class="carousel-item" data-bs-interval="5000">
+        <img src="assets/img/givral/banner/banner-trang-chu-01-1.jpg" class="d-block w-100" alt="Bánh tươi Một Miếng" loading="lazy">
+      </div>
+      <div class="carousel-item" data-bs-interval="5000">
+        <img src="assets/img/givral/banner/banner-trang-chu-03.jpg" class="d-block w-100" alt="Bánh kem Một Miếng" loading="lazy">
+      </div>
+      <div class="carousel-item" data-bs-interval="5000">
+        <img src="assets/img/givral/banner/banner-trang-chu-02.jpg" class="d-block w-100" alt="Tinh hoa nghệ nhân Một Miếng" loading="lazy">
+      </div>
+      <div class="carousel-item" data-bs-interval="5000">
+        <img src="assets/img/givral/banner/banner-trang-chu-04.jpg" class="d-block w-100" alt="Bánh kem Một Miếng" loading="lazy">
+      </div>
+      <div class="carousel-item" data-bs-interval="5000">
+        <img src="assets/img/givral/banner/banner-web-KEM2-1536x747.jpg" class="d-block w-100" alt="Bánh kem Một Miếng" loading="lazy">
       </div>
       <div class="carousel-item" data-bs-interval="5000">
         <img src="assets/img/givral/news/3aa-1536x746.jpg" class="d-block w-100" alt="Bánh tươi Một Miếng" loading="lazy">
@@ -46,12 +81,693 @@
     </button>
   </section>
 
-  <main class="container py-4">
-    <!-- đây là trang nội dung mọi người viết nội dung đây  -->
-  </main>
+<!--
+  Nội dung chính trang chủ (<main>)
+  Thứ tự section: Cam kết thương hiệu -> Danh mục nổi bật -> Sản phẩm nổi bật
+  -> Banner quảng cáo -> Hệ thống cửa hàng -> Ưu đãi & Sự kiện.
+-->
+<main>
 
+  <!--
+    Section 1: Dải cam kết thương hiệu (USP)
+    Lưới responsive: 2 cột trên mobile (col-6), 4 cột trên desktop (col-lg-3).
+  -->
+  <section class="py-4 text-white" style="background-color: #C5001D;">
+    <div class="container">
+      <div class="row g-4 text-center">
+        <div class="col-6 col-lg-3">
+          <div class="d-flex flex-column align-items-center gap-2">
+            <img src="assets/img/givral/svg/icon-bri-1.svg" alt="" style="height: 52px;">
+            <div class="fw-semibold">Tinh chọn nguyên liệu thượng hạng</div>
+            <img src="assets/img/givral/svg/gr-star.svg" alt="" style="height: 18px;">
+          </div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <div class="d-flex flex-column align-items-center gap-2">
+            <img src="assets/img/givral/svg/icon-bri-2.svg" alt="" style="height: 52px;">
+            <div class="fw-semibold">Tinh hoa từ đôi tay nghệ nhân</div>
+            <img src="assets/img/givral/svg/gr-star.svg" alt="" style="height: 18px;">
+          </div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <div class="d-flex flex-column align-items-center gap-2">
+            <img src="assets/img/givral/svg/icon-bri-3.svg" alt="" style="height: 52px;">
+            <div class="fw-semibold">Vị ngon vượt thời gian</div>
+            <img src="assets/img/givral/svg/gr-star.svg" alt="" style="height: 18px;">
+          </div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <div class="d-flex flex-column align-items-center gap-2">
+            <img src="assets/img/givral/svg/icon-bri-4.svg" alt="" style="height: 52px;">
+            <div class="fw-semibold">Tuyệt tác hoa mỗi khẩu vị</div>
+            <img src="assets/img/givral/svg/gr-star.svg" alt="" style="height: 18px;">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!--
+    Section 2: Giới thiệu danh mục nổi bật (#categorySlider)
+    - Cột trái (col-lg-7): Bootstrap Carousel gồm 5 danh mục, tự chuyển mỗi 5000ms.
+    - Cột phải (col-lg-5): 3 ảnh thumbnail điều khiển nhanh slide 0, 1, 2 qua data-bs-slide-to.
+  -->
+  <section class="position-relative overflow-hidden" style="background-color: #FFFBF0; background-image: url('assets/img/givral/svg/slc-grid.svg');">
+    <div class="container py-5">
+      <div class="row align-items-end g-4">
+
+        <!-- Cột trái: carousel thông tin và ảnh danh mục -->
+        <div class="col-lg-7">
+          <div id="categorySlider" class="carousel slide" data-bs-ride="carousel" data-bs-interval="5000">
+            <div class="carousel-inner">
+
+              <!-- Bánh Kem -->
+              <div class="carousel-item active">
+                <div class="row align-items-center g-4">
+                  <div class="col-md-6">
+                    <h2 class="display-4 fw-bold" style="color: #C5001D; font-family: Georgia, serif;">Bánh Kem</h2>
+                    <p class="my-3 text-secondary">
+                      Bánh Kem được làm từ cốt bánh bông lan mềm mịn, hòa quyện với lớp kem tươi
+                      béo nhẹ, được trang trí khéo léo tạo nên vẻ ngoài hấp dẫn và tinh tế.
+                    </p>
+                    <a href="#" class="btn rounded-pill px-4 fw-semibold" style="background-color: #C5001D; color: #fff;">Xem chi tiết</a>
+                  </div>
+                  <div class="col-md-6">
+                    <img src="assets/img/givral/product/banh-sinh-nhat-trai-tim.png"
+                         alt="Bánh Kem Một Miếng"
+                         class="img-fluid d-block mx-auto"
+                         style="max-height: 380px; transform: rotate(-15deg);">
+                  </div>
+                </div>
+              </div>
+
+              <!-- Bánh Nướng -->
+              <div class="carousel-item">
+                <div class="row align-items-center g-4">
+                  <div class="col-md-6">
+                    <h2 class="display-4 fw-bold" style="color: #C5001D; font-family: Georgia, serif;">Bánh Nướng</h2>
+                    <p class="my-3 text-secondary">
+                      Lấy cảm hứng từ nghệ thuật làm bánh Pháp, dòng bánh nướng Một Miếng chinh phục
+                      thực khách bởi lớp vỏ vàng óng, thơm bơ nhẹ nhàng.
+                    </p>
+                    <a href="#" class="btn rounded-pill px-4 fw-semibold" style="background-color: #C5001D; color: #fff;">Xem chi tiết</a>
+                  </div>
+                  <div class="col-md-6">
+                    <img src="assets/img/givral/product/banh-nuong.png"
+                         alt="Bánh Nướng Một Miếng"
+                         class="img-fluid d-block mx-auto"
+                         style="max-height: 380px; transform: rotate(-15deg);">
+                  </div>
+                </div>
+              </div>
+
+              <!-- Bánh Bắp -->
+              <div class="carousel-item">
+                <div class="row align-items-center g-4">
+                  <div class="col-md-6">
+                    <h2 class="display-4 fw-bold" style="color: #C5001D; font-family: Georgia, serif;">Bánh Bắp</h2>
+                    <p class="my-3 text-secondary">
+                      Dòng bánh bắp của Một Miếng là một trong những lựa chọn được yêu thích nhất,
+                      nổi bật với lớp kem bắp béo ngậy, cốt bông lan mềm mịn và hương vị ngọt dịu.
+                    </p>
+                    <a href="#" class="btn rounded-pill px-4 fw-semibold" style="background-color: #C5001D; color: #fff;">Xem chi tiết</a>
+                  </div>
+                  <div class="col-md-6">
+                    <img src="assets/img/givral/product/banh-cheese.png"
+                         alt="Bánh Bắp Một Miếng"
+                         class="img-fluid d-block mx-auto"
+                         style="max-height: 380px; transform: rotate(-15deg);">
+                  </div>
+                </div>
+              </div>
+
+              <!-- Tea Break -->
+              <div class="carousel-item">
+                <div class="row align-items-center g-4">
+                  <div class="col-md-6">
+                    <h2 class="display-4 fw-bold" style="color: #C5001D; font-family: Georgia, serif;">Tea Break</h2>
+                    <p class="my-3 text-secondary">
+                      Dòng bánh Tea Break Một Miếng là điểm nhấn thanh lịch cho mọi buổi tiệc trà,
+                      họp mặt hay món quà đầy ý nghĩa.
+                    </p>
+                    <a href="#" class="btn rounded-pill px-4 fw-semibold" style="background-color: #C5001D; color: #fff;">Xem chi tiết</a>
+                  </div>
+                  <div class="col-md-6">
+                    <img src="assets/img/givral/product/tea-break2-FIX.png"
+                         alt="Tea Break Một Miếng"
+                         class="img-fluid d-block mx-auto"
+                         style="max-height: 380px; transform: rotate(-15deg);">
+                  </div>
+                </div>
+              </div>
+
+              <!-- Một Miếng Gelato -->
+              <div class="carousel-item">
+                <div class="row align-items-center g-4">
+                  <div class="col-md-6">
+                    <h2 class="display-4 fw-bold" style="color: #C5001D; font-family: Georgia, serif;">Một Miếng Gelato</h2>
+                    <p class="my-3 text-secondary">
+                      Dòng kem Một Miếng Gelato mang đến trải nghiệm kem Ý đích thực với chất kem
+                      mềm mịn, ít béo và tươi mát.
+                    </p>
+                    <a href="#" class="btn rounded-pill px-4 fw-semibold" style="background-color: #C5001D; color: #fff;">Xem chi tiết</a>
+                  </div>
+                  <div class="col-md-6">
+                    <img src="assets/img/givral/product/gelato-FIX.png"
+                         alt="Gelato Một Miếng"
+                         class="img-fluid d-block mx-auto"
+                         style="max-height: 380px; transform: rotate(-15deg);">
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <!-- Cột phải: nút chọn nhanh danh mục (slide 0-2 của #categorySlider) -->
+        <div class="col-lg-5">
+          <div class="row g-3">
+            <div class="col-4">
+              <button type="button" data-bs-target="#categorySlider" data-bs-slide-to="0"
+                      class="btn w-100 p-2 text-center border-0 bg-transparent">
+                <img src="assets/img/givral/product/BANH-SN-821x612-5.png" alt="Bánh Kem"
+                     class="img-fluid rounded border" style="aspect-ratio: 1; object-fit: cover;">
+                <div class="small mt-2 fw-semibold">Bánh Kem</div>
+              </button>
+            </div>
+            <div class="col-4">
+              <button type="button" data-bs-target="#categorySlider" data-bs-slide-to="1"
+                      class="btn w-100 p-2 text-center border-0 bg-transparent">
+                <img src="assets/img/givral/product/banh-nuong.png" alt="Bánh Nướng"
+                     class="img-fluid rounded border" style="aspect-ratio: 1; object-fit: cover;">
+                <div class="small mt-2 fw-semibold">Bánh Nướng</div>
+              </button>
+            </div>
+            <div class="col-4">
+              <button type="button" data-bs-target="#categorySlider" data-bs-slide-to="2"
+                      class="btn w-100 p-2 text-center border-0 bg-transparent">
+                <img src="assets/img/givral/product/banh-cheese.png" alt="Bánh Bắp"
+                     class="img-fluid rounded border" style="aspect-ratio: 1; object-fit: cover;">
+                <div class="small mt-2 fw-semibold">Bánh Bắp</div>
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!--
+    Section 3: Sản phẩm nổi bật (Bootstrap Tabs: #productTab)
+    Gồm 4 tab: Bánh Bắp (mặc định mở), Bánh Kem Jelly, Bánh Nướng, Một Miếng Gelato.
+    Mỗi sản phẩm sử dụng Bootstrap Card (ảnh, tên, nút thao tác, giá/Liên hệ).
+  -->
+  <section class="container py-5">
+    <h2 class="text-center fw-bold mb-4" style="font-family: Georgia, serif;">Sản Phẩm Nổi Bật</h2>
+
+    <!-- Thanh điều hướng 4 tab sản phẩm -->
+    <nav class="d-flex justify-content-center flex-wrap gap-2 mb-4" id="productTab" role="tablist">
+      <button class="btn rounded-pill px-4 active" data-bs-toggle="tab" data-bs-target="#tab-banh-bap"
+              type="button" role="tab" style="background-color: #C5001D; color: #fff;">Bánh Bắp</button>
+      <button class="btn btn-outline-danger rounded-pill px-4" data-bs-toggle="tab" data-bs-target="#tab-jelly"
+              type="button" role="tab">Bánh Kem Jelly</button>
+      <button class="btn btn-outline-danger rounded-pill px-4" data-bs-toggle="tab" data-bs-target="#tab-banh-nuong"
+              type="button" role="tab">Bánh Nướng</button>
+      <button class="btn btn-outline-danger rounded-pill px-4" data-bs-toggle="tab" data-bs-target="#tab-gelato"
+              type="button" role="tab">Một Miếng Gelato</button>
+    </nav>
+
+    <!-- Nội dung tương ứng của 4 tab sản phẩm -->
+    <div class="tab-content">
+
+      <!-- Tab: Bánh Bắp (4 cột desktop, 2 cột mobile) -->
+      <div class="tab-pane fade show active" id="tab-banh-bap" role="tabpanel">
+        <div class="row g-4">
+          <div class="col-6 col-md-3">
+            <div class="card h-100 border-0 text-center shadow-sm">
+              <img src="assets/img/givral/product/B-028-300x300.png" class="card-img-top p-3" alt="B-028 (Số 1)" style="aspect-ratio: 1; object-fit: contain;">
+              <div class="card-body">
+                <h6 class="card-title text-uppercase">B-028 (Số 1)</h6>
+                <a href="#" class="btn btn-sm rounded-pill text-white" style="background-color: #C5001D;">
+                  <i class="bi bi-bag me-1"></i>Xem chi tiết
+                </a>
+                <div class="mt-2 text-secondary small">Liên hệ</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="card h-100 border-0 text-center shadow-sm">
+              <img src="assets/img/givral/product/B-025-300x300.png" class="card-img-top p-3" alt="B-025 (Số 1)" style="aspect-ratio: 1; object-fit: contain;">
+              <div class="card-body">
+                <h6 class="card-title text-uppercase">B-025 (Số 1)</h6>
+                <a href="#" class="btn btn-sm rounded-pill text-white" style="background-color: #C5001D;">
+                  <i class="bi bi-bag me-1"></i>Xem chi tiết
+                </a>
+                <div class="mt-2 text-secondary small">Liên hệ</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="card h-100 border-0 text-center shadow-sm">
+              <img src="assets/img/givral/product/B-023-300x300.png" class="card-img-top p-3" alt="B-023 (Số 0)" style="aspect-ratio: 1; object-fit: contain;">
+              <div class="card-body">
+                <h6 class="card-title text-uppercase">B-023 (Số 0)</h6>
+                <a href="#" class="btn btn-sm rounded-pill text-white" style="background-color: #C5001D;">
+                  <i class="bi bi-bag me-1"></i>Xem chi tiết
+                </a>
+                <div class="mt-2 text-secondary small">Liên hệ</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="card h-100 border-0 text-center shadow-sm">
+              <img src="assets/img/givral/product/B-022-300x300.png" class="card-img-top p-3" alt="B-022 (Số 0)" style="aspect-ratio: 1; object-fit: contain;">
+              <div class="card-body">
+                <h6 class="card-title text-uppercase">B-022 (Số 0)</h6>
+                <a href="#" class="btn btn-sm rounded-pill text-white" style="background-color: #C5001D;">
+                  <i class="bi bi-bag me-1"></i>Xem chi tiết
+                </a>
+                <div class="mt-2 text-secondary small">Liên hệ</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="text-center mt-4">
+          <a href="#" class="text-decoration-none fw-semibold" style="color: #C5001D;">Xem tất cả sản phẩm →</a>
+        </div>
+      </div>
+
+      <!-- Tab: Bánh Kem Jelly -->
+      <div class="tab-pane fade" id="tab-jelly" role="tabpanel">
+        <div class="row g-4">
+          <div class="col-6 col-md-4">
+            <div class="card h-100 border-0 text-center shadow-sm">
+              <img src="assets/img/givral/product/DSC08698-1-300x300.png" class="card-img-top p-3" alt="Bánh Kem Jelly Dâu" style="aspect-ratio: 1; object-fit: contain;">
+              <div class="card-body">
+                <h6 class="card-title text-uppercase">Bánh Kem Jelly Dâu</h6>
+                <a href="#" class="btn btn-sm rounded-pill text-white" style="background-color: #C5001D;">
+                  <i class="bi bi-bag me-1"></i>Mua ngay
+                </a>
+                <div class="mt-2 fw-semibold" style="color: #C5001D;">225.000₫</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-md-4">
+            <div class="card h-100 border-0 text-center shadow-sm">
+              <img src="assets/img/givral/product/DSC08603-1-300x300.png" class="card-img-top p-3" alt="Bánh Kem Jelly Chanh Dây" style="aspect-ratio: 1; object-fit: contain;">
+              <div class="card-body">
+                <h6 class="card-title text-uppercase">Bánh Kem Jelly Chanh Dây</h6>
+                <a href="#" class="btn btn-sm rounded-pill text-white" style="background-color: #C5001D;">
+                  <i class="bi bi-bag me-1"></i>Mua ngay
+                </a>
+                <div class="mt-2 fw-semibold" style="color: #C5001D;">225.000₫</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-md-4">
+            <div class="card h-100 border-0 text-center shadow-sm">
+              <img src="assets/img/givral/product/DSC08628-2-300x300.png" class="card-img-top p-3" alt="Bánh Kem Jelly Ổi Hồng" style="aspect-ratio: 1; object-fit: contain;">
+              <div class="card-body">
+                <h6 class="card-title text-uppercase">Bánh Kem Jelly Ổi Hồng</h6>
+                <a href="#" class="btn btn-sm rounded-pill text-white" style="background-color: #C5001D;">
+                  <i class="bi bi-bag me-1"></i>Mua ngay
+                </a>
+                <div class="mt-2 fw-semibold" style="color: #C5001D;">225.000₫</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="text-center mt-4">
+          <a href="#" class="text-decoration-none fw-semibold" style="color: #C5001D;">Xem tất cả sản phẩm →</a>
+        </div>
+      </div>
+
+      <!-- Tab: Bánh Nướng -->
+      <div class="tab-pane fade" id="tab-banh-nuong" role="tabpanel">
+        <div class="row g-4">
+          <div class="col-6 col-md-3">
+            <div class="card h-100 border-0 text-center shadow-sm">
+              <img src="assets/img/givral/product/PATE-CHAUD-BO-ok-1-300x300.png" class="card-img-top p-3" alt="Pate Chaud Bò" style="aspect-ratio: 1; object-fit: contain;">
+              <div class="card-body">
+                <h6 class="card-title text-uppercase">Pate Chaud Bò</h6>
+                <a href="#" class="btn btn-sm rounded-pill text-white" style="background-color: #C5001D;">
+                  <i class="bi bi-bag me-1"></i>Xem chi tiết
+                </a>
+                <div class="mt-2 text-secondary small">Liên hệ</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="card h-100 border-0 text-center shadow-sm">
+              <img src="assets/img/givral/other/X005--300x300.png" class="card-img-top p-3" alt="Pate Chaud" style="aspect-ratio: 1; object-fit: contain;">
+              <div class="card-body">
+                <h6 class="card-title text-uppercase">Pate Chaud</h6>
+                <a href="#" class="btn btn-sm rounded-pill text-white" style="background-color: #C5001D;">
+                  <i class="bi bi-bag me-1"></i>Xem chi tiết
+                </a>
+                <div class="mt-2 text-secondary small">Liên hệ</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="card h-100 border-0 text-center shadow-sm">
+              <img src="assets/img/givral/other/2025-04-11-14-24-27-BR13S9-300x300.png" class="card-img-top p-3" alt="Vạc Bò" style="aspect-ratio: 1; object-fit: contain;">
+              <div class="card-body">
+                <h6 class="card-title text-uppercase">Vạc Bò</h6>
+                <a href="#" class="btn btn-sm rounded-pill text-white" style="background-color: #C5001D;">
+                  <i class="bi bi-bag me-1"></i>Xem chi tiết
+                </a>
+                <div class="mt-2 text-secondary small">Liên hệ</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="card h-100 border-0 text-center shadow-sm">
+              <img src="assets/img/givral/other/2025-04-11-14-27-39-BR13S9-300x300.png" class="card-img-top p-3" alt="Croissant Jambon" style="aspect-ratio: 1; object-fit: contain;">
+              <div class="card-body">
+                <h6 class="card-title text-uppercase">Croissant Jambon</h6>
+                <a href="#" class="btn btn-sm rounded-pill text-white" style="background-color: #C5001D;">
+                  <i class="bi bi-bag me-1"></i>Xem chi tiết
+                </a>
+                <div class="mt-2 text-secondary small">Liên hệ</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="card h-100 border-0 text-center shadow-sm">
+              <img src="assets/img/givral/product/CROISSANT-FROMAGE-ok-300x300.png" class="card-img-top p-3" alt="Croissant Phô Mai" style="aspect-ratio: 1; object-fit: contain;">
+              <div class="card-body">
+                <h6 class="card-title text-uppercase">Croissant Phô Mai</h6>
+                <a href="#" class="btn btn-sm rounded-pill text-white" style="background-color: #C5001D;">
+                  <i class="bi bi-bag me-1"></i>Xem chi tiết
+                </a>
+                <div class="mt-2 text-secondary small">Liên hệ</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="card h-100 border-0 text-center shadow-sm">
+              <img src="assets/img/givral/other/M078--300x300.png" class="card-img-top p-3" alt="Bánh Mì Mứt Thơm" style="aspect-ratio: 1; object-fit: contain;">
+              <div class="card-body">
+                <h6 class="card-title text-uppercase">Bánh Mì Mứt Thơm</h6>
+                <a href="#" class="btn btn-sm rounded-pill text-white" style="background-color: #C5001D;">
+                  <i class="bi bi-bag me-1"></i>Xem chi tiết
+                </a>
+                <div class="mt-2 text-secondary small">Liên hệ</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="card h-100 border-0 text-center shadow-sm">
+              <img src="assets/img/givral/other/M091--300x300.png" class="card-img-top p-3" alt="Bánh Mì Chà Bông" style="aspect-ratio: 1; object-fit: contain;">
+              <div class="card-body">
+                <h6 class="card-title text-uppercase">Bánh Mì Chà Bông</h6>
+                <a href="#" class="btn btn-sm rounded-pill text-white" style="background-color: #C5001D;">
+                  <i class="bi bi-bag me-1"></i>Xem chi tiết
+                </a>
+                <div class="mt-2 text-secondary small">Liên hệ</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="text-center mt-4">
+          <a href="#" class="text-decoration-none fw-semibold" style="color: #C5001D;">Xem tất cả sản phẩm →</a>
+        </div>
+      </div>
+
+      <!-- Tab: Một Miếng Gelato (nhãn NEW đặt tuyệt đối góc trên trái) -->
+      <div class="tab-pane fade" id="tab-gelato" role="tabpanel">
+        <div class="row g-4">
+          <div class="col-6 col-md">
+            <div class="card h-100 border-0 text-center shadow-sm position-relative">
+              <span class="badge position-absolute top-0 start-0 m-2" style="background-color: #C5001D;">NEW</span>
+              <img src="assets/img/givral/news/DUA-300x300.png" class="card-img-top p-3" alt="Gelato Dừa" style="aspect-ratio: 1; object-fit: contain;">
+              <div class="card-body">
+                <h6 class="card-title text-uppercase">Gelato Dừa</h6>
+                <a href="#" class="btn btn-sm rounded-pill text-white" style="background-color: #C5001D;">
+                  <i class="bi bi-bag me-1"></i>Xem chi tiết
+                </a>
+                <div class="mt-2 text-secondary small">Liên hệ</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-md">
+            <div class="card h-100 border-0 text-center shadow-sm position-relative">
+              <span class="badge position-absolute top-0 start-0 m-2" style="background-color: #C5001D;">NEW</span>
+              <img src="assets/img/givral/news/MANG-CAU-300x300.png" class="card-img-top p-3" alt="Gelato Mãng Cầu" style="aspect-ratio: 1; object-fit: contain;">
+              <div class="card-body">
+                <h6 class="card-title text-uppercase">Gelato Mãng Cầu</h6>
+                <a href="#" class="btn btn-sm rounded-pill text-white" style="background-color: #C5001D;">
+                  <i class="bi bi-bag me-1"></i>Xem chi tiết
+                </a>
+                <div class="mt-2 text-secondary small">Liên hệ</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-md">
+            <div class="card h-100 border-0 text-center shadow-sm position-relative">
+              <span class="badge position-absolute top-0 start-0 m-2" style="background-color: #C5001D;">NEW</span>
+              <img src="assets/img/givral/news/HAT-DE-CUOI-300x300.png" class="card-img-top p-3" alt="Gelato Hạt Dẻ" style="aspect-ratio: 1; object-fit: contain;">
+              <div class="card-body">
+                <h6 class="card-title text-uppercase">Gelato Hạt Dẻ</h6>
+                <a href="#" class="btn btn-sm rounded-pill text-white" style="background-color: #C5001D;">
+                  <i class="bi bi-bag me-1"></i>Xem chi tiết
+                </a>
+                <div class="mt-2 text-secondary small">Liên hệ</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-md">
+            <div class="card h-100 border-0 text-center shadow-sm position-relative">
+              <span class="badge position-absolute top-0 start-0 m-2" style="background-color: #C5001D;">NEW</span>
+              <img src="assets/img/givral/product/KEM-MIT-300x300.png" class="card-img-top p-3" alt="Gelato Mít" style="aspect-ratio: 1; object-fit: contain;">
+              <div class="card-body">
+                <h6 class="card-title text-uppercase">Gelato Mít</h6>
+                <a href="#" class="btn btn-sm rounded-pill text-white" style="background-color: #C5001D;">
+                  <i class="bi bi-bag me-1"></i>Xem chi tiết
+                </a>
+                <div class="mt-2 text-secondary small">Liên hệ</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-md">
+            <div class="card h-100 border-0 text-center shadow-sm position-relative">
+              <span class="badge position-absolute top-0 start-0 m-2" style="background-color: #C5001D;">NEW</span>
+              <img src="assets/img/givral/product/KEM-BO-300x300.png" class="card-img-top p-3" alt="Gelato Bơ" style="aspect-ratio: 1; object-fit: contain;">
+              <div class="card-body">
+                <h6 class="card-title text-uppercase">Gelato Bơ</h6>
+                <a href="#" class="btn btn-sm rounded-pill text-white" style="background-color: #C5001D;">
+                  <i class="bi bi-bag me-1"></i>Xem chi tiết
+                </a>
+                <div class="mt-2 text-secondary small">Liên hệ</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="text-center mt-4">
+          <a href="#" class="text-decoration-none fw-semibold" style="color: #C5001D;">Xem tất cả sản phẩm →</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!--
+    Section 4: Banner quảng cáo (#promoBanner)
+    Bootstrap Carousel tự động chuyển slide mỗi 4000ms (không hiển thị nút điều hướng).
+  -->
+  <section class="py-4">
+    <div id="promoBanner" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="4000">
+      <div class="carousel-inner rounded">
+        <div class="carousel-item active">
+          <img src="assets/img/givral/news/1-ok-1536x469.jpg" class="d-block w-100" alt="Ưu đãi Một Miếng">
+        </div>
+        <div class="carousel-item">
+          <img src="assets/img/givral/news/2-ok-1536x469.jpg" class="d-block w-100" alt="Ưu đãi Một Miếng">
+        </div>
+        <div class="carousel-item">
+          <img src="assets/img/givral/news/4-OK-1536x469.jpg" class="d-block w-100" alt="Ưu đãi Một Miếng">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!--
+    Section 5: Hệ thống cửa hàng
+    Bố cục 3 cột: tiêu đề (col-lg-3), bộ lọc khu vực và danh sách cuộn (col-lg-5),
+    ảnh minh họa cửa hàng (col-lg-4).
+    Nền kết hợp lớp hoa văn SVG assets/img/givral/svg/line-svg.svg.
+  -->
+  <section class="text-white py-5 position-relative" style="background-color: #C5001D;">
+    <!-- Lớp hoa văn nền SVG -->
+    <div class="position-absolute top-0 start-0 w-100 h-100" style="background-image: url('assets/img/givral/svg/line-svg.svg'); background-size: cover; opacity: 0.5;"></div>
+
+    <div class="container position-relative">
+      <div class="row g-4 align-items-center">
+
+        <!-- Cột 1: Tiêu đề số lượng cửa hàng -->
+        <div class="col-lg-3 text-center text-lg-start">
+          <h2 class="fw-bold display-6" style="font-family: Georgia, serif;">
+            Hệ thống<br>
+            <span class="text-nowrap">37 cửa hàng</span><br>
+            tại TP.HCM
+          </h2>
+        </div>
+
+        <!-- Cột 2: Bộ lọc khu vực/quận huyện và danh sách cửa hàng -->
+        <div class="col-lg-5">
+          <form class="d-flex flex-column gap-3" role="search">
+            <div class="d-flex gap-2">
+              <div class="input-group rounded-pill overflow-hidden bg-white flex-fill">
+                <span class="input-group-text border-0 bg-white"><img src="assets/img/givral/svg/pin-icon.svg" alt="" style="height: 18px;"></span>
+                <select class="form-select border-0 shadow-none" aria-label="Khu vực">
+                  <option selected disabled>Khu vực</option>
+                  <option value="72">Hồ Chí Minh</option>
+                </select>
+              </div>
+              <div class="input-group rounded-pill overflow-hidden bg-white flex-fill">
+                <span class="input-group-text border-0 bg-white"><img src="assets/img/givral/svg/pin-icon.svg" alt="" style="height: 18px;"></span>
+                <select class="form-select border-0 shadow-none" aria-label="Quận/Huyện">
+                  <option selected disabled>Quận/Huyện</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Danh sách cửa hàng có giới hạn chiều cao và thanh cuộn dọc -->
+            <div class="bg-white text-dark rounded p-3" style="max-height: 260px; overflow-y: auto;">
+              <div class="d-flex flex-column gap-3 small">
+                <div>
+                  <a href="#" class="fw-semibold text-decoration-none" style="color: #C5001D;">Cửa hàng 96 Hàm Nghi</a>
+                  <div>Địa chỉ: 96 Hàm Nghi, Phường Sài Gòn</div>
+                  <div>Hotline: 0565307936</div>
+                </div>
+                <div>
+                  <a href="#" class="fw-semibold text-decoration-none" style="color: #C5001D;">Cửa hàng 282 Hai Bà Trưng</a>
+                  <div>Địa chỉ: 282 Hai Bà Trưng, Phường Tân Định</div>
+                  <div>Hotline: 0909 654 950</div>
+                </div>
+                <div>
+                  <a href="#" class="fw-semibold text-decoration-none" style="color: #C5001D;">Cửa hàng 40 Trần Hưng Đạo</a>
+                  <div>Địa chỉ: 40 Trần Hưng Đạo, Phường Bến Thành</div>
+                  <div>Hotline: 0911866708</div>
+                </div>
+                <div>
+                  <a href="#" class="fw-semibold text-decoration-none" style="color: #C5001D;">Cửa hàng 39C Cao Thắng</a>
+                  <div>Địa chỉ: 39C Cao Thắng, Phường Bàn Cờ</div>
+                  <div>Hotline: 0705338112</div>
+                </div>
+                <div>
+                  <a href="#" class="fw-semibold text-decoration-none" style="color: #C5001D;">Cửa hàng 316 Lê Văn Sỹ</a>
+                  <div>Địa chỉ: 316 Lê Văn Sỹ, Phường Nhiêu Lộc</div>
+                  <div>Hotline: 0911926708</div>
+                </div>
+              </div>
+            </div>
+
+            <a href="#" class="btn btn-light rounded-pill fw-semibold align-self-start px-4">Xem toàn bộ</a>
+          </form>
+        </div>
+
+        <!-- Cột 3: Ảnh minh họa cửa hàng -->
+        <div class="col-lg-4">
+          <img src="assets/img/givral/banner/mockup-8-10.jpg" alt="Cửa hàng Một Miếng"
+               class="img-fluid rounded shadow">
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!--
+    Section 6: Ưu đãi & Sự kiện
+    Lưới responsive: 4 cột desktop (col-lg-3), 2 cột tablet (col-md-6), 1 cột mobile.
+  -->
+  <section class="container py-5">
+    <h2 class="text-center fw-bold mb-4" style="font-family: Georgia, serif;">Ưu Đãi &amp; Sự Kiện</h2>
+
+    <div class="row g-4">
+      <!-- Bài 1: Bộ sưu tập Giáng Sinh -->
+      <div class="col-md-6 col-lg-3">
+        <div class="card h-100 border-0 shadow-sm">
+          <img src="assets/img/givral/news/TIN-TUC-01-1.jpg" class="card-img-top" alt="Tin tức Một Miếng" style="aspect-ratio: 16/10; object-fit: cover;">
+          <div class="card-body">
+            <span class="badge mb-2" style="background-color: #C5001D;">SỰ KIỆN</span>
+            <a href="#" class="d-block text-uppercase fw-bold text-decoration-none text-dark mb-2">
+              Giáng Sinh Ngọt Ngào Cùng Bộ Sưu Tập Bánh Một Miếng
+            </a>
+            <p class="small text-secondary mb-0">
+              Khám phá bộ sưu tập bánh Giáng Sinh Một Miếng 2026 với đa dạng dòng bánh
+              và thiết kế mang đậm sắc màu mùa lễ hội.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bài 2: New Collection -->
+      <div class="col-md-6 col-lg-3">
+        <div class="card h-100 border-0 shadow-sm">
+          <img src="assets/img/givral/news/BANNER-TIN-TUC-2000X1125-1.jpg" class="card-img-top" alt="Tin tức Một Miếng" style="aspect-ratio: 16/10; object-fit: cover;">
+          <div class="card-body">
+            <span class="badge mb-2" style="background-color: #C5001D;">NEW COLLECTION</span>
+            <a href="#" class="d-block text-uppercase fw-bold text-decoration-none text-dark mb-2">
+              New Collection – Một Miếng Ra Mắt Bánh Mới Đầy Hấp Dẫn
+            </a>
+            <p class="small text-secondary mb-0">
+              Có gì mới tại Một Miếng tháng 12? Cùng khám phá các mẫu bánh mới với những
+              hương vị hấp dẫn đang chờ bạn.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bài 3: Ưu đãi Gelato -->
+      <div class="col-md-6 col-lg-3">
+        <div class="card h-100 border-0 shadow-sm">
+          <img src="assets/img/givral/banner/tin-tuc-1-600x337.jpg" class="card-img-top" alt="Tin tức Một Miếng" style="aspect-ratio: 16/10; object-fit: cover;">
+          <div class="card-body">
+            <span class="badge mb-2" style="background-color: #C5001D;">ƯU ĐÃI</span>
+            <a href="#" class="d-block text-uppercase fw-bold text-decoration-none text-dark mb-2">
+              Thưởng Thức Một Miếng Gelato – Nhận Ngay Ưu Đãi Tháng 12!
+            </a>
+            <p class="small text-secondary mb-0">
+              Thêm niềm vui thưởng thức với ưu đãi hấp dẫn từ Một Miếng Gelato!
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bài 4: Sự kiện 20/10 -->
+      <div class="col-md-6 col-lg-3">
+        <div class="card h-100 border-0 shadow-sm">
+          <img src="assets/img/givral/news/3aa-600x292.jpg" class="card-img-top" alt="Tin tức Một Miếng" style="aspect-ratio: 16/10; object-fit: cover;">
+          <div class="card-body">
+            <span class="badge mb-2" style="background-color: #C5001D;">SỰ KIỆN</span>
+            <a href="#" class="d-block text-uppercase fw-bold text-decoration-none text-dark mb-2">
+              Điều Ngọt Ngào Chưa Nói – Món Quà 20/10 Từ Một Miếng
+            </a>
+            <p class="small text-secondary mb-0">
+              Thêm một chút ngọt ngào cho ngày Phụ nữ Việt Nam cùng bộ sưu tập bánh kem
+              20/10 Một Miếng.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+  <!-- Điểm gắn partial Footer (nguồn: include/footer.html) -->
   <div id="site-footer"></div>
 
+  <!--
+    Thứ tự nạp script bắt buộc:
+      1. Popper.js (phụ thuộc của Bootstrap cho dropdown/tooltip).
+      2. Bootstrap 5.3.9 JS (xử lý carousel, collapse Mega Menu, tab sản phẩm).
+      3. assets/js/main.js (nạp header/footer và chuẩn hóa đường dẫn).
+  -->
   <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.min.js" integrity="sha384-89aa4glufciPv46aKltztWQEmk+Tu9W2RhzXr6VcnUUEub7F8+06RcL2RYLCOHUq" crossorigin="anonymous"></script>
   <script src="assets/js/main.js"></script>

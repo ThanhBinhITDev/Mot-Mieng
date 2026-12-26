@@ -298,3 +298,13 @@ assets/img/givral/banner/banner-web-KEM2-600x292.jpg	https://givralbakery.com.vn
 assets/img/givral/banner/banner-web-KEM2-768x374.jpg	https://givralbakery.com.vn/wp-content/uploads/2026/12/banner-web-KEM2-768x374.jpg	212987
 assets/img/givral/banner/banner-web-KEM2.jpg	https://givralbakery.com.vn/wp-content/uploads/2026/12/banner-web-KEM2.jpg	1980041
 assets/img/givral/svg/bg-noti.svg	https://givralbakery.com.vn/template/assets/images/bg-noti.svg	18931
+assets/img/givral/banner/BANNER-WEB.jpg	https://givralbakery.com.vn/wp-content/uploads/2026/12/BANNER-WEB.jpg	523500
+assets/img/givral/banner/banner-trang-chu-01-1.jpg	https://givralbakery.com.vn/wp-content/uploads/2026/12/banner-trang-chu-01-1.jpg	553800
+assets/img/givral/banner/banner-trang-chu-02.jpg	https://givralbakery.com.vn/wp-content/uploads/2026/12/banner-trang-chu-02.jpg	542700
+assets/img/givral/banner/banner-trang-chu-03.jpg	https://givralbakery.com.vn/wp-content/uploads/2026/12/banner-trang-chu-03.jpg	503800
+assets/img/givral/banner/banner-trang-chu-04.jpg	https://givralbakery.com.vn/wp-content/uploads/2026/12/banner-trang-chu-04.jpg	487100
+assets/img/givral/news/TIN-TUC-01-1.jpg	https://givralbakery.com.vn/wp-content/uploads/2026/12/TIN-TUC-01-1.jpg	268400
+assets/img/givral/news/BANNER-TIN-TUC-2000X1125-1.jpg	https://givralbakery.com.vn/wp-content/uploads/2026/12/BANNER-TIN-TUC-2000X1125-1.jpg	176500
+assets/img/givral/svg/line-svg.svg	https://givralbakery.com.vn/template/assets/images/line-svg.svg	31000
+assets/img/givral/svg/slc-grid.svg	https://givralbakery.com.vn/template/assets/images/slc-grid.svg	419600
+assets/img/givral/other/bg-ft.png	https://givralbakery.com.vn/template/assets/images/bg-ft.png	285800

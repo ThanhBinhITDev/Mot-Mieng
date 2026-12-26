@@ -1,5 +1,101 @@
-<footer class="border-top mt-4">
-  <div class="container py-3">
-    <!-- Footer của bạn -->
+<!--
+  Partial: Footer (chân trang dùng chung)
+  Tệp nguồn: include/footer.html
+  Cách sử dụng: được nạp tự động vào <div id="site-footer"></div> bởi assets/js/main.js.
+  Bố cục gồm:
+    - Cột trái: logo Một Miếng (dẫn về trang chủ).
+    - Cột phải: thanh điều hướng phụ, thông tin doanh nghiệp, hotline, mạng xã hội, logo Bộ Công Thương.
+    - Thanh cuối: thông tin bản quyền và liên kết chính sách/bản đồ.
+  Màu nền thương hiệu: #C5001D kết hợp lớp hoa văn nền assets/img/givral/other/bg-ft.png.
+-->
+<footer class="text-white position-relative" style="background-color: #C5001D;">
+
+  <!-- Lớp hoa văn nền phủ toàn bộ footer (độ mờ 0.35 để đảm bảo độ tương phản chữ) -->
+  <div class="position-absolute top-0 start-0 w-100 h-100" style="background-image: url('assets/img/givral/other/bg-ft.png'); background-size: cover; opacity: 0.35;"></div>
+
+  <!-- Khối nội dung chính (position-relative để hiển thị trên lớp hoa văn nền) -->
+  <div class="container position-relative py-4">
+    <div class="row g-4">
+
+      <!-- Cột trái: logo thương hiệu dẫn về trang chủ -->
+      <div class="col-lg-4 d-flex align-items-center justify-content-center justify-content-lg-start">
+        <a href="index.html" class="d-block" style="max-width: 220px;">
+          <img src="assets/img/logo/MotMieng-full.png" alt="Một Miếng" class="img-fluid">
+        </a>
+      </div>
+
+      <!-- Cột phải: thanh điều hướng và thông tin liên hệ -->
+      <div class="col-lg-8">
+
+        <!-- Menu điều hướng phụ trong footer -->
+        <nav class="d-flex flex-wrap gap-3 gap-md-4 justify-content-lg-start justify-content-center">
+          <a class="text-white text-decoration-none" href="pages/san-pham/san-pham-new-collection.html">Bánh Noel</a>
+          <a class="text-white text-decoration-none" href="pages/thong-tin/gioi-thieu.html">Giới thiệu</a>
+          <a class="text-white text-decoration-none" href="pages/san-pham/san-pham.html">Sản phẩm</a>
+          <a class="text-white text-decoration-none" href="pages/thong-tin/he-thong-cua-hang.html">Hệ thống</a>
+          <a class="text-white text-decoration-none" href="pages/tin-tuc/tin-tuc.html">Tin tức</a>
+          <a class="text-white text-decoration-none" href="pages/chinh-sach/chinh-sach-giao-hang.html">Chính sách giao hàng</a>
+          <a class="text-white text-decoration-none" href="pages/thong-tin/lien-he.html">Liên hệ</a>
+          <a class="text-white text-decoration-none" href="pages/thong-tin/tuyen-dung.html">Tuyển dụng</a>
+        </nav>
+
+        <hr class="opacity-25 my-4">
+
+        <div class="row g-4">
+
+          <!-- Thông tin pháp lý và địa chỉ liên hệ doanh nghiệp -->
+          <div class="col-lg-6">
+            <h6 class="fw-bold mb-3">Công ty cổ phần Bánh Một Miếng</h6>
+            <div class="d-flex flex-column gap-2 small">
+              <div>Mã số doanh nghiệp: 0311426136 do sở Kế Hoạch và Đầu Tư TP.Hồ Chí Minh cấp lần đầu ngày 19/12/2011. Đăng ký thay đổi lần thứ 22, ngày 31/07/2025.</div>
+              <div>Trụ sở: Lô II-1B Lê Trọng Tấn, KCN Tân Bình, P. Tây Thạnh, TP.HCM</div>
+              <div>Điện thoại: <a class="text-white" href="tel:(028) 3979 7350">(028) 3979 7350</a></div>
+              <div>Fax: <a class="text-white" href="tel:(028) 3979 7403">(028) 3979 7403</a></div>
+              <div>Email: <a class="text-white" href="mailto:info@saigongivral.com">info@saigongivral.com</a></div>
+            </div>
+          </div>
+
+          <!-- Hotline, mạng xã hội và logo xác nhận Bộ Công Thương -->
+          <div class="col-lg-6 d-flex flex-column">
+            <h6 class="fw-bold mb-3">Hotline:</h6>
+            <div class="d-flex flex-column gap-2 small mb-4">
+              <div>
+                <span class="fw-semibold">Hồ Chí Minh:</span>
+                <a class="text-white text-decoration-none ms-2" href="tel:0944630055">0944 630 055</a>
+                <a class="text-white text-decoration-none ms-2" href="tel:(028) 3979 7350">(028) 3979 7350</a>
+              </div>
+              <div>
+                <span class="fw-semibold">CSKH:</span>
+                <a class="text-white text-decoration-none ms-2" href="tel:0906990898">0906 990 898</a>
+              </div>
+            </div>
+
+            <!-- Danh sách kênh mạng xã hội (icon SVG từ assets/img/givral/svg/) -->
+            <h6 class="fw-bold mb-3 mt-auto">Kết nối với chúng tôi</h6>
+            <div class="d-flex align-items-center gap-3">
+              <a href="#" aria-label="Facebook"><img src="assets/img/givral/svg/social-icon-1.svg" alt="Facebook" style="height: 28px;"></a>
+              <a href="#" aria-label="YouTube"><img src="assets/img/givral/svg/social-icon-2.svg" alt="YouTube" style="height: 28px;"></a>
+              <a href="#" aria-label="TikTok"><img src="assets/img/givral/svg/social-icon-4.svg" alt="TikTok" style="height: 28px;"></a>
+              <a href="#" aria-label="Instagram"><img src="assets/img/givral/svg/social-icon-3.svg" alt="Instagram" style="height: 28px;"></a>
+              <a href="http://online.gov.vn/Home/WebDetails/27089" aria-label="Bộ Công Thương">
+                <img src="assets/img/givral/logo/logo-da-thong-bao-bo-cong-thuong-mau-xanh.png" alt="Đã thông báo Bộ Công Thương" style="height: 34px;">
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Thanh bản quyền và liên kết chính sách dưới cùng -->
+  <div class="border-top border-white border-opacity-25 py-3 position-relative">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2 small">
+      <span>© All Right Reserved / Bản quyền thuộc về Một Miếng</span>
+      <div class="d-flex gap-3">
+        <a class="text-white text-decoration-none" href="pages/chinh-sach/bao-mat-thong-tin.html">Bảo mật thông tin</a>
+        <a class="text-white text-decoration-none" href="pages/chinh-sach/dieu-khoan-su-dung.html">Điều khoản sử dụng</a>
+        <a class="text-white text-decoration-none" href="pages/thong-tin/he-thong-cua-hang.html">Xem bản đồ</a>
+      </div>
+    </div>
   </div>
 </footer>

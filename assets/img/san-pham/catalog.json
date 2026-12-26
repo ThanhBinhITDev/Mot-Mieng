@@ -1,0 +1,1448 @@
+{
+  "new-collection": {
+    "banh-danish-nhan-bo": {
+      "file": "assets/img/san-pham/new-collection/banh-danish-nhan-bo.png",
+      "name": "BÁNH DANISH NHÂN BÒ",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2026/11/15-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/banh-danish-nhan-bo/"
+    },
+    "banh-danish-pineapple-cranberry": {
+      "file": "assets/img/san-pham/new-collection/banh-danish-pineapple-cranberry.png",
+      "name": "BÁNH DANISH PINEAPPLE CRANBERRY",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2026/11/17-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/banh-danish-pineapple-cranberry/"
+    },
+    "banh-danish-xuc-xich-pho-mai": {
+      "file": "assets/img/san-pham/new-collection/banh-danish-xuc-xich-pho-mai.png",
+      "name": "BÁNH DANISH XÚC XÍCH PHÔ MAI",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2026/11/08-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/banh-danish-xuc-xich-pho-mai/"
+    },
+    "banh-mi-pain-jambon-pho-mai": {
+      "file": "assets/img/san-pham/new-collection/banh-mi-pain-jambon-pho-mai.png",
+      "name": "BÁNH MÌ PAIN JAMBON PHÔ MAI",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2026/11/1a-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/banh-mi-pain-jambon-pho-mai/"
+    },
+    "chocolate-sponge-cake": {
+      "file": "assets/img/san-pham/new-collection/chocolate-sponge-cake.png",
+      "name": "CHOCOLATE SPONGE CAKE",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2026/11/10-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/chocolate-sponge-cake/"
+    },
+    "pandan-sponge-cake": {
+      "file": "assets/img/san-pham/new-collection/pandan-sponge-cake.png",
+      "name": "PANDAN SPONGE CAKE",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2026/11/5-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/pandan-sponge-cake/"
+    },
+    "banh-kem-cuon-mut-mau-ngau-nhien": {
+      "file": "assets/img/san-pham/new-collection/banh-kem-cuon-mut-mau-ngau-nhien.png",
+      "name": "BÁNH KEM CUỐN MỨT (MẪU NGẪU NHIÊN)",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2026/07/BANH-KEM-CUON-MUT-M1-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/banh-kem-cuon-mut-mau-ngau-nhien/"
+    },
+    "banh-kem-cuon-chocolate": {
+      "file": "assets/img/san-pham/new-collection/banh-kem-cuon-chocolate.png",
+      "name": "BÁNH KEM CUỐN CHOCOLATE (MẪU NGẪU NHIÊN)",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2026/07/BANH-KEM-CUON-CHOCOLATE-M1-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/banh-kem-cuon-chocolate/"
+    },
+    "banh-kem-cuon-dau-mau-ngau-nhien": {
+      "file": "assets/img/san-pham/new-collection/banh-kem-cuon-dau-mau-ngau-nhien.png",
+      "name": "BÁNH KEM CUỐN DÂU (MẪU NGẪU NHIÊN)",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2026/07/BANH-KEM-CUON-DAU-M1-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/banh-kem-cuon-dau-mau-ngau-nhien/"
+    },
+    "lovely-pet-sponge-m2": {
+      "file": "assets/img/san-pham/new-collection/lovely-pet-sponge-m2.png",
+      "name": "Lovely Pet Sponge - M2",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2026/06/Lovely-Pet-Sponge-M2-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/lovely-pet-sponge-m2/"
+    },
+    "banh-kem-xoai-sua-chua-so-0-m2": {
+      "file": "assets/img/san-pham/new-collection/banh-kem-xoai-sua-chua-so-0-m2.png",
+      "name": "Bánh kem xoài sữa chua (Số 0) - M2",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2026/06/Banh-kem-xoai-sua-chua-So-0-M2-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/banh-kem-xoai-sua-chua-so-0-m2/"
+    },
+    "orange-milk-cake-so-0-m2": {
+      "file": "assets/img/san-pham/new-collection/orange-milk-cake-so-0-m2.png",
+      "name": "Orange milk cake (Số 0) - M2",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2026/06/Orange-milk-cake-So-0-M2-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/orange-milk-cake-so-0-m2/"
+    },
+    "strawberry-milk-cake-so-0-m2": {
+      "file": "assets/img/san-pham/new-collection/strawberry-milk-cake-so-0-m2.png",
+      "name": "Strawberry milk cake (Số 0) - M2",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2026/06/Strawberry-milk-cake-So-0-M2-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/strawberry-milk-cake-so-0-m2/"
+    },
+    "gelato-dua": {
+      "file": "assets/img/san-pham/new-collection/gelato-dua.png",
+      "name": "Gelato Dừa",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2026/06/DUA-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/gelato-dua/"
+    },
+    "gelato-mang-cau": {
+      "file": "assets/img/san-pham/new-collection/gelato-mang-cau.png",
+      "name": "Gelato Mãng Cầu",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2026/06/MANG-CAU-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/gelato-mang-cau/"
+    },
+    "gelato-xoai": {
+      "file": "assets/img/san-pham/new-collection/gelato-xoai.png",
+      "name": "Gelato Xoài",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2026/06/XOAI-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/gelato-xoai/"
+    },
+    "gelato-hat-de": {
+      "file": "assets/img/san-pham/new-collection/gelato-hat-de.png",
+      "name": "Gelato Hạt Dẻ",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2026/06/HAT-DE-CUOI-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/gelato-hat-de/"
+    },
+    "gelato-mit": {
+      "file": "assets/img/san-pham/new-collection/gelato-mit.png",
+      "name": "Gelato Mít",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2026/06/KEM-MIT-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/gelato-mit/"
+    },
+    "gelato-bo": {
+      "file": "assets/img/san-pham/new-collection/gelato-bo.png",
+      "name": "Gelato Bơ",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2026/06/KEM-BO-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/gelato-bo/"
+    },
+    "bong-lan-chocolate-vani": {
+      "file": "assets/img/san-pham/new-collection/bong-lan-chocolate-vani.png",
+      "name": "BÔNG LAN CHOCOLATE VANI",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2026/06/BANH-BONG-LAN-CHOCOLATE-VANI-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/bong-lan-chocolate-vani/"
+    },
+    "13hv-022": {
+      "file": "assets/img/san-pham/new-collection/13hv-022.png",
+      "name": "13HV-022",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2026/06/DSC07895-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/13hv-022/"
+    },
+    "58hn-023": {
+      "file": "assets/img/san-pham/new-collection/58hn-023.png",
+      "name": "58HN-023",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2026/06/DSC07933-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/58hn-023/"
+    },
+    "13hn-024": {
+      "file": "assets/img/san-pham/new-collection/13hn-024.png",
+      "name": "13HN-024",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2026/06/DSC07968-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/13hn-024/"
+    },
+    "strawberry-milk-cake-mini-m2": {
+      "file": "assets/img/san-pham/new-collection/strawberry-milk-cake-mini-m2.png",
+      "name": "Strawberry milk cake mini - M2",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2026/06/BANH-STRAWBERRY-MILK-CAKE-MINI-M2-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/strawberry-milk-cake-mini-m2/"
+    },
+    "strawberry-milk-cake-mini-m1": {
+      "file": "assets/img/san-pham/new-collection/strawberry-milk-cake-mini-m1.png",
+      "name": "Strawberry milk cake mini - M1",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2026/06/BANH-STRAWBERRY-MILK-CAKE-MINI-M1-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/strawberry-milk-cake-mini-m1/"
+    },
+    "orange-milk-cake-mini-m2": {
+      "file": "assets/img/san-pham/new-collection/orange-milk-cake-mini-m2.png",
+      "name": "Orange milk cake mini - M2",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2026/06/BANH-ORANGE-MILK-CAKE-MINI-M2-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/orange-milk-cake-mini-m2/"
+    },
+    "orange-milk-cake-mini-m1": {
+      "file": "assets/img/san-pham/new-collection/orange-milk-cake-mini-m1.png",
+      "name": "Orange milk cake mini - M1",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2026/06/BANH-ORANGE-MILK-CAKE-MINI-M1-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/orange-milk-cake-mini-m1/"
+    },
+    "banh-kem-xoai-sua-chua-mini-m2": {
+      "file": "assets/img/san-pham/new-collection/banh-kem-xoai-sua-chua-mini-m2.png",
+      "name": "Bánh kem xoài sữa chua mini - M2",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2026/06/BANH-XOAI-SUA-CHUA-MINI-M2-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/banh-kem-xoai-sua-chua-mini-m2/"
+    },
+    "banh-kem-xoai-sua-chua-mini-m1": {
+      "file": "assets/img/san-pham/new-collection/banh-kem-xoai-sua-chua-mini-m1.png",
+      "name": "Bánh kem xoài sữa chua mini - M1",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2026/06/BANH-XOAI-SUA-CHUA-MINI-M1-1-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/banh-kem-xoai-sua-chua-mini-m1/"
+    },
+    "m036": {
+      "file": "assets/img/san-pham/new-collection/m036.png",
+      "name": "M036",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2026/05/M036-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/m036/"
+    },
+    "m037": {
+      "file": "assets/img/san-pham/new-collection/m037.png",
+      "name": "M037",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2026/05/M037-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/m037/"
+    },
+    "13sn-020": {
+      "file": "assets/img/san-pham/new-collection/13sn-020.png",
+      "name": "13SN-020",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2026/05/13SN-020-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/13sn-020/"
+    },
+    "13sn-002": {
+      "file": "assets/img/san-pham/new-collection/13sn-002.png",
+      "name": "13SN-002",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2026/05/13SN-002-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/13sn-002/"
+    },
+    "13sn-001": {
+      "file": "assets/img/san-pham/new-collection/13sn-001.png",
+      "name": "13SN-001",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2026/05/13SN-001-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/13sn-001/"
+    },
+    "dubai-style-chocolate": {
+      "file": "assets/img/san-pham/new-collection/dubai-style-chocolate.png",
+      "name": "DUBAI STYLE CHOCOLATE",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2026/05/CHOCOLATE-DUBAI-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/dubai-style-chocolate/"
+    },
+    "lovely-pet-sponge-m1": {
+      "file": "assets/img/san-pham/new-collection/lovely-pet-sponge-m1.png",
+      "name": "Lovely Pet Sponge - M1",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/Lovely-Pet-Sponge-M1-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/lovely-pet-sponge-m1/"
+    }
+  },
+  "banh-kem": {
+    "40hn-018": {
+      "file": "assets/img/san-pham/banh-kem/40hn-018.png",
+      "name": "40HN-018",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2026/06/DSC07921-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/40hn-018/"
+    },
+    "13hn-024": {
+      "file": "assets/img/san-pham/banh-kem/13hn-024.png",
+      "name": "13HN-024",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2026/06/DSC07968-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/13hn-024/"
+    },
+    "strawberry-milk-cake-mini-m2": {
+      "file": "assets/img/san-pham/banh-kem/strawberry-milk-cake-mini-m2.png",
+      "name": "Strawberry milk cake mini - M2",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2026/06/BANH-STRAWBERRY-MILK-CAKE-MINI-M2-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/strawberry-milk-cake-mini-m2/"
+    },
+    "strawberry-milk-cake-mini-m1": {
+      "file": "assets/img/san-pham/banh-kem/strawberry-milk-cake-mini-m1.png",
+      "name": "Strawberry milk cake mini - M1",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2026/06/BANH-STRAWBERRY-MILK-CAKE-MINI-M1-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/strawberry-milk-cake-mini-m1/"
+    },
+    "orange-milk-cake-mini-m2": {
+      "file": "assets/img/san-pham/banh-kem/orange-milk-cake-mini-m2.png",
+      "name": "Orange milk cake mini - M2",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2026/06/BANH-ORANGE-MILK-CAKE-MINI-M2-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/orange-milk-cake-mini-m2/"
+    },
+    "orange-milk-cake-mini-m1": {
+      "file": "assets/img/san-pham/banh-kem/orange-milk-cake-mini-m1.png",
+      "name": "Orange milk cake mini - M1",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2026/06/BANH-ORANGE-MILK-CAKE-MINI-M1-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/orange-milk-cake-mini-m1/"
+    },
+    "banh-kem-xoai-sua-chua-mini-m2": {
+      "file": "assets/img/san-pham/banh-kem/banh-kem-xoai-sua-chua-mini-m2.png",
+      "name": "Bánh kem xoài sữa chua mini - M2",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2026/06/BANH-XOAI-SUA-CHUA-MINI-M2-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/banh-kem-xoai-sua-chua-mini-m2/"
+    },
+    "banh-kem-xoai-sua-chua-mini-m1": {
+      "file": "assets/img/san-pham/banh-kem/banh-kem-xoai-sua-chua-mini-m1.png",
+      "name": "Bánh kem xoài sữa chua mini - M1",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2026/06/BANH-XOAI-SUA-CHUA-MINI-M1-1-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/banh-kem-xoai-sua-chua-mini-m1/"
+    },
+    "p029": {
+      "file": "assets/img/san-pham/banh-kem/p029.png",
+      "name": "P029",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2026/05/P029-1-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/p029/"
+    },
+    "m036": {
+      "file": "assets/img/san-pham/banh-kem/m036.png",
+      "name": "M036",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2026/05/M036-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/m036/"
+    },
+    "m037": {
+      "file": "assets/img/san-pham/banh-kem/m037.png",
+      "name": "M037",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2026/05/M037-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/m037/"
+    },
+    "m035": {
+      "file": "assets/img/san-pham/banh-kem/m035.png",
+      "name": "M035",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2026/05/M035-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/m035/"
+    }
+  },
+  "banh-bap": {
+    "b-013": {
+      "file": "assets/img/san-pham/banh-bap/b-013.png",
+      "name": "B-013",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/10/B-013-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/b-013/"
+    },
+    "b-010-so-0": {
+      "file": "assets/img/san-pham/banh-bap/b-010-so-0.png",
+      "name": "B-010 (Số 0)",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/2025-04-17-17-11-43-BR13S9-600x601.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/b-010-so-0/"
+    },
+    "b-009": {
+      "file": "assets/img/san-pham/banh-bap/b-009.png",
+      "name": "B-009",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/10/B-009N-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/b-009/"
+    },
+    "b-008": {
+      "file": "assets/img/san-pham/banh-bap/b-008.png",
+      "name": "B-008",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/10/B-008N-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/b-008/"
+    },
+    "b-007": {
+      "file": "assets/img/san-pham/banh-bap/b-007.png",
+      "name": "B-007",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/10/B-007N-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/b-007/"
+    },
+    "b-006-so-1": {
+      "file": "assets/img/san-pham/banh-bap/b-006-so-1.png",
+      "name": "B-006 (Số 1)",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/2025-04-17-17-14-10-BR13S9-1-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/b-006-so-1/"
+    },
+    "b-005n": {
+      "file": "assets/img/san-pham/banh-bap/b-005n.png",
+      "name": "B-005N",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/10/B-005N-1-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/b-005n/"
+    },
+    "b-004n": {
+      "file": "assets/img/san-pham/banh-bap/b-004n.png",
+      "name": "B-004N",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/10/B-004N-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/b-004n/"
+    },
+    "b-003n": {
+      "file": "assets/img/san-pham/banh-bap/b-003n.png",
+      "name": "B-003N",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/10/B-003N-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/b-003n/"
+    },
+    "banh-bap-b-002n": {
+      "file": "assets/img/san-pham/banh-bap/banh-bap-b-002n.png",
+      "name": "B-002N (Số 1)",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/2025-04-17-17-12-35-BR13S9-1-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/banh-bap-b-002n/"
+    },
+    "b-001-so-0": {
+      "file": "assets/img/san-pham/banh-bap/b-001-so-0.png",
+      "name": "B-001 (Số 0)",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/2025-04-17-17-14-43-BR13S9-1-600x599.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/b-001-so-0/"
+    },
+    "bd-030": {
+      "file": "assets/img/san-pham/banh-bap/bd-030.png",
+      "name": "BD-030",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/10/BD-030-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/bd-030/"
+    }
+  },
+  "cheese-cake": {
+    "mint-chocolate-hop-m2": {
+      "file": "assets/img/san-pham/cheese-cake/mint-chocolate-hop-m2.png",
+      "name": "MINT CHOCOLATE HỘP - M2",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2026/04/MINT-CHOCOLATE-HOP-M2-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/mint-chocolate-hop-m2/"
+    },
+    "lemon-mousse-hop-m1": {
+      "file": "assets/img/san-pham/cheese-cake/lemon-mousse-hop-m1.png",
+      "name": "LEMON MOUSSE HỘP - M1",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2026/04/LEMON-MOUSSE-HOP-M1-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/lemon-mousse-hop-m1/"
+    },
+    "lemon-mousse-hop-m2": {
+      "file": "assets/img/san-pham/cheese-cake/lemon-mousse-hop-m2.png",
+      "name": "LEMON MOUSSE HỘP - M2",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2026/04/LEMON-MOUSSE-HOP-M2-1-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/lemon-mousse-hop-m2/"
+    },
+    "chocolate-cake-hop-m1": {
+      "file": "assets/img/san-pham/cheese-cake/chocolate-cake-hop-m1.png",
+      "name": "CHOCOLATE CAKE HỘP - M1",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2026/04/CHOCOLATE-CAKE-HOP-M1-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/chocolate-cake-hop-m1/"
+    },
+    "chocolate-cake-hop-m2": {
+      "file": "assets/img/san-pham/cheese-cake/chocolate-cake-hop-m2.png",
+      "name": "CHOCOLATE CAKE HỘP - M2",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2026/04/CHOCOLATE-CAKE-HOP-M2-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/chocolate-cake-hop-m2/"
+    },
+    "black-forest-moi-hop": {
+      "file": "assets/img/san-pham/cheese-cake/black-forest-moi-hop.png",
+      "name": "BLACK FOREST MỚI - HỘP",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2026/04/BLACK-FOREST-MOI-HOP-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/black-forest-moi-hop/"
+    },
+    "raspberry-mascarpone-cake-cai": {
+      "file": "assets/img/san-pham/cheese-cake/raspberry-mascarpone-cake-cai.png",
+      "name": "RASPBERRY MASCARPONE CAKE (CÁI)",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/12/banh-moi-thang-1-moi-03-1-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/raspberry-mascarpone-cake-cai/"
+    },
+    "chocolate-vanilla-cai": {
+      "file": "assets/img/san-pham/cheese-cake/chocolate-vanilla-cai.png",
+      "name": "CHOCOLATE VANILLA (CÁI)",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/12/banh-moi-thang-1-moi-04-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/chocolate-vanilla-cai/"
+    },
+    "banh-tart-pho-mai-tran-chau-lemon": {
+      "file": "assets/img/san-pham/cheese-cake/banh-tart-pho-mai-tran-chau-lemon.png",
+      "name": "BÁNH TART PHÔ MAI TRÂN CHÂU LEMON",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/11/1-OK-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/banh-tart-pho-mai-tran-chau-lemon/"
+    },
+    "banh-tart-pho-mai-tran-chau-raspberry": {
+      "file": "assets/img/san-pham/cheese-cake/banh-tart-pho-mai-tran-chau-raspberry.png",
+      "name": "BÁNH TART PHÔ MAI TRÂN CHÂU RASPBERRY",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/11/2-OK-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/banh-tart-pho-mai-tran-chau-raspberry/"
+    },
+    "banh-peach-cheese-entremet": {
+      "file": "assets/img/san-pham/cheese-cake/banh-peach-cheese-entremet.png",
+      "name": "BÁNH PEACH CHEESE ENTREMET",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/11/BANH-DAO-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/banh-peach-cheese-entremet/"
+    },
+    "passion-cheese-so-0": {
+      "file": "assets/img/san-pham/cheese-cake/passion-cheese-so-0.png",
+      "name": "Passion Cheese-Số 0",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/DSC09072-1-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/passion-cheese-so-0/"
+    }
+  },
+  "rau-cau": {
+    "rau-cau-moka-cai-m2": {
+      "file": "assets/img/san-pham/rau-cau/rau-cau-moka-cai-m2.png",
+      "name": "Rau Câu Moka (Cái) - M2",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/10/Rau-Cau-Dark-Chocolate-Cherry-Cai-M1-1-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/rau-cau-moka-cai-m2/"
+    },
+    "rau-cau-moka-cai-m1": {
+      "file": "assets/img/san-pham/rau-cau/rau-cau-moka-cai-m1.png",
+      "name": "Rau Câu Moka (Cái) - M1",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/10/Rau-Cau-Moka-Cai-1-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/rau-cau-moka-cai-m1/"
+    },
+    "rau-cau-la-dua-cai": {
+      "file": "assets/img/san-pham/rau-cau/rau-cau-la-dua-cai.png",
+      "name": "Rau Câu Lá Dứa (Cái)",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/10/Rau-Cau-La-Dua-Cai-1-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/rau-cau-la-dua-cai/"
+    },
+    "rau-cau-dark-chocolate-cherry-m3": {
+      "file": "assets/img/san-pham/rau-cau/rau-cau-dark-chocolate-cherry-m3.png",
+      "name": "Rau Câu Dark Chocolate Cherry - M3",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/10/Rau-Cau-Dark-Chocolate-Cherry-M3-1-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/rau-cau-dark-chocolate-cherry-m3/"
+    },
+    "rau-cau-tra-dao-m4": {
+      "file": "assets/img/san-pham/rau-cau/rau-cau-tra-dao-m4.png",
+      "name": "Rau Câu Trà Đào - M4",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/10/Rau-Cau-Tra-Dao-M4-1-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/rau-cau-tra-dao-m4/"
+    },
+    "rau-cau-moka-m4": {
+      "file": "assets/img/san-pham/rau-cau/rau-cau-moka-m4.png",
+      "name": "Rau Câu Moka - M4",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/10/Rau-Cau-Moka-M4-1-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/rau-cau-moka-m4/"
+    },
+    "rau-cau-moka-m5": {
+      "file": "assets/img/san-pham/rau-cau/rau-cau-moka-m5.png",
+      "name": "Rau Câu Moka - M5",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/10/Rau-Cau-Moka-M5-3-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/rau-cau-moka-m5/"
+    },
+    "rau-cau-la-dua-m4": {
+      "file": "assets/img/san-pham/rau-cau/rau-cau-la-dua-m4.png",
+      "name": "Rau Câu Lá Dứa - M4",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/10/Rau-Cau-La-Dua-M4-2-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/rau-cau-la-dua-m4/"
+    },
+    "rau-cau-la-dua-m5": {
+      "file": "assets/img/san-pham/rau-cau/rau-cau-la-dua-m5.png",
+      "name": "Rau Câu Lá Dứa - M5",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/10/Rau-Cau-La-Dua-M5-3-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/rau-cau-la-dua-m5/"
+    },
+    "rau-cau-trai-cay": {
+      "file": "assets/img/san-pham/rau-cau/rau-cau-trai-cay.png",
+      "name": "Rau Câu Trái Cây - TC04",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/SND_-TC-04-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/rau-cau-trai-cay/"
+    },
+    "rau-cau-trai-cay-tc03": {
+      "file": "assets/img/san-pham/rau-cau/rau-cau-trai-cay-tc03.png",
+      "name": "Rau Câu Trái Cây - TC03",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/Rc-trai-cay-SND-TC-03-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/rau-cau-trai-cay-tc03/"
+    },
+    "rau-cau-trai-cay-tc02": {
+      "file": "assets/img/san-pham/rau-cau/rau-cau-trai-cay-tc02.png",
+      "name": "Rau Câu Trái Cây - TC02",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/rc-trai-cay-SND-TC02-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/rau-cau-trai-cay-tc02/"
+    }
+  },
+  "banh-cuoi": {
+    "06sn-010n": {
+      "file": "assets/img/san-pham/banh-cuoi/06sn-010n.jpg",
+      "name": "06SN-010N",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/06SN_010N-600x600.jpg",
+      "prod_url": "https://givralbakery.com.vn/san-pham/06sn-010n/"
+    },
+    "06sn-008n": {
+      "file": "assets/img/san-pham/banh-cuoi/06sn-008n.jpg",
+      "name": "06SN-008N",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/06SN_008N-600x600.jpg",
+      "prod_url": "https://givralbakery.com.vn/san-pham/06sn-008n/"
+    },
+    "10sn-251": {
+      "file": "assets/img/san-pham/banh-cuoi/10sn-251.jpg",
+      "name": "10SN-251",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/10SN-251-600x600.jpg",
+      "prod_url": "https://givralbakery.com.vn/san-pham/10sn-251/"
+    }
+  },
+  "tea-break": {
+    "banh-mi-pain-jambon-pho-mai": {
+      "file": "assets/img/san-pham/tea-break/banh-mi-pain-jambon-pho-mai.png",
+      "name": "BÁNH MÌ PAIN JAMBON PHÔ MAI",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2026/11/1a-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/banh-mi-pain-jambon-pho-mai/"
+    },
+    "pate-chaud-cuon": {
+      "file": "assets/img/san-pham/tea-break/pate-chaud-cuon.png",
+      "name": "Pate chaud cuốn",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/2025-04-11-14-20-45-BR13S9-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/pate-chaud-cuon/"
+    },
+    "pate-chaud-tam-giac": {
+      "file": "assets/img/san-pham/tea-break/pate-chaud-tam-giac.png",
+      "name": "Pate Chaud Tam Giác",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/2025-04-11-14-24-53-BR13S9-600x601.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/pate-chaud-tam-giac/"
+    },
+    "banh-mi-pho-mai-tan-chay-n": {
+      "file": "assets/img/san-pham/tea-break/banh-mi-pho-mai-tan-chay-n.png",
+      "name": "Bánh mì Phô Mai Tan Chảy (N)",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/M092--600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/banh-mi-pho-mai-tan-chay-n/"
+    },
+    "tart-trung": {
+      "file": "assets/img/san-pham/tea-break/tart-trung.png",
+      "name": "Tart Trứng",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/T002-1-1-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/tart-trung/"
+    },
+    "cheese-danish": {
+      "file": "assets/img/san-pham/tea-break/cheese-danish.png",
+      "name": "Cheese Danish",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/2025-04-11-14-31-47-BR13S9-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/cheese-danish/"
+    },
+    "danish-blueberry": {
+      "file": "assets/img/san-pham/tea-break/danish-blueberry.png",
+      "name": "Danish Blueberry",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/2025-04-11-14-18-35-BR13S9-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/danish-blueberry/"
+    },
+    "danish-raspberry": {
+      "file": "assets/img/san-pham/tea-break/danish-raspberry.png",
+      "name": "Danish Raspberry",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/2025-04-11-14-26-56-BR13S9-2-600x599.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/danish-raspberry/"
+    },
+    "tart-bacon-cai": {
+      "file": "assets/img/san-pham/tea-break/tart-bacon-cai.png",
+      "name": "Tart Tôm",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/2025-04-11-14-22-48-BR13S9-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/tart-bacon-cai/"
+    },
+    "danish-strawberry": {
+      "file": "assets/img/san-pham/tea-break/danish-strawberry.png",
+      "name": "Danish Strawberry",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/2025-04-11-14-27-06-BR13S9-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/danish-strawberry/"
+    },
+    "flan": {
+      "file": "assets/img/san-pham/tea-break/flan.png",
+      "name": "Flan",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/K001-1-1-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/flan/"
+    },
+    "peach-danish": {
+      "file": "assets/img/san-pham/tea-break/peach-danish.png",
+      "name": "Peach Danish",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/2025-04-11-14-27-16-BR13S9-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/peach-danish/"
+    },
+    "coconut-danish": {
+      "file": "assets/img/san-pham/tea-break/coconut-danish.png",
+      "name": "Jambon Myn Puff",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/2025-04-11-14-26-43-BR13S9-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/coconut-danish/"
+    },
+    "fruit-tarlettes-dau": {
+      "file": "assets/img/san-pham/tea-break/fruit-tarlettes-dau.png",
+      "name": "Fruit Tarlettes dâu",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/2025-04-11-14-32-05-BR13S9-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/fruit-tarlettes-dau/"
+    },
+    "tart-tom": {
+      "file": "assets/img/san-pham/tea-break/tart-tom.png",
+      "name": "Tart Tôm",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/2025-04-11-14-22-48-BR13S9-1-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/tart-tom/"
+    },
+    "tart-jambon": {
+      "file": "assets/img/san-pham/tea-break/tart-jambon.png",
+      "name": "Tart Jambon",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/2025-04-11-14-23-32-BR13S9-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/tart-jambon/"
+    },
+    "danish-6-cai": {
+      "file": "assets/img/san-pham/tea-break/danish-6-cai.png",
+      "name": "Danish (Hộp 6 Cái)",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/D002--600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/danish-6-cai/"
+    },
+    "duo-chocolate": {
+      "file": "assets/img/san-pham/tea-break/duo-chocolate.png",
+      "name": "Duo Chocolate",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/MOB12--600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/duo-chocolate/"
+    },
+    "lemon-mousse": {
+      "file": "assets/img/san-pham/tea-break/lemon-mousse.png",
+      "name": "Lemon Mousse",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/MOB07-1-1-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/lemon-mousse/"
+    },
+    "mint-chocolate": {
+      "file": "assets/img/san-pham/tea-break/mint-chocolate.png",
+      "name": "MINT CHOCOLATE",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/mint-chocolate-1_4-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/mint-chocolate/"
+    },
+    "vani-chocolate-milk": {
+      "file": "assets/img/san-pham/tea-break/vani-chocolate-milk.png",
+      "name": "VANI CHOCOLATE MILK",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/Vani-and-chocolate-milk_2-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/vani-chocolate-milk/"
+    },
+    "chocolate-cake-n": {
+      "file": "assets/img/san-pham/tea-break/chocolate-cake-n.png",
+      "name": "Chocolate Cake (N)",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/MOB05--600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/chocolate-cake-n/"
+    },
+    "tiramisu-h-n": {
+      "file": "assets/img/san-pham/tea-break/tiramisu-h-n.png",
+      "name": "Tiramisu H (N)",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/MOB10--600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/tiramisu-h-n/"
+    },
+    "moka-cake-n": {
+      "file": "assets/img/san-pham/tea-break/moka-cake-n.png",
+      "name": "Moka Cake (N)",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/MOB08--600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/moka-cake-n/"
+    },
+    "cream-cheese": {
+      "file": "assets/img/san-pham/tea-break/cream-cheese.png",
+      "name": "Cream Cheese",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/MOB06--600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/cream-cheese/"
+    },
+    "mousse-tra-xanh-n": {
+      "file": "assets/img/san-pham/tea-break/mousse-tra-xanh-n.png",
+      "name": "Mousse Trà Xanh (N)",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/MOB04-1-1-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/mousse-tra-xanh-n/"
+    },
+    "passion-cheese-n": {
+      "file": "assets/img/san-pham/tea-break/passion-cheese-n.png",
+      "name": "Passion Cheese (N)",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/MOB03-1-2-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/passion-cheese-n/"
+    },
+    "white-chocolate": {
+      "file": "assets/img/san-pham/tea-break/white-chocolate.png",
+      "name": "White Chocolate",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/MOB11--600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/white-chocolate/"
+    },
+    "trio-chocolate-1570764200": {
+      "file": "assets/img/san-pham/tea-break/trio-chocolate-1570764200.png",
+      "name": "Trio chocolate",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/MOB02--600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/trio-chocolate-1570764200/"
+    },
+    "mousse-dau": {
+      "file": "assets/img/san-pham/tea-break/mousse-dau.png",
+      "name": "Mousse Dâu",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/MOB09--600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/mousse-dau/"
+    },
+    "tiramisu-pas-n": {
+      "file": "assets/img/san-pham/tea-break/tiramisu-pas-n.png",
+      "name": "Tiramisu Pas (N)",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/MOB01--600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/tiramisu-pas-n/"
+    },
+    "strawberry-tart": {
+      "file": "assets/img/san-pham/tea-break/strawberry-tart.jpg",
+      "name": "Strawberry Tart",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/Strawberry_pas-300x300.jpg",
+      "prod_url": "https://givralbakery.com.vn/san-pham/strawberry-tart/"
+    },
+    "ham-cheese-croissant": {
+      "file": "assets/img/san-pham/tea-break/ham-cheese-croissant.png",
+      "name": "Ham Cheese Croissant",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/Betterimage.ai_1748839697269-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/ham-cheese-croissant/"
+    },
+    "chicken-meat-puff": {
+      "file": "assets/img/san-pham/tea-break/chicken-meat-puff.png",
+      "name": "Chicken meat puff",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/Betterimage.ai_1748839749995-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/chicken-meat-puff/"
+    },
+    "tart-dua": {
+      "file": "assets/img/san-pham/tea-break/tart-dua.png",
+      "name": "Tart Dừa",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/T001--600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/tart-dua/"
+    },
+    "danish-cherry": {
+      "file": "assets/img/san-pham/tea-break/danish-cherry.png",
+      "name": "Danish Cherry",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/DB133-Danish-Cherry-1-ok-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/danish-cherry/"
+    },
+    "fruit-tarlettes-thom-n": {
+      "file": "assets/img/san-pham/tea-break/fruit-tarlettes-thom-n.png",
+      "name": "Fruit Tarlettes thơm (N)",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/Betterimage.ai_1748839735796-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/fruit-tarlettes-thom-n/"
+    },
+    "danish-pineapple": {
+      "file": "assets/img/san-pham/tea-break/danish-pineapple.png",
+      "name": "Danish Pineapple",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/DB120-Danish-Pineapple-ok-1-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/danish-pineapple/"
+    },
+    "tart-ga": {
+      "file": "assets/img/san-pham/tea-break/tart-ga.png",
+      "name": "Tart Gà",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/TB434_Tart_ga.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/tart-ga/"
+    },
+    "danish-apple": {
+      "file": "assets/img/san-pham/tea-break/danish-apple.png",
+      "name": "Danish Apple",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/LIZ_2857-Copy-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/danish-apple/"
+    },
+    "sandwich-ham-cheese-1-4-mieng": {
+      "file": "assets/img/san-pham/tea-break/sandwich-ham-cheese-1-4-mieng.png",
+      "name": "Sandwich Ham Cheese 1/4 miếng",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/MB066-1-4-Sandwich-Ham-Cheese-png.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/sandwich-ham-cheese-1-4-mieng/"
+    },
+    "banh-chuoi-n": {
+      "file": "assets/img/san-pham/tea-break/banh-chuoi-n.png",
+      "name": "Bánh Chuối (N)",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/MB003-Banh-chuoi-nho-1-ok-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/banh-chuoi-n/"
+    },
+    "tart-thom-hop-6-cai": {
+      "file": "assets/img/san-pham/tea-break/tart-thom-hop-6-cai.png",
+      "name": "Tart Thơm (Hộp 6 Cái)",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/tart-thom-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/tart-thom-hop-6-cai/"
+    },
+    "rau-cau-hop-3-cai": {
+      "file": "assets/img/san-pham/tea-break/rau-cau-hop-3-cai.png",
+      "name": "Rau Câu (Hộp 3 Cái)",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/rau_cau_3_cai-300x300.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/rau-cau-hop-3-cai/"
+    },
+    "fruit-tarlettes-cherry-1570858547": {
+      "file": "assets/img/san-pham/tea-break/fruit-tarlettes-cherry-1570858547.png",
+      "name": "Fruit Tarlettes Bluberry",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/Betterimage.ai_1748839719179-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/fruit-tarlettes-cherry-1570858547/"
+    },
+    "bear-paw-cake": {
+      "file": "assets/img/san-pham/tea-break/bear-paw-cake.png",
+      "name": "BEAR PAW CAKE",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/san-pham-2-02-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/bear-paw-cake/"
+    }
+  },
+  "banh-nuong": {
+    "banh-danish-nhan-bo": {
+      "file": "assets/img/san-pham/banh-nuong/banh-danish-nhan-bo.png",
+      "name": "BÁNH DANISH NHÂN BÒ",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2026/11/15-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/banh-danish-nhan-bo/"
+    },
+    "banh-danish-pineapple-cranberry": {
+      "file": "assets/img/san-pham/banh-nuong/banh-danish-pineapple-cranberry.png",
+      "name": "BÁNH DANISH PINEAPPLE CRANBERRY",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2026/11/17-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/banh-danish-pineapple-cranberry/"
+    },
+    "banh-danish-xuc-xich-pho-mai": {
+      "file": "assets/img/san-pham/banh-nuong/banh-danish-xuc-xich-pho-mai.png",
+      "name": "BÁNH DANISH XÚC XÍCH PHÔ MAI",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2026/11/08-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/banh-danish-xuc-xich-pho-mai/"
+    },
+    "tart-pho-mai": {
+      "file": "assets/img/san-pham/banh-nuong/tart-pho-mai.png",
+      "name": "TART PHÔ MAI",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2026/06/BANH-TART-PHO-MAI-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/tart-pho-mai/"
+    },
+    "banh-mi-quat": {
+      "file": "assets/img/san-pham/banh-nuong/banh-mi-quat.png",
+      "name": "BÁNH MÌ QUẠT",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2026/05/BANH-MI-QUAT-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/banh-mi-quat/"
+    },
+    "banh-mi-xuc-xich": {
+      "file": "assets/img/san-pham/banh-nuong/banh-mi-xuc-xich.png",
+      "name": "BÁNH MÌ XÚC XÍCH",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2026/05/BANH-MI-XUC-XICH-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/banh-mi-xuc-xich/"
+    },
+    "banana-bread-n": {
+      "file": "assets/img/san-pham/banh-nuong/banana-bread-n.png",
+      "name": "Banana Bread (N)",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2026/05/banana-bread-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/banana-bread-n/"
+    },
+    "banh-mi-thit-heo-xe-soi": {
+      "file": "assets/img/san-pham/banh-nuong/banh-mi-thit-heo-xe-soi.png",
+      "name": "BÁNH MÌ THỊT HEO XÉ SỢI",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2026/05/BANH-MI-THIT-HEO-XE-SOI-1-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/banh-mi-thit-heo-xe-soi/"
+    },
+    "tart-trung-hinh-hoa": {
+      "file": "assets/img/san-pham/banh-nuong/tart-trung-hinh-hoa.png",
+      "name": "Tart trứng hình hoa",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2026/04/tart-trung-hinh-hoa-1-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/tart-trung-hinh-hoa/"
+    },
+    "banh-xop-bo-khoai-tay-nghien": {
+      "file": "assets/img/san-pham/banh-nuong/banh-xop-bo-khoai-tay-nghien.png",
+      "name": "BÁNH XỐP BÒ KHOAI TÂY NGHIỀN",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2026/04/BANH-XOP-BO-KHOAI-TAY-NGHIEN-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/banh-xop-bo-khoai-tay-nghien/"
+    },
+    "banh-nho-dua": {
+      "file": "assets/img/san-pham/banh-nuong/banh-nho-dua.png",
+      "name": "Bánh Nho Dừa",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2026/04/Banh-Nho-Dua-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/banh-nho-dua/"
+    },
+    "pate-chaud-bo": {
+      "file": "assets/img/san-pham/banh-nuong/pate-chaud-bo.png",
+      "name": "Pate Chaud Bò",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/PATE-CHAUD-BO-ok-1-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/pate-chaud-bo/"
+    },
+    "pate-chaud": {
+      "file": "assets/img/san-pham/banh-nuong/pate-chaud.png",
+      "name": "Pate Chaud",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/X005--600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/pate-chaud/"
+    },
+    "banh-mi-tam-vi": {
+      "file": "assets/img/san-pham/banh-nuong/banh-mi-tam-vi.png",
+      "name": "Bánh Mì Tam Vị",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/M082--600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/banh-mi-tam-vi/"
+    },
+    "xep-tao": {
+      "file": "assets/img/san-pham/banh-nuong/xep-tao.png",
+      "name": "Xếp Táo",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/X004--600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/xep-tao/"
+    },
+    "vac-bo": {
+      "file": "assets/img/san-pham/banh-nuong/vac-bo.png",
+      "name": "Vạc Bò",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/2025-04-11-14-24-27-BR13S9-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/vac-bo/"
+    },
+    "croissant-bo": {
+      "file": "assets/img/san-pham/banh-nuong/croissant-bo.png",
+      "name": "Croissant Bơ",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/M073--600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/croissant-bo/"
+    },
+    "croissant-jambon": {
+      "file": "assets/img/san-pham/banh-nuong/croissant-jambon.png",
+      "name": "Croissant Jambon",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/2025-04-11-14-27-39-BR13S9-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/croissant-jambon/"
+    },
+    "croissant-pho-mai": {
+      "file": "assets/img/san-pham/banh-nuong/croissant-pho-mai.png",
+      "name": "Croissant Phô Mai",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/CROISSANT-FROMAGE-ok-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/croissant-pho-mai/"
+    },
+    "croissant-man-2": {
+      "file": "assets/img/san-pham/banh-nuong/croissant-man-2.png",
+      "name": "Croissant Mặn",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/2025-04-11-14-25-15-BR13S9-600x601.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/croissant-man-2/"
+    },
+    "danish-cream-cheese": {
+      "file": "assets/img/san-pham/banh-nuong/danish-cream-cheese.png",
+      "name": "Danish Cream Cheese",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/D001-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/danish-cream-cheese/"
+    },
+    "choux-tron": {
+      "file": "assets/img/san-pham/banh-nuong/choux-tron.jpg",
+      "name": "Choux Tròn",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/Choux_tron.jpg",
+      "prod_url": "https://givralbakery.com.vn/san-pham/choux-tron/"
+    },
+    "choux-cream": {
+      "file": "assets/img/san-pham/banh-nuong/choux-cream.jpg",
+      "name": "Choux Cream",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/Choux_cream.jpg",
+      "prod_url": "https://givralbakery.com.vn/san-pham/choux-cream/"
+    },
+    "banh-mi-pho-mai-tan-chay-o": {
+      "file": "assets/img/san-pham/banh-nuong/banh-mi-pho-mai-tan-chay-o.jpg",
+      "name": "Bánh mì Phô Mai Tan Chảy (Ổ)",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/Banh_mi_Pm_tan_chay_to-600x600.jpg",
+      "prod_url": "https://givralbakery.com.vn/san-pham/banh-mi-pho-mai-tan-chay-o/"
+    },
+    "banh-mi-baguette-mini": {
+      "file": "assets/img/san-pham/banh-nuong/banh-mi-baguette-mini.jpg",
+      "name": "Bánh mì Baguette Mini",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/banh_Mi_Baguette-600x600.jpg",
+      "prod_url": "https://givralbakery.com.vn/san-pham/banh-mi-baguette-mini/"
+    },
+    "banh-mi-hoa-cuc-1656645940": {
+      "file": "assets/img/san-pham/banh-nuong/banh-mi-hoa-cuc-1656645940.png",
+      "name": "Bánh Mì Hoa Cúc",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/Banh-Mi-Hoa-Cuc-1-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/banh-mi-hoa-cuc-1656645940/"
+    },
+    "banh-mi-pho-mai-bo-toi-1601534613": {
+      "file": "assets/img/san-pham/banh-nuong/banh-mi-pho-mai-bo-toi-1601534613.png",
+      "name": "Bánh Mì Phô Mai Bơ Tỏi",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/BANH-MI-PHO-MAI-BO-TOI-1-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/banh-mi-pho-mai-bo-toi-1601534613/"
+    },
+    "banh-bao-nuong": {
+      "file": "assets/img/san-pham/banh-nuong/banh-bao-nuong.png",
+      "name": "Bánh Bao Nướng",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/2025-04-11-14-24-13-BR13S9-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/banh-bao-nuong/"
+    },
+    "banh-mi-mut-thom-2": {
+      "file": "assets/img/san-pham/banh-nuong/banh-mi-mut-thom-2.png",
+      "name": "Bánh Mì Mứt Thơm",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/M078--600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/banh-mi-mut-thom-2/"
+    },
+    "banh-mi-bi-goi": {
+      "file": "assets/img/san-pham/banh-nuong/banh-mi-bi-goi.png",
+      "name": "Bánh Mì Bi (Gói)",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/Banh-Mi-Bi-Goi-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/banh-mi-bi-goi/"
+    },
+    "banh-mi-pate": {
+      "file": "assets/img/san-pham/banh-nuong/banh-mi-pate.png",
+      "name": "Bánh Mì Pate",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/BANH-MI-PATE-1-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/banh-mi-pate/"
+    },
+    "banh-mi-cha-bong": {
+      "file": "assets/img/san-pham/banh-nuong/banh-mi-cha-bong.png",
+      "name": "Bánh Mì Chà Bông",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/M091--600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/banh-mi-cha-bong/"
+    },
+    "banh-oc-kem": {
+      "file": "assets/img/san-pham/banh-nuong/banh-oc-kem.png",
+      "name": "Bánh Ốc Kem",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/M076--600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/banh-oc-kem/"
+    },
+    "dan-mach-nho": {
+      "file": "assets/img/san-pham/banh-nuong/dan-mach-nho.png",
+      "name": "Đan Mạch Nho",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/M080--600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/dan-mach-nho/"
+    },
+    "banh-mi-sandwich-goi": {
+      "file": "assets/img/san-pham/banh-nuong/banh-mi-sandwich-goi.png",
+      "name": "Bánh Mì Sandwich (Gói)",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/M041--600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/banh-mi-sandwich-goi/"
+    },
+    "banh-buom": {
+      "file": "assets/img/san-pham/banh-nuong/banh-buom.png",
+      "name": "Bánh Bướm",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/X001--600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/banh-buom/"
+    },
+    "shell-madolernu": {
+      "file": "assets/img/san-pham/banh-nuong/shell-madolernu.jpg",
+      "name": "Shell Madolernu",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/Shell_Madolernu.jpg",
+      "prod_url": "https://givralbakery.com.vn/san-pham/shell-madolernu/"
+    },
+    "banh-mi-bacon-mayonaise": {
+      "file": "assets/img/san-pham/banh-nuong/banh-mi-bacon-mayonaise.png",
+      "name": "Bánh Mì Bacon Mayonaise",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/M106--600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/banh-mi-bacon-mayonaise/"
+    },
+    "doughnut-hanh-nhan": {
+      "file": "assets/img/san-pham/banh-nuong/doughnut-hanh-nhan.jpg",
+      "name": "Doughnut Hạnh Nhân",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/DOUGHNUTS_DARK_CHOCOLATE-600x600.jpg",
+      "prod_url": "https://givralbakery.com.vn/san-pham/doughnut-hanh-nhan/"
+    },
+    "doughnut-hanh-nhan-2": {
+      "file": "assets/img/san-pham/banh-nuong/doughnut-hanh-nhan-2.jpg",
+      "name": "Doughnut Hạnh Nhân",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/DOUGHNUTS_MILK_CHOCOLATE-600x600.jpg",
+      "prod_url": "https://givralbakery.com.vn/san-pham/doughnut-hanh-nhan-2/"
+    },
+    "banh-mi-nuong-bo-duong-hop": {
+      "file": "assets/img/san-pham/banh-nuong/banh-mi-nuong-bo-duong-hop.jpg",
+      "name": "Bánh Mì Nướng Bơ Đường (Hộp)",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/Banh_mi_nuong_bo_duong.jpg",
+      "prod_url": "https://givralbakery.com.vn/san-pham/banh-mi-nuong-bo-duong-hop/"
+    },
+    "banh-mi-nuong-bo-toi-hop": {
+      "file": "assets/img/san-pham/banh-nuong/banh-mi-nuong-bo-toi-hop.png",
+      "name": "Bánh Mì Nướng Bơ Tỏi (Hộp)",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/Banh-Mi-Nuong-Bo-Toi-Hop-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/banh-mi-nuong-bo-toi-hop/"
+    },
+    "xop-ga-ngu-vi": {
+      "file": "assets/img/san-pham/banh-nuong/xop-ga-ngu-vi.png",
+      "name": "Xốp Gà Ngũ Vị",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/Xop-Ga-Ngu-Vi-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/xop-ga-ngu-vi/"
+    },
+    "xop-bo-bo-toi": {
+      "file": "assets/img/san-pham/banh-nuong/xop-bo-bo-toi.png",
+      "name": "Xốp Bò Bơ Tỏi",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/xop-bo-bo-toi-1-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/xop-bo-bo-toi/"
+    },
+    "banh-mi-khoai-lang-tim": {
+      "file": "assets/img/san-pham/banh-nuong/banh-mi-khoai-lang-tim.png",
+      "name": "Bánh Mì Khoai Lang Tím",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/Banh-Mi-Khoai-Lang-Tim-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/banh-mi-khoai-lang-tim/"
+    },
+    "croissant-plain": {
+      "file": "assets/img/san-pham/banh-nuong/croissant-plain.jpg",
+      "name": "Croissant Plain",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/Croissant_Plain.jpg",
+      "prod_url": "https://givralbakery.com.vn/san-pham/croissant-plain/"
+    },
+    "croissant-fromage-gv": {
+      "file": "assets/img/san-pham/banh-nuong/croissant-fromage-gv.png",
+      "name": "Croissant Fromage",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/CROISSANT-FROMAGE-ok-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/croissant-fromage-gv/"
+    },
+    "banh-mi-bacon-bap-pho-mai": {
+      "file": "assets/img/san-pham/banh-nuong/banh-mi-bacon-bap-pho-mai.png",
+      "name": "Bánh Mì Bacon Bắp Phô Mai",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/banh-mi-bap-pho-mai-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/banh-mi-bacon-bap-pho-mai/"
+    },
+    "banh-xop-luoi-thom": {
+      "file": "assets/img/san-pham/banh-nuong/banh-xop-luoi-thom.png",
+      "name": "BÁNH XỐP LƯỚI THƠM",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/banh-xopps-luoi-thom-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/banh-xop-luoi-thom/"
+    },
+    "banh-mi-cha-bong-cay": {
+      "file": "assets/img/san-pham/banh-nuong/banh-mi-cha-bong-cay.png",
+      "name": "BÁNH MÌ CHÀ BÔNG CAY",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/BANH-MI-CHA-BONG-CAY-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/banh-mi-cha-bong-cay/"
+    },
+    "banh-mi-mexico-chocolate": {
+      "file": "assets/img/san-pham/banh-nuong/banh-mi-mexico-chocolate.png",
+      "name": "BÁNH MÌ MEXICO CHOCOLATE",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/BANH-MI-MEXICO-CHOCOLATE-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/banh-mi-mexico-chocolate/"
+    },
+    "banh-mi-nhan-choux-chocochip": {
+      "file": "assets/img/san-pham/banh-nuong/banh-mi-nhan-choux-chocochip.png",
+      "name": "BÁNH MÌ NHÂN CHOUX - CHOCOCHIP",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/BANH-MI-NHAN-CHOUX-CHOCOCHIP-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/banh-mi-nhan-choux-chocochip/"
+    },
+    "banh-mi-oc-dau-xanh": {
+      "file": "assets/img/san-pham/banh-nuong/banh-mi-oc-dau-xanh.png",
+      "name": "BÁNH MÌ ỐC ĐẬU XANH",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/BANH-MI-OC-DAU-XANH-1-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/banh-mi-oc-dau-xanh/"
+    },
+    "banh-mi-trung-cut-cha-bong": {
+      "file": "assets/img/san-pham/banh-nuong/banh-mi-trung-cut-cha-bong.png",
+      "name": "BÁNH MÌ TRỨNG CÚT CHÀ BÔNG",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/BANH-MI-TRUNG-CUT-CHA-BONG-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/banh-mi-trung-cut-cha-bong/"
+    },
+    "banh-mi-xuc-xich-cha-bong": {
+      "file": "assets/img/san-pham/banh-nuong/banh-mi-xuc-xich-cha-bong.png",
+      "name": "BÁNH MÌ XÚC XÍCH CHÀ BÔNG",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/BANH-MI-XUC-XICH-CHA-BONG-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/banh-mi-xuc-xich-cha-bong/"
+    },
+    "banh-mi-ngan-lop": {
+      "file": "assets/img/san-pham/banh-nuong/banh-mi-ngan-lop.png",
+      "name": "Bánh Mì Ngàn Lớp",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/banh-mi-ngan-lop-givral.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/banh-mi-ngan-lop/"
+    },
+    "banh-mi-hoa-cuc-nhan-khoai-lang-tim": {
+      "file": "assets/img/san-pham/banh-nuong/banh-mi-hoa-cuc-nhan-khoai-lang-tim.png",
+      "name": "BÁNH MÌ HOA CÚC NHÂN KHOAI LANG TÍM",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/banh-mi-hoa-cuc.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/banh-mi-hoa-cuc-nhan-khoai-lang-tim/"
+    },
+    "banh-mi-jambon-pho-mai-cheddar": {
+      "file": "assets/img/san-pham/banh-nuong/banh-mi-jambon-pho-mai-cheddar.png",
+      "name": "BÁNH MÌ JAMBON PHÔ MAI CHEDDAR",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/banh-mi-jambon-pho-mai-cheddar-2.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/banh-mi-jambon-pho-mai-cheddar/"
+    },
+    "banh-mi-que-pho-mai": {
+      "file": "assets/img/san-pham/banh-nuong/banh-mi-que-pho-mai.png",
+      "name": "BÁNH MÌ QUE PHÔ MAI",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/BANH-MI-QUE-PHO-MAI-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/banh-mi-que-pho-mai/"
+    },
+    "almond-croissant": {
+      "file": "assets/img/san-pham/banh-nuong/almond-croissant.jpg",
+      "name": "Almond Croissant",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/Almond_Croissant.jpg",
+      "prod_url": "https://givralbakery.com.vn/san-pham/almond-croissant/"
+    }
+  },
+  "gateaux": {
+    "cartoon-cake-m2-2": {
+      "file": "assets/img/san-pham/gateaux/cartoon-cake-m2-2.png",
+      "name": "Cartoon Cake - M2",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/06/Cartoon-Cake-M2-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/cartoon-cake-m2-2/"
+    },
+    "cartoon-cake-m3": {
+      "file": "assets/img/san-pham/gateaux/cartoon-cake-m3.png",
+      "name": "Cartoon Cake - M3",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/06/Cartoon-Cake-M3-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/cartoon-cake-m3/"
+    },
+    "cartoon-cake-m4": {
+      "file": "assets/img/san-pham/gateaux/cartoon-cake-m4.png",
+      "name": "Cartoon Cake - M4",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/Cartoon-Cake-M4-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/cartoon-cake-m4/"
+    },
+    "cartoon-cake-m5": {
+      "file": "assets/img/san-pham/gateaux/cartoon-cake-m5.png",
+      "name": "Cartoon Cake - M5",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/Cartoon-Cake-M5-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/cartoon-cake-m5/"
+    },
+    "cartoon-cake-m6": {
+      "file": "assets/img/san-pham/gateaux/cartoon-cake-m6.png",
+      "name": "Cartoon Cake - M6",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/Cartoon-Cake-M6-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/cartoon-cake-m6/"
+    },
+    "cartoon-cake-m7": {
+      "file": "assets/img/san-pham/gateaux/cartoon-cake-m7.png",
+      "name": "Cartoon Cake - M7",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/Cartoon-Cake-M7-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/cartoon-cake-m7/"
+    },
+    "cartoon-cake-m8": {
+      "file": "assets/img/san-pham/gateaux/cartoon-cake-m8.png",
+      "name": "Cartoon Cake - M8",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/Cartoon-Cake-M8-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/cartoon-cake-m8/"
+    },
+    "cartoon-cake-m9": {
+      "file": "assets/img/san-pham/gateaux/cartoon-cake-m9.png",
+      "name": "Cartoon Cake - M9",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/Cartoon-Cake-M9-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/cartoon-cake-m9/"
+    },
+    "cartoon-cake-m10": {
+      "file": "assets/img/san-pham/gateaux/cartoon-cake-m10.png",
+      "name": "Cartoon Cake - M10",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/Cartoon-Cake-M10-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/cartoon-cake-m10/"
+    },
+    "cartoon-cake-m11": {
+      "file": "assets/img/san-pham/gateaux/cartoon-cake-m11.png",
+      "name": "Cartoon Cake - M11",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/Cartoon-Cake-M11-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/cartoon-cake-m11/"
+    },
+    "cartoon-cake-m12": {
+      "file": "assets/img/san-pham/gateaux/cartoon-cake-m12.png",
+      "name": "Cartoon Cake - M12",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/Cartoon-Cake-M12-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/cartoon-cake-m12/"
+    },
+    "bong-lan-cuon-pho-mai-trung-muoi": {
+      "file": "assets/img/san-pham/gateaux/bong-lan-cuon-pho-mai-trung-muoi.png",
+      "name": "Bông Lan cuộn Phô Mai Trứng Muối",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/M090--600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/bong-lan-cuon-pho-mai-trung-muoi/"
+    }
+  },
+  "muffin": {
+    "muffin-vani-n": {
+      "file": "assets/img/san-pham/muffin/muffin-vani-n.png",
+      "name": "Muffin vani (N)",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/2025-04-11-14-31-26-BR13S9-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/muffin-vani-n/"
+    },
+    "muffin-chuoi-n": {
+      "file": "assets/img/san-pham/muffin/muffin-chuoi-n.png",
+      "name": "Muffin chuối (N)",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/2025-04-11-14-30-16-BR13S9-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/muffin-chuoi-n/"
+    },
+    "muffin-moka-n": {
+      "file": "assets/img/san-pham/muffin/muffin-moka-n.png",
+      "name": "Muffin Moka (N)",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/2025-04-11-14-31-36-BR13S9-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/muffin-moka-n/"
+    },
+    "muffin-chuoi": {
+      "file": "assets/img/san-pham/muffin/muffin-chuoi.png",
+      "name": "Muffin Chuối",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/2025-04-11-14-28-08-BR13S9-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/muffin-chuoi/"
+    },
+    "muffin-vani": {
+      "file": "assets/img/san-pham/muffin/muffin-vani.png",
+      "name": "Muffin Vani",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/2025-04-11-14-28-35-BR13S9-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/muffin-vani/"
+    },
+    "muffin-nho": {
+      "file": "assets/img/san-pham/muffin/muffin-nho.png",
+      "name": "Muffin Nho",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/2025-04-11-14-29-51-BR13S9-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/muffin-nho/"
+    },
+    "muffin-moka": {
+      "file": "assets/img/san-pham/muffin/muffin-moka.png",
+      "name": "Muffin Moka",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/2025-04-11-14-28-20-BR13S9-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/muffin-moka/"
+    },
+    "muffin-chocolate-chip": {
+      "file": "assets/img/san-pham/muffin/muffin-chocolate-chip.png",
+      "name": "Muffin Chocolate Chip",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/2025-04-11-14-29-29-BR13S9-600x599.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/muffin-chocolate-chip/"
+    },
+    "muffin-chocolate-chip-n": {
+      "file": "assets/img/san-pham/muffin/muffin-chocolate-chip-n.png",
+      "name": "Muffin Chocolate Chip (N)",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/2025-04-11-14-30-33-BR13S9-1-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/muffin-chocolate-chip-n/"
+    },
+    "muffin-nho-n": {
+      "file": "assets/img/san-pham/muffin/muffin-nho-n.png",
+      "name": "Muffin Nho (N)",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/2025-04-11-14-30-04-BR13S9-1-600x599.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/muffin-nho-n/"
+    }
+  },
+  "cookies": {
+    "banh-cracker-vi-rau": {
+      "file": "assets/img/san-pham/cookies/banh-cracker-vi-rau.png",
+      "name": "BÁNH CRACKER VỊ RAU",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/12/Banh-Cracker-Vi-Rau-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/banh-cracker-vi-rau/"
+    },
+    "banh-cracker-vi-bap": {
+      "file": "assets/img/san-pham/cookies/banh-cracker-vi-bap.png",
+      "name": "BÁNH CRACKER VỊ BẮP",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/12/Banh-Cracker-Vi-Bap-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/banh-cracker-vi-bap/"
+    },
+    "banh-quy-thanh-long-yen-mach": {
+      "file": "assets/img/san-pham/cookies/banh-quy-thanh-long-yen-mach.png",
+      "name": "BÁNH QUY THANH LONG YẾN MẠCH",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/12/Banh-Quy-Thanh-Long-Yen-Mach-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/banh-quy-thanh-long-yen-mach/"
+    },
+    "hanh-nhan-kieu-nhat": {
+      "file": "assets/img/san-pham/cookies/hanh-nhan-kieu-nhat.png",
+      "name": "Hạnh nhân kiểu nhật",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/2025-04-11-18-21-27-BR13S9-1-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/hanh-nhan-kieu-nhat/"
+    },
+    "banh-ngoi": {
+      "file": "assets/img/san-pham/cookies/banh-ngoi.png",
+      "name": "Bánh Ngói",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/2025-04-11-18-17-31-BR13S9-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/banh-ngoi/"
+    },
+    "cookies-magnet": {
+      "file": "assets/img/san-pham/cookies/cookies-magnet.png",
+      "name": "Cookies Magnet",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/banh-magnet-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/cookies-magnet/"
+    },
+    "cookies-white-sesame": {
+      "file": "assets/img/san-pham/cookies/cookies-white-sesame.png",
+      "name": "Cookies White Sesame",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/BANH-white-1-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/cookies-white-sesame/"
+    },
+    "cookies-crumble": {
+      "file": "assets/img/san-pham/cookies/cookies-crumble.png",
+      "name": "Cookies Crumble",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/Banh-crumble-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/cookies-crumble/"
+    },
+    "ngoi-cranberry": {
+      "file": "assets/img/san-pham/cookies/ngoi-cranberry.png",
+      "name": "Ngói Cranberry",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/2025-04-11-18-19-06-BR13S9-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/ngoi-cranberry/"
+    },
+    "cookies-vani": {
+      "file": "assets/img/san-pham/cookies/cookies-vani.png",
+      "name": "Cookies Vani",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/2025-04-11-18-23-53-BR13S9-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/cookies-vani/"
+    },
+    "mixed-fruit-cookies": {
+      "file": "assets/img/san-pham/cookies/mixed-fruit-cookies.png",
+      "name": "Mixed Fruit Cookies",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/2025-04-11-18-24-59-BR13S9-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/mixed-fruit-cookies/"
+    },
+    "meringue": {
+      "file": "assets/img/san-pham/cookies/meringue.png",
+      "name": "Meringue",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/2025-04-11-18-23-19-BR13S9-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/meringue/"
+    },
+    "french-crusty-cookies": {
+      "file": "assets/img/san-pham/cookies/french-crusty-cookies.png",
+      "name": "French Crusty Cookies",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/2025-04-11-18-28-31-BR13S9-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/french-crusty-cookies/"
+    },
+    "cookies-nhat": {
+      "file": "assets/img/san-pham/cookies/cookies-nhat.png",
+      "name": "Cookies Nhật",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/2025-04-11-18-20-44-BR13S9-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/cookies-nhat/"
+    },
+    "almond-ngoi": {
+      "file": "assets/img/san-pham/cookies/almond-ngoi.png",
+      "name": "Almond ngói",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/2025-04-11-18-18-15-BR13S9-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/almond-ngoi/"
+    },
+    "cookies-tra-xanh": {
+      "file": "assets/img/san-pham/cookies/cookies-tra-xanh.png",
+      "name": "Cookies Trà Xanh",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/2025-04-11-18-24-33-BR13S9-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/cookies-tra-xanh/"
+    },
+    "champagne": {
+      "file": "assets/img/san-pham/cookies/champagne.png",
+      "name": "Champagne",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/2025-04-11-18-23-42-BR13S9-600x599.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/champagne/"
+    },
+    "luoi-meo": {
+      "file": "assets/img/san-pham/cookies/luoi-meo.png",
+      "name": "Lưỡi mèo",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/2025-04-11-18-19-48-BR13S9-1-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/luoi-meo/"
+    },
+    "luoi-meo-nhat": {
+      "file": "assets/img/san-pham/cookies/luoi-meo-nhat.png",
+      "name": "Lưỡi mèo Nhật",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/2025-04-11-18-20-18-BR13S9-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/luoi-meo-nhat/"
+    }
+  },
+  "kem": {
+    "gelato-rum-nho": {
+      "file": "assets/img/san-pham/kem/gelato-rum-nho.png",
+      "name": "Gelato Rum Nho",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/RUM-NHO-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/gelato-rum-nho/"
+    },
+    "gelato-so-co-la-bac-ha": {
+      "file": "assets/img/san-pham/kem/gelato-so-co-la-bac-ha.png",
+      "name": "Gelato Sô Cô La Bạc Hà",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/SO-CO-LA-BAC-HA-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/gelato-so-co-la-bac-ha/"
+    },
+    "gelato-ca-phe-2": {
+      "file": "assets/img/san-pham/kem/gelato-ca-phe-2.png",
+      "name": "Gelato Cà Phê",
+      "img_url": "https://givralbakery.com.vn/wp-content/uploads/2025/05/CA-PHE-600x600.png",
+      "prod_url": "https://givralbakery.com.vn/san-pham/gelato-ca-phe-2/"
+    }
+  }
+}
