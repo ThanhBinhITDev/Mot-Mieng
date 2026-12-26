@@ -109,9 +109,11 @@ footer a:hover {
   text-decoration: underline !important;
 }
 
-/* Menu mega: không đổi gì khi hover */
-#megaMenuPanel a:hover {
-  text-decoration: none !important;
+/* 12b. Menu trên header (thanh danh mục + mega menu): khi hover có gạch chân */
+#categoryMenu .nav-link:hover,
+#megaMenuPanel a.text-decoration-none:not(.btn):hover {
+  text-decoration: underline !important;
+  text-underline-offset: 4px;
 }
 
 /* 13. Liên kết danh mục ở sidebar lọc: đổi màu đỏ khi hover */
