@@ -11,27 +11,184 @@
 <body>
 
   <!--
-    Trang: Bánh Cưới (pages/san-pham/san-pham-banh-cuoi.html)
+    Trang danh mục: Bánh Cưới (pages/san-pham/san-pham-banh-cuoi.html)
+    Bố cục: Header -> Tiêu đề + breadcrumb -> Banner đặt bánh trước 24 giờ
+            -> Bố cục 2 cột: bộ lọc/sắp xếp (col-lg-3) & danh sách 3 mẫu bánh cưới + phân trang (col-lg-9) -> Footer.
+    Dữ liệu sản phẩm tham chiếu từ trang danh mục Bánh Cưới gốc; ảnh nằm trong assets/img/san-pham/banh-cuoi/.
     Header và footer được nạp tự động từ include/ qua assets/js/main.js.
   -->
   <div id="site-header"></div>
 
   <main>
-    <section class="container py-5">
-      <nav aria-label="breadcrumb">
-        <ol class="breadcrumb">
-          <li class="breadcrumb-item"><a href="../../index.html" class="text-decoration-none" style="color: #C5001D;">Trang chủ</a></li>
-          <li class="breadcrumb-item"><a href="san-pham.html" class="text-decoration-none" style="color: #C5001D;">Sản phẩm</a></li>
-          <li class="breadcrumb-item active" aria-current="page">Bánh Cưới</li>
-        </ol>
-      </nav>
-      <h1 class="fw-bold mb-3" style="font-family: Georgia, serif;">Bánh Cưới</h1>
-      <p class="text-secondary mb-0">Nội dung trang đang cập nhật.</p>
+
+    <!-- Tiêu đề danh mục và breadcrumb -->
+    <section class="pt-4 pb-4" style="background-color: #FFFBF0; background-image: url('../../assets/img/givral/svg/slc-grid.svg');">
+      <div class="container">
+        <h1 class="fw-bold mb-2" style="font-family: Georgia, serif;">Bánh Cưới</h1>
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb mb-0">
+            <li class="breadcrumb-item"><a href="../../index.html" class="text-decoration-none" style="color: #C5001D;">Trang chủ</a></li>
+            <li class="breadcrumb-item"><a href="san-pham.html" class="text-decoration-none" style="color: #C5001D;">Danh sách sản phẩm</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Bánh Cưới</li>
+          </ol>
+        </nav>
+      </div>
     </section>
-  </main>
+
+  
+    <!-- Banner đặt bánh trước 24 giờ -->
+    <section class="pt-4">
+      <div class="container">
+        <div class="card border-0 shadow-sm overflow-hidden rounded-4">
+          <div class="row g-0 align-items-center">
+            <div class="col-lg-8">
+              <div class="card-body p-4 p-lg-5 d-flex flex-column gap-3">
+                <div class="d-flex align-items-center gap-3">
+                  <img src="../../assets/img/givral/svg/icon-cake.svg" alt="" style="height: 36px;">
+                  <div class="d-flex align-items-baseline gap-2">
+                    <span class="display-5 fw-bold" style="color: #C5001D; font-family: Georgia, serif;">24</span>
+                    <span class="fs-5 text-secondary">giờ</span>
+                  </div>
+                  <span class="fs-4 fw-semibold">Đặt bánh</span>
+                </div>
+                <p class="text-secondary mb-0">Sản phẩm được giao sau <strong class="text-dark">24 giờ</strong> kể từ khi đặt bánh.<br></p>
+                <p class="text-secondary mb-0">(Đơn đặt sau 17h00 sẽ được giao vào ngày hôm sau)</p>
+                <div>
+                  <a href="san-pham.html" class="btn rounded-pill px-4 fw-semibold text-white" style="background-color: #C5001D;">
+                    <i class="bi bi-bag me-2"></i>Mua Ngay
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-4">
+              <img src="../../assets/img/givral/banner/dat-banh-24h-ok.jpg" alt="Đặt bánh trước tại Một Miếng" class="img-fluid w-100 h-100" style="object-fit: cover;">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!--
+      Nội dung danh mục: bộ lọc trái + lưới sản phẩm phải.
+    -->
+    <section class="py-4 py-lg-5">
+      <div class="container">
+        <div class="row g-4">
+
+          <!-- Sidebar bộ lọc (form tĩnh minh họa) -->
+          <aside class="col-lg-3">
+            <div class="bg-white border rounded-4 p-4 shadow-sm">
+
+              <h2 class="h6 fw-bold text-uppercase mb-3" style="font-family: Georgia, serif;">Sản phẩm</h2>
+              <ul class="list-unstyled mb-4 d-flex flex-column gap-2 small">
+                <li><a href="san-pham-new-collection.html" class="text-decoration-none text-secondary">New Collection</a></li>
+                <li><a href="san-pham-banh-kem.html" class="text-decoration-none text-secondary">Bánh Kem</a></li>
+                <li><a href="san-pham-banh-bap.html" class="text-decoration-none text-secondary">Bánh Bắp</a></li>
+                <li><a href="san-pham-cheese-cake.html" class="text-decoration-none text-secondary">Cheese Cake</a></li>
+                <li><a href="san-pham-rau-cau.html" class="text-decoration-none text-secondary">Rau Câu</a></li>
+                <li><a href="san-pham-banh-cuoi.html" class="text-decoration-none fw-bold" style="color: #C5001D;">Bánh Cưới</a></li>
+                <li><a href="san-pham-tea-break.html" class="text-decoration-none text-secondary">Tea Break</a></li>
+                <li><a href="san-pham-banh-nuong.html" class="text-decoration-none text-secondary">Bánh Nướng</a></li>
+                <li><a href="san-pham-gateaux.html" class="text-decoration-none text-secondary">Gateaux</a></li>
+                <li><a href="san-pham-muffin.html" class="text-decoration-none text-secondary">Muffin</a></li>
+                <li><a href="san-pham-cookies.html" class="text-decoration-none text-secondary">Cookies</a></li>
+                <li><a href="san-pham-kem.html" class="text-decoration-none text-secondary">Kem</a></li>
+              </ul>
+
+              <form class="border-top pt-4">
+                <h2 class="h6 fw-bold text-uppercase mb-3" style="font-family: Georgia, serif;">Kích thước</h2>
+                <div class="d-flex flex-column gap-2 mb-4 small">
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" value="cai" id="sizeCai">
+                    <label class="form-check-label" for="sizeCai">Cái</label>
+                  </div>
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" value="hop-6" id="sizeHop6">
+                    <label class="form-check-label" for="sizeHop6">Hộp (6 Cái)</label>
+                  </div>
+                </div>
+
+                <h2 class="h6 fw-bold text-uppercase mb-3" style="font-family: Georgia, serif;">Sắp xếp</h2>
+                <select class="form-select mb-4" aria-label="Sắp xếp sản phẩm">
+                  <option value="gia-cao" selected>Giá cao nhất</option>
+                  <option value="gia-thap">Giá thấp nhất</option>
+                  <option value="ban-chay">Bán chạy</option>
+                  <option value="moi-nhat">Mới nhất</option>
+                </select>
+
+                <div class="d-flex gap-2">
+                  <button type="reset" class="btn btn-outline-secondary rounded-pill flex-fill">Xóa lọc</button>
+                  <button type="submit" class="btn rounded-pill flex-fill text-white fw-semibold" style="background-color: #C5001D;">Áp dụng</button>
+                </div>
+              </form>
+
+            </div>
+          </aside>
+
+          <!-- Lưới sản phẩm -->
+          <div class="col-lg-9">
+
+            <div class="row g-4">
+              <div class="col-6 col-md-4">
+                <div class="card h-100 border-0 text-center shadow-sm">
+                  <div class="position-relative">
+                    <img src="../../assets/img/san-pham/banh-cuoi/06sn-010n.jpg" class="card-img-top p-3" alt="06SN-010N" style="aspect-ratio: 1; object-fit: contain;" loading="lazy">
+                  </div>
+                  <div class="card-body">
+                    <h3 class="h6 card-title text-uppercase fw-bold">06SN-010N</h3>
+                    <div class="fw-bold mb-2 text-secondary">Liên hệ</div>
+                    <a href="san-pham-chi-tiet.html" class="btn btn-sm btn-outline-danger rounded-pill">
+                      Xem chi tiết
+                    </a>
+                  </div>
+                </div>
+              </div>
+              <div class="col-6 col-md-4">
+                <div class="card h-100 border-0 text-center shadow-sm">
+                  <div class="position-relative">
+                    <img src="../../assets/img/san-pham/banh-cuoi/06sn-008n.jpg" class="card-img-top p-3" alt="06SN-008N" style="aspect-ratio: 1; object-fit: contain;" loading="lazy">
+                  </div>
+                  <div class="card-body">
+                    <h3 class="h6 card-title text-uppercase fw-bold">06SN-008N</h3>
+                    <div class="fw-bold mb-2 text-secondary">Liên hệ</div>
+                    <a href="san-pham-chi-tiet.html" class="btn btn-sm btn-outline-danger rounded-pill">
+                      Xem chi tiết
+                    </a>
+                  </div>
+                </div>
+              </div>
+              <div class="col-6 col-md-4">
+                <div class="card h-100 border-0 text-center shadow-sm">
+                  <div class="position-relative">
+                    <img src="../../assets/img/san-pham/banh-cuoi/10sn-251.jpg" class="card-img-top p-3" alt="10SN-251" style="aspect-ratio: 1; object-fit: contain;" loading="lazy">
+                  </div>
+                  <div class="card-body">
+                    <h3 class="h6 card-title text-uppercase fw-bold">10SN-251</h3>
+                    <div class="fw-bold mb-2 text-secondary">Liên hệ</div>
+                    <a href="san-pham-chi-tiet.html" class="btn btn-sm btn-outline-danger rounded-pill">
+                      Xem chi tiết
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+</main>
 
   <div id="site-footer"></div>
 
+  <!--
+    Thứ tự nạp script bắt buộc:
+      1. Popper.js (phụ thuộc của Bootstrap cho dropdown/tooltip).
+      2. Bootstrap 5.3.9 JS (xử lý collapse Mega Menu).
+      3. assets/js/main.js (nạp header/footer và chuẩn hóa đường dẫn).
+  -->
   <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.min.js" integrity="sha384-89aa4glufciPv46aKltztWQEmk+Tu9W2RhzXr6VcnUUEub7F8+06RcL2RYLCOHUq" crossorigin="anonymous"></script>
   <script src="../../assets/js/main.js"></script>
