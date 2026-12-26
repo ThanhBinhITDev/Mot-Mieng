@@ -31,12 +31,7 @@
   color: #C5001D !important;
 }
 
-/* 4. Menu ngang trên header: đổi màu đỏ khi hover */
-.nav-link.text-dark:hover {
-  color: #C5001D !important;
-}
-
-/* 5. Logo trên header phóng nhẹ khi hover */
+/* 4. Logo trên header phóng nhẹ khi hover */
 .navbar-brand img {
   transition: transform .25s ease;
 }
@@ -45,7 +40,7 @@
   transform: scale(1.04);
 }
 
-/* 6. Nút bấm: nhấc nhẹ lên và đổ bóng đỏ khi hover */
+/* 5. Nút bấm: nhấc nhẹ lên và đổ bóng đỏ khi hover */
 .btn {
   transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease, color .2s ease, border-color .2s ease;
 }
@@ -55,6 +50,12 @@
   box-shadow: 0 .375rem .75rem rgba(197, 0, 29, .18);
 }
 
+/* Nút không viền (nút Menu, nút tìm kiếm, nút chuyển ảnh...): giữ nguyên khi hover */
+.btn.border-0:hover {
+  transform: none;
+  box-shadow: none;
+}
+
 /* Nút đỏ thương hiệu đang tô nền bằng inline style (vd "Xem chi tiết", "Mua Ngay"):
    đổi sang đỏ đậm hơn khi hover */
 .btn[style*="#C5001D"]:hover {
@@ -62,7 +63,7 @@
   border-color: #9E0017 !important;
 }
 
-/* 6b. Thanh tab sản phẩm (Bootstrap Tabs): tab đang chọn tô nền đỏ thương hiệu,
+/* 6. Thanh tab sản phẩm (Bootstrap Tabs): tab đang chọn tô nền đỏ thương hiệu,
    tab khác chỉ viền đỏ nên màu sáng theo đúng tab đang mở */
 .btn[data-bs-toggle="tab"].active {
   background-color: #C5001D;
@@ -76,10 +77,15 @@
   color: #fff !important;
 }
 
-/* 7. Liên kết dạng chữ: gạch chân khi hover (bỏ qua nút và khối nội dung) */
-a.text-decoration-none:not(.btn):not(.d-flex):hover,
+/* 7. Liên kết dạng chữ: gạch chân khi hover (bỏ qua nút, khối nội dung và menu) */
+a.text-decoration-none:not(.btn):not(.d-flex):not(.nav-link):hover,
 footer a:hover {
   text-decoration: underline !important;
+}
+
+/* Menu mega: không đổi gì khi hover */
+#megaMenuPanel a:hover {
+  text-decoration: none !important;
 }
 
 /* 8. Liên kết danh mục ở sidebar lọc: đổi màu đỏ khi hover */
@@ -109,7 +115,3 @@ a.d-block.rounded-4:hover img {
   transform: scale(1.03);
 }
 
-/* 11. Liên kết chữ trắng trong mega menu: sáng màu hơn khi hover */
-#megaMenuPanel a.text-white:hover {
-  color: #FFD6DC !important;
-}
