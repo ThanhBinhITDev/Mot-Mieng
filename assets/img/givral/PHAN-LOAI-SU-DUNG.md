@@ -127,3 +127,17 @@ product/1200x630.jpg # ảnh chia sẻ social (OG image)
 ```
 
 `manifest.txt` chứa liên kết nguồn của từng file nếu bạn cần đối chiếu.
+
+## 11. Ảnh trang Giới thiệu, Tin tức & Chi tiết tin tức
+
+```text
+about/anh-cua-hang-01-01-600x855.jpg      # ảnh cửa hàng trang Giới thiệu
+about/1440x600-02-1-1024x427.jpg          # banner "Hướng đến sức khỏe người tiêu dùng"
+about/1440x600-01-1024x427.jpg            # banner "Ghé thăm hệ thống cửa hàng"
+svg/miss-icon-1.svg, miss-icon-2.svg      # icon Tầm nhìn / Sứ mệnh
+svg/icon-user.svg, icon-time.svg, icon-read.svg # meta bài viết (tác giả, thời lượng đọc, ngày đăng)
+svg/bg-grid.svg                           # hoa văn nền dải sản phẩm trang Giới thiệu
+svg/ship-icon.svg, store-icon.svg, return-icon.svg # dải chính sách trang chi tiết sản phẩm
+banner/dat-ban-24h-ok.jpg                 # ảnh banner "Đặt bánh trước 24 giờ" trang Sản phẩm
+news/*-600x*.jpg                          # ảnh card tin tức (bản 600px)
+```
