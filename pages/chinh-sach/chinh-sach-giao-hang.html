@@ -12,25 +12,128 @@
 
   <!--
     Trang: Chính sách giao hàng (pages/chinh-sach/chinh-sach-giao-hang.html)
+    Bố cục: Header -> Tiêu đề + breadcrumb -> Bài viết chính sách (col-lg-9)
+            gồm điều kiện, bảng phí giao hàng, thời gian giao, bảo quản -> Footer.
     Header và footer được nạp tự động từ include/ qua assets/js/main.js.
   -->
   <div id="site-header"></div>
 
   <main>
-    <section class="container py-5">
-      <nav aria-label="breadcrumb">
-        <ol class="breadcrumb">
-          <li class="breadcrumb-item"><a href="../../index.html" class="text-decoration-none" style="color: #C5001D;">Trang chủ</a></li>
-          <li class="breadcrumb-item active" aria-current="page">Chính sách giao hàng</li>
-        </ol>
-      </nav>
-      <h1 class="fw-bold mb-3" style="font-family: Georgia, serif;">Chính sách giao hàng</h1>
-      <p class="text-secondary mb-0">Nội dung trang đang cập nhật.</p>
+
+    <!-- Tiêu đề trang và breadcrumb -->
+    <section class="pt-4 pb-4" style="background-color: #FFFBF0; background-image: url('../../assets/img/givral/svg/slc-grid.svg');">
+      <div class="container">
+        <h1 class="h2 fw-bold mb-2" style="font-family: Georgia, serif;">Chính Sách Giao Hàng – Một Miếng</h1>
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb mb-0">
+            <li class="breadcrumb-item"><a href="../../index.html" class="text-decoration-none" style="color: #C5001D;">Trang chủ</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Chính sách giao hàng</li>
+          </ol>
+        </nav>
+      </div>
     </section>
+
+    <section class="py-4 py-lg-5">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-lg-9">
+            <article class="bg-white border rounded-4 p-4 p-lg-5 shadow-sm lh-lg">
+
+              <p class="text-secondary">
+                Chính sách giao hàng dưới đây được áp dụng cho các đơn hàng trên toàn hệ thống cửa hàng Một Miếng
+                <em>(ngoại trừ các sản phẩm bánh trung thu)</em>.
+              </p>
+
+              <h2 class="h4 fw-bold mt-4 mb-3" style="font-family: Georgia, serif;">1. Điều kiện giao hàng</h2>
+              <ul>
+                <li>Một Miếng hỗ trợ giao hàng cho đơn hàng có tổng giá trị <strong>từ 200.000đ trở lên</strong>.</li>
+                <li>Khu vực áp dụng: nội thành TP.HCM (trừ Củ Chi, Cần Giờ, Bình Dương và Bà Rịa Vũng Tàu).</li>
+              </ul>
+
+              <h2 class="h4 fw-bold mt-4 mb-3" style="font-family: Georgia, serif;">2. Phí giao hàng</h2>
+              <p>Phí vận chuyển được tính dựa trên khoảng cách từ cửa hàng Một Miếng đến địa chỉ nhận hàng:</p>
+
+              <!-- Bảng phí giao hàng: dùng Bootstrap Table, cuộn ngang trên màn hình nhỏ -->
+              <div class="table-responsive mb-3">
+                <table class="table table-bordered align-middle mb-0">
+                  <thead style="background-color: #FFFBF0;">
+                    <tr>
+                      <th scope="col" class="fw-semibold">Khoảng cách</th>
+                      <th scope="col" class="fw-semibold">Phí giao hàng cho đơn hàng dưới 1.000.000đ (đã bao gồm VAT)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Dưới 5km</td>
+                      <td class="fw-semibold" style="color: #C5001D;">30.000đ</td>
+                    </tr>
+                    <tr>
+                      <td>Từ 5–10km</td>
+                      <td class="fw-semibold" style="color: #C5001D;">40.000đ</td>
+                    </tr>
+                    <tr>
+                      <td>Từ 10–13km</td>
+                      <td class="fw-semibold" style="color: #C5001D;">60.000đ</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <p class="text-secondary small">Phí giao hàng sẽ được thông báo cụ thể khi nhân viên liên hệ xác nhận đơn hàng.</p>
+
+              <div class="alert alert-light border rounded-3" role="note">
+                <div class="fw-bold mb-1"><i class="bi bi-truck me-1" style="color: #C5001D;"></i>Miễn phí giao hàng cho đơn hàng trên 1.000.000đ</div>
+                <ul class="mb-0 small">
+                  <li>Miễn phí vận chuyển đối với đơn hàng <strong>từ 1.000.000đ trở lên</strong> (đã bao gồm VAT, giá sau chiết khấu, khuyến mãi nếu có).</li>
+                  <li>Khu vực áp dụng: nội thành TP.HCM (trừ Củ Chi, Cần Giờ, Bình Dương và Bà Rịa Vũng Tàu).</li>
+                  <li>Thời gian áp dụng: từ ngày 05/06/2026 đến 31/12/2026.</li>
+                </ul>
+              </div>
+
+              <p class="small text-secondary">
+                <strong class="text-dark">Ghi chú:</strong> Áp dụng cho từng đơn hàng riêng lẻ từ 1.000.000đ trở lên,
+                không áp dụng cộng gộp nhiều đơn hàng.
+              </p>
+
+              <h2 class="h4 fw-bold mt-4 mb-3" style="font-family: Georgia, serif;">3. Thời gian giao hàng</h2>
+              <ul>
+                <li>Một Miếng giao hàng tất cả các ngày trong tuần, bao gồm Thứ Bảy và Chủ nhật (trừ các ngày Lễ Tết theo quy định).</li>
+                <li>Thời gian giao dự kiến từ 60–90 phút kể từ khi đơn hàng được xác nhận, tùy theo khu vực và điều kiện giao thông.</li>
+                <li>Nhân viên giao hàng sẽ liên hệ trước khi giao để đảm bảo việc nhận hàng thuận tiện và đúng hẹn.</li>
+              </ul>
+
+              <h2 class="h4 fw-bold mt-4 mb-3" style="font-family: Georgia, serif;">4. Kiểm tra &amp; bảo quản sản phẩm</h2>
+              <ul class="mb-4">
+                <li>Quý khách vui lòng kiểm tra kỹ sản phẩm ngay khi nhận. Trong trường hợp sản phẩm bị lỗi, sai loại, hư hỏng do quá trình vận chuyển, vui lòng báo ngay cho nhân viên giao hàng hoặc liên hệ với cửa hàng đã đặt bánh để được hỗ trợ nhanh chóng.</li>
+                <li>Sau khi nhận hàng, một số sản phẩm bánh cần bảo quản lạnh. Nếu chưa sử dụng ngay, vui lòng để bánh vào ngăn mát tủ lạnh hoặc tuân thủ theo hướng dẫn bảo quản ghi trên bao bì để bảo đảm chất lượng.</li>
+              </ul>
+
+              <!-- Liên kết hỗ trợ -->
+              <div class="d-flex flex-wrap gap-2 border-top pt-4">
+                <a href="../thong-tin/lien-he.html" class="btn rounded-pill px-4 fw-semibold text-white" style="background-color: #C5001D;">
+                  <i class="bi bi-headset me-2"></i>Liên hệ hỗ trợ
+                </a>
+                <a href="../san-pham/san-pham.html" class="btn btn-outline-danger rounded-pill px-4">
+                  Xem sản phẩm
+                </a>
+              </div>
+
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <div id="site-footer"></div>
 
+  <!--
+    Thứ tự nạp script bắt buộc:
+      1. Popper.js (phụ thuộc của Bootstrap cho dropdown/tooltip).
+      2. Bootstrap 5.3.9 JS (xử lý collapse Mega Menu).
+      3. assets/js/main.js (nạp header/footer và chuẩn hóa đường dẫn).
+  -->
   <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.min.js" integrity="sha384-89aa4glufciPv46aKltztWQEmk+Tu9W2RhzXr6VcnUUEub7F8+06RcL2RYLCOHUq" crossorigin="anonymous"></script>
   <script src="../../assets/js/main.js"></script>

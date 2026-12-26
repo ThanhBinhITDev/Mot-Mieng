@@ -12,25 +12,191 @@
 
   <!--
     Trang: Bảo mật thông tin (pages/chinh-sach/bao-mat-thong-tin.html)
+    Bố cục: Header -> Tiêu đề + breadcrumb -> Bài viết chính sách bảo mật (col-lg-9)
+            gồm 10 mục và khối thông tin liên hệ -> Footer.
     Header và footer được nạp tự động từ include/ qua assets/js/main.js.
   -->
   <div id="site-header"></div>
 
   <main>
-    <section class="container py-5">
-      <nav aria-label="breadcrumb">
-        <ol class="breadcrumb">
-          <li class="breadcrumb-item"><a href="../../index.html" class="text-decoration-none" style="color: #C5001D;">Trang chủ</a></li>
-          <li class="breadcrumb-item active" aria-current="page">Bảo mật thông tin</li>
-        </ol>
-      </nav>
-      <h1 class="fw-bold mb-3" style="font-family: Georgia, serif;">Bảo mật thông tin</h1>
-      <p class="text-secondary mb-0">Nội dung trang đang cập nhật.</p>
+
+    <!-- Tiêu đề trang và breadcrumb -->
+    <section class="pt-4 pb-4" style="background-color: #FFFBF0; background-image: url('../../assets/img/givral/svg/slc-grid.svg');">
+      <div class="container">
+        <h1 class="fw-bold mb-2" style="font-family: Georgia, serif;">Bảo mật thông tin</h1>
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb mb-0">
+            <li class="breadcrumb-item"><a href="../../index.html" class="text-decoration-none" style="color: #C5001D;">Trang chủ</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Bảo mật thông tin</li>
+          </ol>
+        </nav>
+      </div>
     </section>
+
+    <section class="py-4 py-lg-5">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-lg-9">
+            <article class="bg-white border rounded-4 p-4 p-lg-5 shadow-sm lh-lg">
+
+              <h2 class="h4 fw-bold text-uppercase mb-3" style="font-family: Georgia, serif;">Chính sách bảo mật thông tin</h2>
+
+              <p>
+                Công ty Cổ phần Bánh Một Miếng (“Một Miếng”) cam kết bảo vệ quyền riêng tư và thông tin cá nhân của Quý khách hàng
+                theo quy định pháp luật hiện hành, đặc biệt là Nghị định số 13/2023/NĐ-CP về bảo vệ dữ liệu cá nhân.
+              </p>
+              <p class="text-secondary">
+                Chính sách này áp dụng cho tất cả các hoạt động thu thập, xử lý và sử dụng dữ liệu cá nhân qua website Một Miếng
+                và hệ thống cửa hàng Một Miếng. Việc tiếp tục truy cập và sử dụng website đồng nghĩa với việc Quý khách đồng ý và
+                chấp thuận các nội dung trong chính sách này.
+              </p>
+
+              <h2 class="h5 fw-bold mt-4 mb-3" style="font-family: Georgia, serif;">1. Mục đích và phạm vi thu thập thông tin</h2>
+              <p>Một Miếng thu thập thông tin cá nhân của Quý khách nhằm các mục đích sau:</p>
+              <ul>
+                <li>Cung cấp sản phẩm, dịch vụ và chương trình ưu đãi;</li>
+                <li>Xử lý đơn hàng, vận chuyển và chăm sóc khách hàng;</li>
+                <li>Cải thiện trải nghiệm người dùng và nâng cao chất lượng dịch vụ;</li>
+                <li>Thống kê, phân tích dữ liệu phục vụ quản lý và định hướng kinh doanh;</li>
+                <li>Tuân thủ nghĩa vụ pháp lý theo yêu cầu của cơ quan chức năng.</li>
+              </ul>
+              <div class="alert alert-light border rounded-3 small" role="note">
+                <strong>Lưu ý:</strong> Một Miếng không chủ động thu thập dữ liệu từ người dùng dưới 16 tuổi nếu không có
+                sự đồng ý hợp pháp từ cha mẹ hoặc người giám hộ.
+              </div>
+
+              <h2 class="h5 fw-bold mt-4 mb-3" style="font-family: Georgia, serif;">2. Loại thông tin được thu thập</h2>
+              <p class="fw-semibold mb-1">Thông tin bắt buộc:</p>
+              <ul>
+                <li>Họ và tên;</li>
+                <li>Số điện thoại;</li>
+                <li>Địa chỉ email;</li>
+                <li>Địa chỉ nhận hàng.</li>
+              </ul>
+              <p class="fw-semibold mb-1">Thông tin tùy chọn:</p>
+              <ul>
+                <li>Nội dung phản hồi, ghi chú đơn hàng;</li>
+                <li>Thông tin nhân khẩu học (nếu được cung cấp tự nguyện).</li>
+              </ul>
+              <p class="fw-semibold mb-1">Thông tin kỹ thuật và hành vi:</p>
+              <ul>
+                <li>Địa chỉ IP, trình duyệt, loại thiết bị;</li>
+                <li>Cookies, lịch sử truy cập và hành vi tương tác trên website;</li>
+                <li>Lịch sử đơn hàng.</li>
+              </ul>
+              <p class="text-secondary small">
+                Thông tin được thu thập thông qua biểu mẫu đặt hàng, các tương tác trực tuyến, cookies và các công cụ phân tích website.
+              </p>
+
+              <h2 class="h5 fw-bold mt-4 mb-3" style="font-family: Georgia, serif;">3. Mục đích sử dụng thông tin</h2>
+              <p>Thông tin cá nhân được sử dụng cho các mục đích sau:</p>
+              <ul>
+                <li><strong>Vận hành và hỗ trợ khách hàng:</strong> xác nhận, xử lý và giao hàng; cung cấp hóa đơn; hỗ trợ đổi trả và tiếp nhận khiếu nại.</li>
+                <li><strong>Truyền thông và tiếp thị:</strong> gửi thông tin khuyến mãi, bản tin và ưu đãi (khi có sự đồng ý của khách hàng); phục vụ quảng cáo cá nhân hóa, remarketing trên các nền tảng số.</li>
+                <li><strong>Bảo mật và tuân thủ pháp luật:</strong> phòng chống hành vi gian lận; bảo vệ an toàn dữ liệu; cung cấp thông tin theo yêu cầu của cơ quan quản lý.</li>
+              </ul>
+              <p class="small text-secondary">Quý khách có thể từ chối nhận các thông tin tiếp thị bất cứ lúc nào.</p>
+
+              <h2 class="h5 fw-bold mt-4 mb-3" style="font-family: Georgia, serif;">4. Đối tượng được chia sẻ thông tin</h2>
+              <p>Thông tin cá nhân có thể được chia sẻ với:</p>
+              <ul>
+                <li>Bộ phận nội bộ Một Miếng liên quan đến vận hành và chăm sóc khách hàng;</li>
+                <li>Đối tác cung cấp dịch vụ vận chuyển, thanh toán theo hợp đồng bảo mật;</li>
+                <li>Đối tác quảng cáo (Google, Facebook) phục vụ remarketing, với sự đồng thuận của khách hàng;</li>
+                <li>Cơ quan quản lý nhà nước khi có yêu cầu hợp pháp.</li>
+              </ul>
+              <p class="small text-secondary">
+                Tất cả bên nhận thông tin đều cam kết bảo mật và sử dụng đúng mục đích theo quy định pháp luật và chính sách này.
+              </p>
+
+              <h2 class="h5 fw-bold mt-4 mb-3" style="font-family: Georgia, serif;">5. Cam kết bảo mật</h2>
+              <ul>
+                <li>Một Miếng áp dụng các biện pháp kỹ thuật và quản lý nghiêm ngặt để bảo vệ dữ liệu cá nhân khỏi rò rỉ, mất mát hoặc truy cập trái phép.</li>
+                <li>Dữ liệu được lưu trữ an toàn và thường xuyên được cập nhật hệ thống bảo mật.</li>
+                <li>Trong trường hợp xảy ra sự cố bảo mật, Một Miếng sẽ thông báo kịp thời cho khách hàng và cơ quan chức năng.</li>
+                <li>Một Miếng không chia sẻ dữ liệu cá nhân cho bên thứ ba nếu không có sự đồng ý hoặc yêu cầu pháp lý.</li>
+                <li>Khách hàng có trách nhiệm bảo vệ thông tin cá nhân của mình, tránh tiết lộ cho bên thứ ba không đáng tin cậy.</li>
+              </ul>
+
+              <h2 class="h5 fw-bold mt-4 mb-3" style="font-family: Georgia, serif;">6. Thời gian lưu trữ thông tin</h2>
+              <ul>
+                <li>Thông tin cá nhân được lưu trữ cho đến khi Quý khách có yêu cầu xóa hoặc Một Miếng chấm dứt mục đích sử dụng.</li>
+                <li>Nếu không có giao dịch phát sinh trong vòng 12 tháng, dữ liệu có thể bị vô hiệu hóa hoặc xóa.</li>
+                <li>Yêu cầu xóa dữ liệu sẽ được xử lý trong vòng 30 ngày làm việc kể từ khi tiếp nhận.</li>
+              </ul>
+
+              <h2 class="h5 fw-bold mt-4 mb-3" style="font-family: Georgia, serif;">7. Quyền của khách hàng</h2>
+              <p>Quý khách có quyền:</p>
+              <ul>
+                <li>Truy cập, chỉnh sửa hoặc yêu cầu xóa dữ liệu cá nhân;</li>
+                <li>Rút lại sự đồng ý hoặc yêu cầu ngừng xử lý dữ liệu;</li>
+                <li>Nhận bản sao thông tin cá nhân đã cung cấp.</li>
+              </ul>
+              <p class="small text-secondary">
+                <strong class="text-dark">Cách thực hiện:</strong> Quý khách vui lòng liên hệ bộ phận Chăm sóc khách hàng qua các kênh hỗ trợ bên dưới.
+              </p>
+
+              <h2 class="h5 fw-bold mt-4 mb-3" style="font-family: Georgia, serif;">8. Liên kết đến website bên thứ ba</h2>
+              <p>
+                Website Một Miếng có thể chứa liên kết đến các trang như Facebook, Zalo,… Một Miếng không chịu trách nhiệm về
+                nội dung, chính sách bảo mật hoặc hành vi thu thập dữ liệu của các trang liên kết này. Quý khách nên đọc kỹ
+                chính sách bảo mật của các trang đó trước khi chia sẻ thông tin.
+              </p>
+
+              <h2 class="h5 fw-bold mt-4 mb-3" style="font-family: Georgia, serif;">9. Miễn trừ trách nhiệm</h2>
+              <p>Một Miếng không chịu trách nhiệm trong các trường hợp:</p>
+              <ul>
+                <li>Người dùng tự tiết lộ thông tin cá nhân, mật khẩu, mã OTP cho bên thứ ba;</li>
+                <li>Người dùng không đăng xuất tài khoản sau khi sử dụng ở nơi công cộng;</li>
+                <li>Website bị tấn công bởi các hình thức mạng ngoài tầm kiểm soát hợp lý của Một Miếng.</li>
+              </ul>
+
+              <h2 class="h5 fw-bold mt-4 mb-3" style="font-family: Georgia, serif;">10. Thông tin liên hệ</h2>
+              <div class="border rounded-4 p-4" style="background-color: #FFFBF0;">
+                <div class="fw-bold text-uppercase mb-3">Công ty Cổ phần Bánh Một Miếng</div>
+                <div class="d-flex align-items-start gap-2 mb-2">
+                  <i class="bi bi-geo-alt mt-1" style="color: #C5001D;"></i>
+                  <span><strong>Trụ sở:</strong> Lô II-1B Lê Trọng Tấn, KCN Tân Bình, P. Tây Thạnh, TP.HCM</span>
+                </div>
+                <div class="d-flex align-items-start gap-2 mb-2">
+                  <i class="bi bi-telephone mt-1" style="color: #C5001D;"></i>
+                  <span><strong>Hotline:</strong> <a href="tel:0906990898" class="text-decoration-none" style="color: #C5001D;">0906 990 898</a></span>
+                </div>
+                <div class="d-flex align-items-start gap-2 mb-2">
+                  <i class="bi bi-envelope mt-1" style="color: #C5001D;"></i>
+                  <span><strong>Email:</strong> <a href="mailto:info@saigongivral.com" class="text-decoration-none" style="color: #C5001D;">info@saigongivral.com</a></span>
+                </div>
+                <div class="d-flex align-items-start gap-2">
+                  <i class="bi bi-facebook mt-1" style="color: #C5001D;"></i>
+                  <span><strong>Fanpage:</strong> facebook.com/MotMieng</span>
+                </div>
+              </div>
+
+              <div class="d-flex flex-wrap gap-2 border-top mt-4 pt-4">
+                <a href="../thong-tin/lien-he.html" class="btn rounded-pill px-4 fw-semibold text-white" style="background-color: #C5001D;">
+                  <i class="bi bi-headset me-2"></i>Liên hệ hỗ trợ
+                </a>
+                <a href="dieu-khoan-su-dung.html" class="btn btn-outline-danger rounded-pill px-4">
+                  Xem Điều khoản sử dụng
+                </a>
+              </div>
+
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <div id="site-footer"></div>
 
+  <!--
+    Thứ tự nạp script bắt buộc:
+      1. Popper.js (phụ thuộc của Bootstrap cho dropdown/tooltip).
+      2. Bootstrap 5.3.9 JS (xử lý collapse Mega Menu).
+      3. assets/js/main.js (nạp header/footer và chuẩn hóa đường dẫn).
+  -->
   <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.min.js" integrity="sha384-89aa4glufciPv46aKltztWQEmk+Tu9W2RhzXr6VcnUUEub7F8+06RcL2RYLCOHUq" crossorigin="anonymous"></script>
   <script src="../../assets/js/main.js"></script>
