@@ -1,7 +1,8 @@
 /*
-  hiệu ứng hover dùng chung toàn site — tệp: assets/css/hover.css
+  hiệu ứng hover + thanh cuộn dùng chung toàn site — tệp: assets/css/hover.css
   Đây là tệp CSS tùy chỉnh DUY NHẤT của dự án (chủ dự án cho phép), chỉ chứa
-  các hiệu ứng hover đơn giản dựa trên class có sẵn của Bootstrap 5.3.9.
+  các hiệu ứng hover đơn giản dựa trên class có sẵn của Bootstrap 5.3.9
+  và phần tùy biến thanh cuộn (::-webkit-scrollbar, scrollbar-color).
   Quy ước: giữ file ngắn gọn, dễ đọc, không thêm class mới.
 */
 
@@ -82,11 +83,12 @@
   color: #fff !important;
 }
 
-/* 9. Nút nền sáng (btn-light): hover chuyển sang nền đỏ thương hiệu, chữ trắng */
+/* 9. Nút nền sáng (btn-light, vd "Xem toàn bộ"): hover sang nền hồng nhạt, chữ đỏ
+   (không dùng nền đỏ để tránh trùng màu với nền đỏ của section) */
 .btn-light:hover {
-  background-color: #C5001D !important;
-  border-color: #C5001D !important;
-  color: #fff !important;
+  background-color: #FFE9ED !important;
+  border-color: #FFE9ED !important;
+  color: #C5001D !important;
 }
 
 /* 10. Nút viền sáng trên nền tối (btn-outline-light): hover nền trắng, chữ đỏ */
@@ -139,3 +141,29 @@ a.d-block.rounded-4:hover img {
   transform: scale(1.03);
 }
 
+/* 16. Thanh cuộn nhỏ gọn, màu đỏ thương hiệu trên nền kem (Chrome, Edge, Safari) */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FFF3E6;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #C5001D;
+  border-radius: 999px;
+  border: 2px solid #FFF3E6;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #D62844;
+}
+
+/* Firefox: thanh cuộn mảnh, cùng tông màu */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #C5001D #FFF3E6;
+}
