@@ -1,0 +1,81 @@
+/*
+  Trang quản trị Một Miếng — tệp: admin/assets/css/admin.css
+  Chỉ chứa: (1) hiệu ứng hover đơn giản và (2) thanh cuộn.
+  Toàn bộ bố cục/màu sắc dùng class Bootstrap 5.3.9 + style inline như web khách.
+  Không thêm class mới, không định nghĩa layout.
+*/
+
+/* 1. Mục menu bên trái: đổi nền khi hover, nhấc nhẹ icon */
+#adminSidebar .nav-link {
+  transition: background-color .2s ease, color .2s ease;
+}
+
+#adminSidebar .nav-link:hover {
+  background-color: rgba(255, 255, 255, .14);
+}
+
+#adminSidebar .nav-link:not(.active):hover .bi {
+  transform: translateX(2px);
+  transition: transform .2s ease;
+}
+
+/* 2. Nút trong bảng (sửa / xóa / xem): nhấc nhẹ lên */
+.table .btn {
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.table .btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 .25rem .5rem rgba(197, 0, 29, .18);
+}
+
+/* 3. Dòng bảng: nền kem nhạt khi hover */
+.table-hover > tbody > tr:hover > * {
+  background-color: #FFF3E6;
+}
+
+/* 4. Thẻ số liệu Dashboard: nhấc nhẹ, bóng đổ đậm hơn */
+.card.shadow-sm {
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.card.shadow-sm:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 .5rem 1rem rgba(36, 11, 18, .1) !important;
+}
+
+/* 5. Ảnh thumbnail sản phẩm phóng nhẹ khi hover */
+.table img.rounded {
+  transition: transform .2s ease;
+}
+
+.table tr:hover img.rounded {
+  transform: scale(1.08);
+}
+
+/* 6. Thanh cuộn nhỏ, màu đỏ thương hiệu trên nền kem (Chrome, Edge, Safari) */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FFF3E6;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #C5001D;
+  border-radius: 999px;
+  border: 2px solid #FFF3E6;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #D62844;
+}
+
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #C5001D #FFF3E6;
+}

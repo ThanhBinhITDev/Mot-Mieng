@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Categories — Quản trị Một Miếng</title>
+  <link rel="icon" type="image/png" href="../../assets/img/logo/MotMieng-64.png">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/hover.css">
+  <link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+<body class="bg-light">
+
+  <div class="d-lg-flex">
+    <div class="d-none d-lg-block" id="adminSidebar"></div>
+    <div class="offcanvas offcanvas-start text-bg-dark" tabindex="-1" id="adminSidebarOffcanvas" aria-label="Menu quản trị" style="width: 280px;">
+      <div class="offcanvas-body p-0" id="adminMobileSidebar"></div>
+    </div>
+
+    <div class="flex-grow-1 d-flex flex-column min-vh-100" style="min-width: 0;">
+      <div id="adminTopbar"></div>
+      <main class="p-3 p-lg-4">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb mb-2 small">
+            <li class="breadcrumb-item"><a href="../index.html" class="text-decoration-none text-secondary">Quản trị</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Categories</li>
+          </ol>
+        </nav>
+
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-4">
+          <div>
+            <h1 class="h3 fw-bold mb-1" style="font-family: Georgia, serif; color: #240B12;">Categories</h1>
+            <p class="text-secondary mb-0">12 danh mục bánh đang hiển thị trên website.</p>
+          </div>
+          <button class="btn text-white" type="button" data-bs-toggle="modal" data-bs-target="#addCategoryModal"><i class="bi bi-plus-lg me-1"></i> Thêm danh mục</button>
+        </div>
+
+        <div class="card border-0 shadow-sm">
+          <div class="card-header bg-white border-0 pt-3 pb-2">
+            <h2 class="h6 fw-bold mb-0" style="color: #240B12;">Danh sách danh mục</h2>
+          </div>
+          <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+              <thead class="table-light">
+                <tr class="small text-secondary">
+                  <th scope="col" class="ps-3" style="width: 44px;">#</th>
+                  <th scope="col">Danh mục</th>
+                  <th scope="col">Trang quản trị</th>
+                  <th scope="col" class="text-end">Sản phẩm</th>
+                  <th scope="col">Trạng thái</th>
+                  <th scope="col" class="text-end pe-3">Hành động</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="ps-3 text-secondary small">1</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <img src="../../assets/img/san-pham/new-collection/banh-danish-nhan-bo.png" alt="New Collection" width="48" height="48" class="rounded border object-fit-cover">
+                      <div>
+                        <a href="san-pham-new-collection.html" class="d-block fw-semibold small text-decoration-none" style="color: #240B12;">New Collection</a>
+                        <span class="d-block text-secondary small">Bộ sưu tập mới trong tháng</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="small text-secondary">san-pham-new-collection.html</td>
+                  <td class="text-end small fw-semibold">36</td>
+                  <td><span class="badge bg-success-subtle text-success">Đang hiển thị</span></td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="san-pham-new-collection.html" class="btn btn-sm btn-light border" title="Xem danh mục"><i class="bi bi-eye"></i></a>
+                      <a href="product-detail.html" class="btn btn-sm btn-light border" title="Sửa"><i class="bi bi-pencil"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#deleteCategoryModal" title="Xóa"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3 text-secondary small">2</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <img src="../../assets/img/san-pham/banh-kem/40hn-018.png" alt="Bánh Kem" width="48" height="48" class="rounded border object-fit-cover">
+                      <div>
+                        <a href="san-pham-banh-kem.html" class="d-block fw-semibold small text-decoration-none" style="color: #240B12;">Bánh Kem</a>
+                        <span class="d-block text-secondary small">Bánh kem tươi sinh nhật, kỷ niệm</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="small text-secondary">san-pham-banh-kem.html</td>
+                  <td class="text-end small fw-semibold">12</td>
+                  <td><span class="badge bg-success-subtle text-success">Đang hiển thị</span></td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="san-pham-banh-kem.html" class="btn btn-sm btn-light border" title="Xem danh mục"><i class="bi bi-eye"></i></a>
+                      <a href="product-detail.html" class="btn btn-sm btn-light border" title="Sửa"><i class="bi bi-pencil"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#deleteCategoryModal" title="Xóa"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3 text-secondary small">3</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <img src="../../assets/img/san-pham/banh-bap/b-013.png" alt="Bánh Bắp" width="48" height="48" class="rounded border object-fit-cover">
+                      <div>
+                        <a href="san-pham-banh-bap.html" class="d-block fw-semibold small text-decoration-none" style="color: #240B12;">Bánh Bắp</a>
+                        <span class="d-block text-secondary small">Bánh bắp truyền thống Một Miếng</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="small text-secondary">san-pham-banh-bap.html</td>
+                  <td class="text-end small fw-semibold">12</td>
+                  <td><span class="badge bg-success-subtle text-success">Đang hiển thị</span></td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="san-pham-banh-bap.html" class="btn btn-sm btn-light border" title="Xem danh mục"><i class="bi bi-eye"></i></a>
+                      <a href="product-detail.html" class="btn btn-sm btn-light border" title="Sửa"><i class="bi bi-pencil"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#deleteCategoryModal" title="Xóa"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3 text-secondary small">4</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <img src="../../assets/img/san-pham/cheese-cake/mint-chocolate-hop-m2.png" alt="Cheese Cake" width="48" height="48" class="rounded border object-fit-cover">
+                      <div>
+                        <a href="san-pham-cheese-cake.html" class="d-block fw-semibold small text-decoration-none" style="color: #240B12;">Cheese Cake</a>
+                        <span class="d-block text-secondary small">Cheese cake cho người mê phô mai</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="small text-secondary">san-pham-cheese-cake.html</td>
+                  <td class="text-end small fw-semibold">12</td>
+                  <td><span class="badge bg-success-subtle text-success">Đang hiển thị</span></td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="san-pham-cheese-cake.html" class="btn btn-sm btn-light border" title="Xem danh mục"><i class="bi bi-eye"></i></a>
+                      <a href="product-detail.html" class="btn btn-sm btn-light border" title="Sửa"><i class="bi bi-pencil"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#deleteCategoryModal" title="Xóa"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3 text-secondary small">5</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <img src="../../assets/img/san-pham/rau-cau/rau-cau-moka-cai-m2.png" alt="Rau Câu" width="48" height="48" class="rounded border object-fit-cover">
+                      <div>
+                        <a href="san-pham-rau-cau.html" class="d-block fw-semibold small text-decoration-none" style="color: #240B12;">Rau Câu</a>
+                        <span class="d-block text-secondary small">Rau câu tròn, rau câu ca cao</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="small text-secondary">san-pham-rau-cau.html</td>
+                  <td class="text-end small fw-semibold">12</td>
+                  <td><span class="badge bg-success-subtle text-success">Đang hiển thị</span></td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="san-pham-rau-cau.html" class="btn btn-sm btn-light border" title="Xem danh mục"><i class="bi bi-eye"></i></a>
+                      <a href="product-detail.html" class="btn btn-sm btn-light border" title="Sửa"><i class="bi bi-pencil"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#deleteCategoryModal" title="Xóa"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3 text-secondary small">6</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <img src="../../assets/img/san-pham/banh-cuoi/06sn-010n.jpg" alt="Bánh Cưới" width="48" height="48" class="rounded border object-fit-cover">
+                      <div>
+                        <a href="san-pham-banh-cuoi.html" class="d-block fw-semibold small text-decoration-none" style="color: #240B12;">Bánh Cưới</a>
+                        <span class="d-block text-secondary small">Bánh cưới cao cấp đặt theo yêu cầu</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="small text-secondary">san-pham-banh-cuoi.html</td>
+                  <td class="text-end small fw-semibold">3</td>
+                  <td><span class="badge bg-success-subtle text-success">Đang hiển thị</span></td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="san-pham-banh-cuoi.html" class="btn btn-sm btn-light border" title="Xem danh mục"><i class="bi bi-eye"></i></a>
+                      <a href="product-detail.html" class="btn btn-sm btn-light border" title="Sửa"><i class="bi bi-pencil"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#deleteCategoryModal" title="Xóa"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3 text-secondary small">7</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <img src="../../assets/img/san-pham/tea-break/banh-mi-pain-jambon-pho-mai.png" alt="Tea Break" width="48" height="48" class="rounded border object-fit-cover">
+                      <div>
+                        <a href="san-pham-tea-break.html" class="d-block fw-semibold small text-decoration-none" style="color: #240B12;">Tea Break</a>
+                        <span class="d-block text-secondary small">Món ăn nhẹ tiệc trà văn phòng</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="small text-secondary">san-pham-tea-break.html</td>
+                  <td class="text-end small fw-semibold">46</td>
+                  <td><span class="badge bg-success-subtle text-success">Đang hiển thị</span></td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="san-pham-tea-break.html" class="btn btn-sm btn-light border" title="Xem danh mục"><i class="bi bi-eye"></i></a>
+                      <a href="product-detail.html" class="btn btn-sm btn-light border" title="Sửa"><i class="bi bi-pencil"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#deleteCategoryModal" title="Xóa"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3 text-secondary small">8</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <img src="../../assets/img/san-pham/banh-nuong/banh-danish-nhan-bo.png" alt="Bánh Nướng" width="48" height="48" class="rounded border object-fit-cover">
+                      <div>
+                        <a href="san-pham-banh-nuong.html" class="d-block fw-semibold small text-decoration-none" style="color: #240B12;">Bánh Nướng</a>
+                        <span class="d-block text-secondary small">Bánh nướng tươi mỗi ngày</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="small text-secondary">san-pham-banh-nuong.html</td>
+                  <td class="text-end small fw-semibold">60</td>
+                  <td><span class="badge bg-success-subtle text-success">Đang hiển thị</span></td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="san-pham-banh-nuong.html" class="btn btn-sm btn-light border" title="Xem danh mục"><i class="bi bi-eye"></i></a>
+                      <a href="product-detail.html" class="btn btn-sm btn-light border" title="Sửa"><i class="bi bi-pencil"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#deleteCategoryModal" title="Xóa"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3 text-secondary small">9</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <img src="../../assets/img/san-pham/gateaux/cartoon-cake-m2-2.png" alt="Gateaux" width="48" height="48" class="rounded border object-fit-cover">
+                      <div>
+                        <a href="san-pham-gateaux.html" class="d-block fw-semibold small text-decoration-none" style="color: #240B12;">Gateaux</a>
+                        <span class="d-block text-secondary small">Bánh gateaux phần cá nhân</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="small text-secondary">san-pham-gateaux.html</td>
+                  <td class="text-end small fw-semibold">12</td>
+                  <td><span class="badge bg-success-subtle text-success">Đang hiển thị</span></td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="san-pham-gateaux.html" class="btn btn-sm btn-light border" title="Xem danh mục"><i class="bi bi-eye"></i></a>
+                      <a href="product-detail.html" class="btn btn-sm btn-light border" title="Sửa"><i class="bi bi-pencil"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#deleteCategoryModal" title="Xóa"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3 text-secondary small">10</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <img src="../../assets/img/san-pham/muffin/muffin-vani-n.png" alt="Muffin" width="48" height="48" class="rounded border object-fit-cover">
+                      <div>
+                        <a href="san-pham-muffin.html" class="d-block fw-semibold small text-decoration-none" style="color: #240B12;">Muffin</a>
+                        <span class="d-block text-secondary small">Muffin ngọt dễ cầm tay</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="small text-secondary">san-pham-muffin.html</td>
+                  <td class="text-end small fw-semibold">10</td>
+                  <td><span class="badge bg-success-subtle text-success">Đang hiển thị</span></td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="san-pham-muffin.html" class="btn btn-sm btn-light border" title="Xem danh mục"><i class="bi bi-eye"></i></a>
+                      <a href="product-detail.html" class="btn btn-sm btn-light border" title="Sửa"><i class="bi bi-pencil"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#deleteCategoryModal" title="Xóa"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3 text-secondary small">11</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <img src="../../assets/img/san-pham/cookies/banh-cracker-vi-rau.png" alt="Cookies" width="48" height="48" class="rounded border object-fit-cover">
+                      <div>
+                        <a href="san-pham-cookies.html" class="d-block fw-semibold small text-decoration-none" style="color: #240B12;">Cookies</a>
+                        <span class="d-block text-secondary small">Cookies giòn rụm nhiều vị</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="small text-secondary">san-pham-cookies.html</td>
+                  <td class="text-end small fw-semibold">19</td>
+                  <td><span class="badge bg-success-subtle text-success">Đang hiển thị</span></td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="san-pham-cookies.html" class="btn btn-sm btn-light border" title="Xem danh mục"><i class="bi bi-eye"></i></a>
+                      <a href="product-detail.html" class="btn btn-sm btn-light border" title="Sửa"><i class="bi bi-pencil"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#deleteCategoryModal" title="Xóa"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3 text-secondary small">12</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <img src="../../assets/img/san-pham/kem/gelato-rum-nho.png" alt="Kem" width="48" height="48" class="rounded border object-fit-cover">
+                      <div>
+                        <a href="san-pham-kem.html" class="d-block fw-semibold small text-decoration-none" style="color: #240B12;">Kem</a>
+                        <span class="d-block text-secondary small">Gelato &amp; kem trái cây</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="small text-secondary">san-pham-kem.html</td>
+                  <td class="text-end small fw-semibold">3</td>
+                  <td><span class="badge bg-success-subtle text-success">Đang hiển thị</span></td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="san-pham-kem.html" class="btn btn-sm btn-light border" title="Xem danh mục"><i class="bi bi-eye"></i></a>
+                      <a href="product-detail.html" class="btn btn-sm btn-light border" title="Sửa"><i class="bi bi-pencil"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#deleteCategoryModal" title="Xóa"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="card-footer bg-white small text-secondary">Tổng cộng 12 danh mục</div>
+        </div>
+      </main>
+
+      <footer class="mt-auto px-3 px-lg-4 py-3 border-top bg-white small text-secondary d-flex flex-wrap justify-content-between gap-2">
+        <span>© 2026 Một Miếng Bakery — Trang quản trị</span>
+        <span>Phiên bản demo • Dữ liệu hiển thị là dữ liệu mẫu</span>
+      </footer>
+    </div>
+  </div>
+
+
+      <div class="modal fade" id="addCategoryModal" tabindex="-1" aria-labelledby="addCategoryLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+          <div class="modal-content border-0 shadow">
+            <div class="modal-header border-0">
+              <h2 class="modal-title h5 fw-bold" id="addCategoryLabel" style="color: #240B12;">Thêm danh mục</h2>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+            </div>
+            <div class="modal-body">
+              <div class="mb-3">
+                <label class="form-label small fw-semibold" for="catName">Tên danh mục</label>
+                <input type="text" class="form-control" id="catName" placeholder="Ví dụ: Bánh Trung Thu">
+              </div>
+              <div class="mb-0">
+                <label class="form-label small fw-semibold" for="catDesc">Mô tả</label>
+                <textarea class="form-control" id="catDesc" rows="2" placeholder="Mô tả ngắn hiển thị trên website"></textarea>
+              </div>
+            </div>
+            <div class="modal-footer border-0">
+              <button type="button" class="btn btn-light border" data-bs-dismiss="modal">Hủy</button>
+              <button type="button" class="btn text-white" style="background-color: #C5001D;" data-bs-dismiss="modal">Lưu danh mục</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal fade" id="deleteCategoryModal" tabindex="-1" aria-labelledby="deleteCategoryLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+          <div class="modal-content border-0 shadow">
+            <div class="modal-header border-0">
+              <h2 class="modal-title h5 fw-bold" id="deleteCategoryLabel" style="color: #240B12;">Xóa danh mục</h2>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+            </div>
+            <div class="modal-body">
+              <p class="mb-0">Danh mục và toàn bộ sản phẩm bên trong sẽ bị xóa. Đây là giao diện mẫu, chưa kết nối cơ sở dữ liệu.</p>
+            </div>
+            <div class="modal-footer border-0">
+              <button type="button" class="btn btn-light border" data-bs-dismiss="modal">Hủy</button>
+              <button type="button" class="btn text-white" style="background-color: #C5001D;" data-bs-dismiss="modal">Xóa</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.min.js" integrity="sha384-89aa4glufciPv46aKltztWQEmk+Tu9W2RhzXr6VcnUUEub7F8+06RcL2RYLCOHUq" crossorigin="anonymous"></script>
+  <script src="../assets/js/admin.js"></script>
+</body>
+</html>

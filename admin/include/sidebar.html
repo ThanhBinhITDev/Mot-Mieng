@@ -1,0 +1,89 @@
+<aside class="d-flex flex-column flex-shrink-0 text-white vh-100 position-sticky top-0 overflow-y-auto w-100"
+       style="width: 264px; max-width: 100%; background-color: #240B12;">
+  <!-- Logo -->
+  <a href="index.html" class="d-flex align-items-center gap-2 px-3 py-3 text-white text-decoration-none border-bottom border-secondary border-opacity-25">
+    <img src="assets/img/logo/MotMieng-64.png" alt="Một Miếng" width="40" height="40" class="rounded">
+    <span>
+      <span class="d-block fw-bold text-uppercase" style="font-family: Georgia, serif; letter-spacing: .5px;">Một Miếng</span>
+      <small class="d-block opacity-75">Trang quản trị</small>
+    </span>
+  </a>
+
+  <!-- Người dùng -->
+  <div class="d-flex align-items-center gap-2 px-3 py-3 border-bottom border-secondary border-opacity-25">
+    <span class="d-inline-flex align-items-center justify-content-center rounded-circle fw-bold"
+          style="width: 40px; height: 40px; background-color: #C5001D;">TB</span>
+    <span class="small">
+      <span class="d-block fw-semibold">Lê Thanh Bình</span>
+      <span class="d-block opacity-75">Quản trị viên</span>
+    </span>
+  </div>
+
+  <!-- Menu -->
+  <nav class="nav nav-pills flex-column flex-grow-1 p-3 gap-1">
+
+    <small class="text-uppercase text-secondary fw-semibold px-2 pt-1 pb-2" style="letter-spacing: .08em;">Tổng quan</small>
+    <a class="nav-link text-white d-flex align-items-center gap-2" href="index.html"><i class="bi bi-speedometer2"></i> Dashboard</a>
+
+    <small class="text-uppercase text-secondary fw-semibold px-2 pt-3 pb-2" style="letter-spacing: .08em;">Bán hàng</small>
+    <a class="nav-link text-white d-flex align-items-center gap-2" href="pages/orders.html"><i class="bi bi-receipt"></i> Orders</a>
+    <a class="nav-link text-white d-flex align-items-center gap-2" href="pages/order-detail.html"><i class="bi bi-file-earmark-text"></i> Order Detail</a>
+    <a class="nav-link text-white d-flex align-items-center gap-2" href="pages/customers.html"><i class="bi bi-people"></i> Customers</a>
+    <a class="nav-link text-white d-flex align-items-center gap-2" href="pages/customer-detail.html"><i class="bi bi-person-vcard"></i> Customer Detail</a>
+    <a class="nav-link text-white d-flex align-items-center gap-2" href="pages/reviews.html"><i class="bi bi-star"></i> Reviews</a>
+
+    <small class="text-uppercase text-secondary fw-semibold px-2 pt-3 pb-2" style="letter-spacing: .08em;">Sản phẩm</small>
+    <a class="nav-link text-white d-flex align-items-center gap-2" href="pages/products.html"><i class="bi bi-box-seam"></i> Products</a>
+    <a class="nav-link text-white d-flex align-items-center gap-2" href="pages/product-detail.html"><i class="bi bi-pencil-square"></i> Product Detail</a>
+    <a class="nav-link text-white d-flex align-items-center gap-2" href="pages/categories.html"><i class="bi bi-grid"></i> Categories</a>
+
+    <!-- Nhóm danh mục bánh (tên theo đúng danh mục web khách) -->
+    <a class="nav-link text-white d-flex align-items-center justify-content-between gap-2"
+       data-bs-toggle="collapse" href="#navBakery" role="button" aria-expanded="true" aria-controls="navBakery">
+      <span class="d-flex align-items-center gap-2"><i class="bi bi-cake2"></i> Danh mục bánh</span>
+      <i class="bi bi-chevron-down small opacity-75"></i>
+    </a>
+    <div class="collapse show ps-2" id="navBakery">
+      <div class="nav nav-pills flex-column gap-1">
+        <a class="nav-link text-white-50 py-1 small" href="pages/san-pham-new-collection.html">New Collection</a>
+        <a class="nav-link text-white-50 py-1 small" href="pages/san-pham-banh-kem.html">Bánh Kem</a>
+        <a class="nav-link text-white-50 py-1 small" href="pages/san-pham-banh-bap.html">Bánh Bắp</a>
+        <a class="nav-link text-white-50 py-1 small" href="pages/san-pham-cheese-cake.html">Cheese Cake</a>
+        <a class="nav-link text-white-50 py-1 small" href="pages/san-pham-rau-cau.html">Rau Câu</a>
+        <a class="nav-link text-white-50 py-1 small" href="pages/san-pham-banh-cuoi.html">Bánh Cưới</a>
+        <a class="nav-link text-white-50 py-1 small" href="pages/san-pham-tea-break.html">Tea Break</a>
+        <a class="nav-link text-white-50 py-1 small" href="pages/san-pham-banh-nuong.html">Bánh Nướng</a>
+        <a class="nav-link text-white-50 py-1 small" href="pages/san-pham-gateaux.html">Gateaux</a>
+        <a class="nav-link text-white-50 py-1 small" href="pages/san-pham-muffin.html">Muffin</a>
+        <a class="nav-link text-white-50 py-1 small" href="pages/san-pham-cookies.html">Cookies</a>
+        <a class="nav-link text-white-50 py-1 small" href="pages/san-pham-kem.html">Kem</a>
+      </div>
+    </div>
+
+    <small class="text-uppercase text-secondary fw-semibold px-2 pt-3 pb-2" style="letter-spacing: .08em;">Nội dung</small>
+    <a class="nav-link text-white d-flex align-items-center gap-2" href="pages/news.html"><i class="bi bi-newspaper"></i> News</a>
+    <a class="nav-link text-white d-flex align-items-center gap-2" href="pages/news-detail.html"><i class="bi bi-journal-text"></i> News Detail</a>
+    <a class="nav-link text-white d-flex align-items-center gap-2" href="pages/banners.html"><i class="bi bi-images"></i> Banners</a>
+    <a class="nav-link text-white d-flex align-items-center gap-2" href="pages/policies.html"><i class="bi bi-file-earmark-ruled"></i> Policies</a>
+    <a class="nav-link text-white d-flex align-items-center gap-2" href="pages/lien-he.html"><i class="bi bi-envelope"></i> Contact Messages</a>
+
+    <small class="text-uppercase text-secondary fw-semibold px-2 pt-3 pb-2" style="letter-spacing: .08em;">Cửa hàng</small>
+    <a class="nav-link text-white d-flex align-items-center gap-2" href="pages/stores.html"><i class="bi bi-shop"></i> Stores</a>
+    <a class="nav-link text-white d-flex align-items-center gap-2" href="pages/store-detail.html"><i class="bi bi-shop-window"></i> Store Detail</a>
+
+    <small class="text-uppercase text-secondary fw-semibold px-2 pt-3 pb-2" style="letter-spacing: .08em;">Hệ thống</small>
+    <a class="nav-link text-white d-flex align-items-center gap-2" href="pages/users.html"><i class="bi bi-person-gear"></i> Users</a>
+    <a class="nav-link text-white d-flex align-items-center gap-2" href="pages/roles.html"><i class="bi bi-shield-lock"></i> User Roles</a>
+    <a class="nav-link text-white d-flex align-items-center gap-2" href="pages/settings.html"><i class="bi bi-gear"></i> Settings</a>
+    <a class="nav-link text-white d-flex align-items-center gap-2" href="pages/profile.html"><i class="bi bi-person-circle"></i> Profile</a>
+    <a class="nav-link text-white d-flex align-items-center gap-2" href="pages/notifications.html"><i class="bi bi-bell"></i> Notifications</a>
+    <a class="nav-link text-white d-flex align-items-center gap-2" href="pages/search.html"><i class="bi bi-search"></i> Search Results</a>
+  </nav>
+
+  <div class="p-3 border-top border-secondary border-opacity-25 small">
+    <a href="dang-nhap.html" class="d-flex align-items-center gap-2 text-white-50 text-decoration-none mb-2">
+      <i class="bi bi-box-arrow-right"></i> Đăng xuất
+    </a>
+    <span class="d-block opacity-50">© 2026 Một Miếng</span>
+  </div>
+</aside>

@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rau Câu — Quản trị Một Miếng</title>
+  <link rel="icon" type="image/png" href="../../assets/img/logo/MotMieng-64.png">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/hover.css">
+  <link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+<body class="bg-light">
+
+  <!--
+    Danh mục bánh: Rau Câu (admin/pages/san-pham-rau-cau.html)
+    Danh sách sản phẩm mẫu lấy từ assets/img/san-pham/catalog.json (không có CSDL).
+  -->
+
+  <div class="d-lg-flex">
+    <div class="d-none d-lg-block" id="adminSidebar"></div>
+    <div class="offcanvas offcanvas-start text-bg-dark" tabindex="-1" id="adminSidebarOffcanvas" aria-label="Menu quản trị" style="width: 280px;">
+      <div class="offcanvas-body p-0" id="adminMobileSidebar"></div>
+    </div>
+
+    <div class="flex-grow-1 d-flex flex-column min-vh-100" style="min-width: 0;">
+      <div id="adminTopbar"></div>
+
+      <main class="p-3 p-lg-4">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb mb-2 small">
+            <li class="breadcrumb-item"><a href="../index.html" class="text-decoration-none text-secondary">Quản trị</a></li>
+            <li class="breadcrumb-item"><a href="products.html" class="text-decoration-none text-secondary">Sản phẩm</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Rau Câu</li>
+          </ol>
+        </nav>
+
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-4">
+          <div>
+            <h1 class="h3 fw-bold mb-1" style="font-family: Georgia, serif; color: #240B12;">Rau Câu</h1>
+            <p class="text-secondary mb-0">12 sản phẩm trong danh mục này.</p>
+          </div>
+          <div class="d-flex flex-wrap gap-2">
+            <a href="products.html" class="btn btn-light border"><i class="bi bi-arrow-left me-1"></i> Tất cả sản phẩm</a>
+            <a href="product-detail.html" class="btn text-white" style="background-color: #C5001D;"><i class="bi bi-plus-lg me-1"></i> Thêm sản phẩm</a>
+          </div>
+        </div>
+
+        <div class="row g-3 mb-4">
+          <div class="col-6 col-lg-3">
+            <div class="card border-0 shadow-sm h-100">
+              <div class="card-body">
+                <p class="text-secondary small mb-1">Tổng sản phẩm</p>
+                <h2 class="h4 fw-bold mb-0" style="color: #240B12;">12</h2>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="card border-0 shadow-sm h-100">
+              <div class="card-body">
+                <p class="text-secondary small mb-1">Đang bán</p>
+                <h2 class="h4 fw-bold mb-0 text-success">11</h2>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="card border-0 shadow-sm h-100">
+              <div class="card-body">
+                <p class="text-secondary small mb-1">Tạm ẩn</p>
+                <h2 class="h4 fw-bold mb-0 text-secondary">1</h2>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="card border-0 shadow-sm h-100">
+              <div class="card-body">
+                <p class="text-secondary small mb-1">Sắp hết hàng</p>
+                <h2 class="h4 fw-bold mb-0 text-danger">2</h2>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card border-0 shadow-sm">
+          <div class="card-header bg-white border-0 d-flex flex-wrap justify-content-between align-items-center gap-2 pt-3 pb-2">
+            <h2 class="h6 fw-bold mb-0" style="color: #240B12;">Danh sách sản phẩm</h2>
+            <div class="row g-2 col-12 col-lg-auto">
+              <div class="col-12 col-sm-6 col-lg-4"><div class="input-group input-group-sm">
+                <span class="input-group-text bg-white"><i class="bi bi-search text-secondary"></i></span>
+                <input type="search" class="form-control" placeholder="Tìm theo tên sản phẩm…" aria-label="Tìm sản phẩm">
+              </div></div>
+              <div class="col-12 col-sm-6 col-lg-auto"><select class="form-select form-select-sm" aria-label="Lọc trạng thái">
+                <option selected>Trạng thái</option>
+                <option>Đang bán</option>
+                <option>Tạm ẩn</option>
+              </select></div>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+              <thead class="table-light">
+                <tr class="small text-secondary">
+                  <th scope="col" class="ps-3" style="width: 44px;">#</th>
+                  <th scope="col">Sản phẩm</th>
+                  <th scope="col">Mã (SKU)</th>
+                  <th scope="col" class="text-end">Giá</th>
+                  <th scope="col" class="text-end">Tồn kho</th>
+                  <th scope="col">Trạng thái</th>
+                  <th scope="col">Cập nhật</th>
+                  <th scope="col" class="text-end pe-3">Hành động</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="ps-3 text-secondary small">1</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <img src="../../assets/img/san-pham/rau-cau/rau-cau-moka-cai-m2.png" alt="Rau Câu Moka (Cái) - M2" width="48" height="48" class="rounded border object-fit-cover">
+                      <div>
+                        <span class="d-block fw-semibold small">Rau Câu Moka (Cái) - M2</span>
+                        <span class="d-block text-secondary small">rau-cau-moka-cai-m2</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="small text-secondary">RAU CAU MOKA CAI M</td>
+                  <td class="text-end small fw-semibold">190.000 ₫</td>
+                  <td class="text-end small">7</td>
+                  <td><span class="badge bg-success-subtle text-success">Đang bán</span></td>
+                  <td class="small text-secondary">02/12/2026</td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="product-detail.html" class="btn btn-sm btn-light border" title="Sửa" aria-label="Sửa Rau Câu Moka (Cái) - M2"><i class="bi bi-pencil"></i></a>
+                      <a href="../../pages/san-pham/san-pham-rau-cau.html" target="_blank" rel="noopener" class="btn btn-sm btn-light border" title="Xem trên web" aria-label="Xem Rau Câu Moka (Cái) - M2"><i class="bi bi-box-arrow-up-right"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#deleteModal" title="Xóa" aria-label="Xóa Rau Câu Moka (Cái) - M2"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3 text-secondary small">2</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <img src="../../assets/img/san-pham/rau-cau/rau-cau-moka-cai-m1.png" alt="Rau Câu Moka (Cái) - M1" width="48" height="48" class="rounded border object-fit-cover">
+                      <div>
+                        <span class="d-block fw-semibold small">Rau Câu Moka (Cái) - M1</span>
+                        <span class="d-block text-secondary small">rau-cau-moka-cai-m1</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="small text-secondary">RAU CAU MOKA CAI M</td>
+                  <td class="text-end small fw-semibold">200.000 ₫</td>
+                  <td class="text-end small">14</td>
+                  <td><span class="badge bg-success-subtle text-success">Đang bán</span></td>
+                  <td class="small text-secondary">03/12/2026</td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="product-detail.html" class="btn btn-sm btn-light border" title="Sửa" aria-label="Sửa Rau Câu Moka (Cái) - M1"><i class="bi bi-pencil"></i></a>
+                      <a href="../../pages/san-pham/san-pham-rau-cau.html" target="_blank" rel="noopener" class="btn btn-sm btn-light border" title="Xem trên web" aria-label="Xem Rau Câu Moka (Cái) - M1"><i class="bi bi-box-arrow-up-right"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#deleteModal" title="Xóa" aria-label="Xóa Rau Câu Moka (Cái) - M1"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3 text-secondary small">3</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <img src="../../assets/img/san-pham/rau-cau/rau-cau-la-dua-cai.png" alt="Rau Câu Lá Dứa (Cái)" width="48" height="48" class="rounded border object-fit-cover">
+                      <div>
+                        <span class="d-block fw-semibold small">Rau Câu Lá Dứa (Cái)</span>
+                        <span class="d-block text-secondary small">rau-cau-la-dua-cai</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="small text-secondary">RAU CAU LA DUA CAI</td>
+                  <td class="text-end small fw-semibold">210.000 ₫</td>
+                  <td class="text-end small">21</td>
+                  <td><span class="badge bg-success-subtle text-success">Đang bán</span></td>
+                  <td class="small text-secondary">04/12/2026</td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="product-detail.html" class="btn btn-sm btn-light border" title="Sửa" aria-label="Sửa Rau Câu Lá Dứa (Cái)"><i class="bi bi-pencil"></i></a>
+                      <a href="../../pages/san-pham/san-pham-rau-cau.html" target="_blank" rel="noopener" class="btn btn-sm btn-light border" title="Xem trên web" aria-label="Xem Rau Câu Lá Dứa (Cái)"><i class="bi bi-box-arrow-up-right"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#deleteModal" title="Xóa" aria-label="Xóa Rau Câu Lá Dứa (Cái)"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3 text-secondary small">4</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <img src="../../assets/img/san-pham/rau-cau/rau-cau-dark-chocolate-cherry-m3.png" alt="Rau Câu Dark Chocolate Cherry - M3" width="48" height="48" class="rounded border object-fit-cover">
+                      <div>
+                        <span class="d-block fw-semibold small">Rau Câu Dark Chocolate Cherry - M3</span>
+                        <span class="d-block text-secondary small">rau-cau-dark-chocolate-cherry-m3</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="small text-secondary">RAU CAU DARK CHOCO</td>
+                  <td class="text-end small fw-semibold">220.000 ₫</td>
+                  <td class="text-end small">28</td>
+                  <td><span class="badge bg-success-subtle text-success">Đang bán</span></td>
+                  <td class="small text-secondary">05/12/2026</td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="product-detail.html" class="btn btn-sm btn-light border" title="Sửa" aria-label="Sửa Rau Câu Dark Chocolate Cherry - M3"><i class="bi bi-pencil"></i></a>
+                      <a href="../../pages/san-pham/san-pham-rau-cau.html" target="_blank" rel="noopener" class="btn btn-sm btn-light border" title="Xem trên web" aria-label="Xem Rau Câu Dark Chocolate Cherry - M3"><i class="bi bi-box-arrow-up-right"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#deleteModal" title="Xóa" aria-label="Xóa Rau Câu Dark Chocolate Cherry - M3"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3 text-secondary small">5</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <img src="../../assets/img/san-pham/rau-cau/rau-cau-tra-dao-m4.png" alt="Rau Câu Trà Đào - M4" width="48" height="48" class="rounded border object-fit-cover">
+                      <div>
+                        <span class="d-block fw-semibold small">Rau Câu Trà Đào - M4</span>
+                        <span class="d-block text-secondary small">rau-cau-tra-dao-m4</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="small text-secondary">RAU CAU TRA DAO M4</td>
+                  <td class="text-end small fw-semibold">180.000 ₫</td>
+                  <td class="text-end small">35</td>
+                  <td><span class="badge bg-success-subtle text-success">Đang bán</span></td>
+                  <td class="small text-secondary">06/12/2026</td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="product-detail.html" class="btn btn-sm btn-light border" title="Sửa" aria-label="Sửa Rau Câu Trà Đào - M4"><i class="bi bi-pencil"></i></a>
+                      <a href="../../pages/san-pham/san-pham-rau-cau.html" target="_blank" rel="noopener" class="btn btn-sm btn-light border" title="Xem trên web" aria-label="Xem Rau Câu Trà Đào - M4"><i class="bi bi-box-arrow-up-right"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#deleteModal" title="Xóa" aria-label="Xóa Rau Câu Trà Đào - M4"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3 text-secondary small">6</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <img src="../../assets/img/san-pham/rau-cau/rau-cau-moka-m4.png" alt="Rau Câu Moka - M4" width="48" height="48" class="rounded border object-fit-cover">
+                      <div>
+                        <span class="d-block fw-semibold small">Rau Câu Moka - M4</span>
+                        <span class="d-block text-secondary small">rau-cau-moka-m4</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="small text-secondary">RAU CAU MOKA M4</td>
+                  <td class="text-end small fw-semibold">190.000 ₫</td>
+                  <td class="text-end small"><span class="fw-semibold text-danger">2</span></td>
+                  <td><span class="badge bg-success-subtle text-success">Đang bán</span></td>
+                  <td class="small text-secondary">07/12/2026</td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="product-detail.html" class="btn btn-sm btn-light border" title="Sửa" aria-label="Sửa Rau Câu Moka - M4"><i class="bi bi-pencil"></i></a>
+                      <a href="../../pages/san-pham/san-pham-rau-cau.html" target="_blank" rel="noopener" class="btn btn-sm btn-light border" title="Xem trên web" aria-label="Xem Rau Câu Moka - M4"><i class="bi bi-box-arrow-up-right"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#deleteModal" title="Xóa" aria-label="Xóa Rau Câu Moka - M4"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3 text-secondary small">7</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <img src="../../assets/img/san-pham/rau-cau/rau-cau-moka-m5.png" alt="Rau Câu Moka - M5" width="48" height="48" class="rounded border object-fit-cover">
+                      <div>
+                        <span class="d-block fw-semibold small">Rau Câu Moka - M5</span>
+                        <span class="d-block text-secondary small">rau-cau-moka-m5</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="small text-secondary">RAU CAU MOKA M5</td>
+                  <td class="text-end small fw-semibold">200.000 ₫</td>
+                  <td class="text-end small">9</td>
+                  <td><span class="badge bg-success-subtle text-success">Đang bán</span></td>
+                  <td class="small text-secondary">08/12/2026</td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="product-detail.html" class="btn btn-sm btn-light border" title="Sửa" aria-label="Sửa Rau Câu Moka - M5"><i class="bi bi-pencil"></i></a>
+                      <a href="../../pages/san-pham/san-pham-rau-cau.html" target="_blank" rel="noopener" class="btn btn-sm btn-light border" title="Xem trên web" aria-label="Xem Rau Câu Moka - M5"><i class="bi bi-box-arrow-up-right"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#deleteModal" title="Xóa" aria-label="Xóa Rau Câu Moka - M5"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3 text-secondary small">8</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <img src="../../assets/img/san-pham/rau-cau/rau-cau-la-dua-m4.png" alt="Rau Câu Lá Dứa - M4" width="48" height="48" class="rounded border object-fit-cover">
+                      <div>
+                        <span class="d-block fw-semibold small">Rau Câu Lá Dứa - M4</span>
+                        <span class="d-block text-secondary small">rau-cau-la-dua-m4</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="small text-secondary">RAU CAU LA DUA M4</td>
+                  <td class="text-end small fw-semibold">210.000 ₫</td>
+                  <td class="text-end small">16</td>
+                  <td><span class="badge bg-success-subtle text-success">Đang bán</span></td>
+                  <td class="small text-secondary">09/12/2026</td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="product-detail.html" class="btn btn-sm btn-light border" title="Sửa" aria-label="Sửa Rau Câu Lá Dứa - M4"><i class="bi bi-pencil"></i></a>
+                      <a href="../../pages/san-pham/san-pham-rau-cau.html" target="_blank" rel="noopener" class="btn btn-sm btn-light border" title="Xem trên web" aria-label="Xem Rau Câu Lá Dứa - M4"><i class="bi bi-box-arrow-up-right"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#deleteModal" title="Xóa" aria-label="Xóa Rau Câu Lá Dứa - M4"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3 text-secondary small">9</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <img src="../../assets/img/san-pham/rau-cau/rau-cau-la-dua-m5.png" alt="Rau Câu Lá Dứa - M5" width="48" height="48" class="rounded border object-fit-cover">
+                      <div>
+                        <span class="d-block fw-semibold small">Rau Câu Lá Dứa - M5</span>
+                        <span class="d-block text-secondary small">rau-cau-la-dua-m5</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="small text-secondary">RAU CAU LA DUA M5</td>
+                  <td class="text-end small fw-semibold">220.000 ₫</td>
+                  <td class="text-end small">23</td>
+                  <td><span class="badge bg-secondary-subtle text-secondary">Tạm ẩn</span></td>
+                  <td class="small text-secondary">10/12/2026</td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="product-detail.html" class="btn btn-sm btn-light border" title="Sửa" aria-label="Sửa Rau Câu Lá Dứa - M5"><i class="bi bi-pencil"></i></a>
+                      <a href="../../pages/san-pham/san-pham-rau-cau.html" target="_blank" rel="noopener" class="btn btn-sm btn-light border" title="Xem trên web" aria-label="Xem Rau Câu Lá Dứa - M5"><i class="bi bi-box-arrow-up-right"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#deleteModal" title="Xóa" aria-label="Xóa Rau Câu Lá Dứa - M5"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3 text-secondary small">10</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <img src="../../assets/img/san-pham/rau-cau/rau-cau-trai-cay.png" alt="Rau Câu Trái Cây - TC04" width="48" height="48" class="rounded border object-fit-cover">
+                      <div>
+                        <span class="d-block fw-semibold small">Rau Câu Trái Cây - TC04</span>
+                        <span class="d-block text-secondary small">rau-cau-trai-cay</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="small text-secondary">RAU CAU TRAI CAY</td>
+                  <td class="text-end small fw-semibold">180.000 ₫</td>
+                  <td class="text-end small">30</td>
+                  <td><span class="badge bg-success-subtle text-success">Đang bán</span></td>
+                  <td class="small text-secondary">11/12/2026</td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="product-detail.html" class="btn btn-sm btn-light border" title="Sửa" aria-label="Sửa Rau Câu Trái Cây - TC04"><i class="bi bi-pencil"></i></a>
+                      <a href="../../pages/san-pham/san-pham-rau-cau.html" target="_blank" rel="noopener" class="btn btn-sm btn-light border" title="Xem trên web" aria-label="Xem Rau Câu Trái Cây - TC04"><i class="bi bi-box-arrow-up-right"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#deleteModal" title="Xóa" aria-label="Xóa Rau Câu Trái Cây - TC04"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3 text-secondary small">11</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <img src="../../assets/img/san-pham/rau-cau/rau-cau-trai-cay-tc03.png" alt="Rau Câu Trái Cây - TC03" width="48" height="48" class="rounded border object-fit-cover">
+                      <div>
+                        <span class="d-block fw-semibold small">Rau Câu Trái Cây - TC03</span>
+                        <span class="d-block text-secondary small">rau-cau-trai-cay-tc03</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="small text-secondary">RAU CAU TRAI CAY T</td>
+                  <td class="text-end small fw-semibold">190.000 ₫</td>
+                  <td class="text-end small">37</td>
+                  <td><span class="badge bg-success-subtle text-success">Đang bán</span></td>
+                  <td class="small text-secondary">12/12/2026</td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="product-detail.html" class="btn btn-sm btn-light border" title="Sửa" aria-label="Sửa Rau Câu Trái Cây - TC03"><i class="bi bi-pencil"></i></a>
+                      <a href="../../pages/san-pham/san-pham-rau-cau.html" target="_blank" rel="noopener" class="btn btn-sm btn-light border" title="Xem trên web" aria-label="Xem Rau Câu Trái Cây - TC03"><i class="bi bi-box-arrow-up-right"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#deleteModal" title="Xóa" aria-label="Xóa Rau Câu Trái Cây - TC03"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3 text-secondary small">12</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <img src="../../assets/img/san-pham/rau-cau/rau-cau-trai-cay-tc02.png" alt="Rau Câu Trái Cây - TC02" width="48" height="48" class="rounded border object-fit-cover">
+                      <div>
+                        <span class="d-block fw-semibold small">Rau Câu Trái Cây - TC02</span>
+                        <span class="d-block text-secondary small">rau-cau-trai-cay-tc02</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="small text-secondary">RAU CAU TRAI CAY T</td>
+                  <td class="text-end small fw-semibold">200.000 ₫</td>
+                  <td class="text-end small"><span class="fw-semibold text-danger">4</span></td>
+                  <td><span class="badge bg-success-subtle text-success">Đang bán</span></td>
+                  <td class="small text-secondary">13/12/2026</td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="product-detail.html" class="btn btn-sm btn-light border" title="Sửa" aria-label="Sửa Rau Câu Trái Cây - TC02"><i class="bi bi-pencil"></i></a>
+                      <a href="../../pages/san-pham/san-pham-rau-cau.html" target="_blank" rel="noopener" class="btn btn-sm btn-light border" title="Xem trên web" aria-label="Xem Rau Câu Trái Cây - TC02"><i class="bi bi-box-arrow-up-right"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#deleteModal" title="Xóa" aria-label="Xóa Rau Câu Trái Cây - TC02"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="card-footer bg-white d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <span class="small text-secondary">Hiển thị 1–12 trên 12 sản phẩm</span>
+            <nav aria-label="Phân trang">
+              <ul class="pagination pagination-sm mb-0">
+                <li class="page-item disabled"><span class="page-link"><i class="bi bi-chevron-left"></i></span></li>
+                <li class="page-item active" aria-current="page"><span class="page-link" style="background-color: #C5001D; border-color: #C5001D;">1</span></li>
+                <li class="page-item disabled"><span class="page-link"><i class="bi bi-chevron-right"></i></span></li>
+              </ul>
+            </nav>
+          </div>
+        </div>
+      </main>
+
+      <footer class="mt-auto px-3 px-lg-4 py-3 border-top bg-white small text-secondary d-flex flex-wrap justify-content-between gap-2">
+        <span>© 2026 Một Miếng Bakery — Trang quản trị</span>
+        <span>Phiên bản demo • Dữ liệu hiển thị là dữ liệu mẫu</span>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Modal xác nhận xóa -->
+  <div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow">
+        <div class="modal-header border-0">
+          <h2 class="modal-title h5 fw-bold" id="deleteModalLabel" style="color: #240B12;">Xóa sản phẩm</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+        </div>
+        <div class="modal-body">
+          <p class="mb-0">Sếp có chắc muốn xóa sản phẩm này không? Thao tác này chỉ là giao diện mẫu, chưa kết nối cơ sở dữ liệu.</p>
+        </div>
+        <div class="modal-footer border-0">
+          <button type="button" class="btn btn-light border" data-bs-dismiss="modal">Hủy</button>
+          <button type="button" class="btn text-white" style="background-color: #C5001D;" data-bs-dismiss="modal">Xóa</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.min.js" integrity="sha384-89aa4glufciPv46aKltztWQEmk+Tu9W2RhzXr6VcnUUEub7F8+06RcL2RYLCOHUq" crossorigin="anonymous"></script>
+  <script src="../assets/js/admin.js"></script>
+</body>
+</html>

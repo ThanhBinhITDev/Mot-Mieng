@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Orders — Quản trị Một Miếng</title>
+  <link rel="icon" type="image/png" href="../../assets/img/logo/MotMieng-64.png">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/hover.css">
+  <link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+<body class="bg-light">
+
+  <div class="d-lg-flex">
+    <div class="d-none d-lg-block" id="adminSidebar"></div>
+    <div class="offcanvas offcanvas-start text-bg-dark" tabindex="-1" id="adminSidebarOffcanvas" aria-label="Menu quản trị" style="width: 280px;">
+      <div class="offcanvas-body p-0" id="adminMobileSidebar"></div>
+    </div>
+
+    <div class="flex-grow-1 d-flex flex-column min-vh-100" style="min-width: 0;">
+      <div id="adminTopbar"></div>
+      <main class="p-3 p-lg-4">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb mb-2 small">
+            <li class="breadcrumb-item"><a href="../index.html" class="text-decoration-none text-secondary">Quản trị</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Orders</li>
+          </ol>
+        </nav>
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-4">
+          <div>
+            <h1 class="h3 fw-bold mb-1" style="font-family: Georgia, serif; color: #240B12;">Orders</h1>
+            <p class="text-secondary mb-0">486 đơn hàng trong 30 ngày gần nhất.</p>
+          </div>
+          <div class="d-flex flex-wrap gap-2"><button class="btn btn-light border" type="button"><i class="bi bi-download me-1"></i> Xuất CSV</button><a href="order-detail.html" class="btn text-white" style="background-color: #C5001D;"><i class="bi bi-plus-lg me-1"></i> Tạo đơn</a></div>
+        </div>
+        <div class="row g-3 mb-4">
+          <div class="col-6 col-lg-3">
+            <div class="card border-0 shadow-sm h-100"><div class="card-body">
+              <p class="text-secondary small mb-1">Tổng đơn</p>
+              <h2 class="h4 fw-bold mb-0 " style="color: #240B12 !important;">486</h2>
+            </div></div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="card border-0 shadow-sm h-100"><div class="card-body">
+              <p class="text-secondary small mb-1">Chờ xác nhận</p>
+              <h2 class="h4 fw-bold mb-0 text-warning" style="color: #240B12 !important;">24</h2>
+            </div></div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="card border-0 shadow-sm h-100"><div class="card-body">
+              <p class="text-secondary small mb-1">Đang giao</p>
+              <h2 class="h4 fw-bold mb-0 text-info" style="color: #240B12 !important;">31</h2>
+            </div></div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="card border-0 shadow-sm h-100"><div class="card-body">
+              <p class="text-secondary small mb-1">Doanh thu</p>
+              <h2 class="h4 fw-bold mb-0 " style="color:#240B12">128.450.000 ₫</h2>
+            </div></div>
+          </div>
+        </div>
+
+        <div class="card border-0 shadow-sm">
+          <div class="card-header bg-white border-0 d-flex flex-wrap justify-content-between align-items-center gap-2 pt-3 pb-2">
+            <h2 class="h6 fw-bold mb-0" style="color: #240B12;">Danh sách đơn hàng</h2>
+            <div class="row g-2 col-12 col-lg-auto">
+              <div class="col-12 col-sm-6 col-lg-4"><div class="input-group input-group-sm">
+                <span class="input-group-text bg-white"><i class="bi bi-search text-secondary"></i></span>
+                <input type="search" class="form-control" placeholder="Mã đơn, tên khách, SĐT…" aria-label="Tìm đơn hàng">
+              </div></div>
+              <div class="col-12 col-sm-6 col-lg-auto"><select class="form-select form-select-sm" aria-label="Lọc trạng thái">
+                <option selected>Tất cả trạng thái</option>
+                <option>Chờ xác nhận</option>
+                <option>Đang giao</option>
+                <option>Hoàn tất</option>
+                <option>Đã hủy</option>
+              </select></div>
+              <div class="col-12 col-sm-6 col-lg-auto"><select class="form-select form-select-sm" aria-label="Lọc thời gian">
+                <option selected>30 ngày gần nhất</option>
+                <option>Hôm nay</option>
+                <option>Tuần này</option>
+                <option>Tháng này</option>
+              </select></div>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+              <thead class="table-light">
+                <tr class="small text-secondary">
+                  <th scope="col" class="ps-3">Mã đơn</th>
+                  <th scope="col">Khách hàng</th>
+                  <th scope="col">Thời gian</th>
+                  <th scope="col">Thanh toán</th>
+                  <th scope="col" class="text-end">Tổng tiền</th>
+                  <th scope="col">Trạng thái</th>
+                  <th scope="col" class="text-end pe-3">Hành động</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="ps-3 small">
+                    <a href="order-detail.html" class="fw-semibold text-decoration-none" style="color: #C5001D;">#MM-1042</a>
+                  </td>
+                  <td class="small">
+                    <span class="d-block fw-semibold">Nguyễn Thị Lan</span>
+                    <span class="d-block text-secondary">0912 345 678</span>
+                  </td>
+                  <td class="small text-secondary">28/12/2026 09:15</td>
+                  <td class="small">Chuyển khoản</td>
+                  <td class="text-end small fw-semibold">2.480.000 ₫</td>
+                  <td><span class="badge bg-warning-subtle text-warning">Chờ xác nhận</span></td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="order-detail.html" class="btn btn-sm btn-light border" title="Xem chi tiết" aria-label="Xem đơn #MM-1042"><i class="bi bi-eye"></i></a>
+                      <a href="customer-detail.html" class="btn btn-sm btn-light border" title="Khách hàng" aria-label="Khách của đơn #MM-1042"><i class="bi bi-person"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#cancelOrderModal" title="Hủy đơn" aria-label="Hủy đơn #MM-1042"><i class="bi bi-x-circle"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3 small">
+                    <a href="order-detail.html" class="fw-semibold text-decoration-none" style="color: #C5001D;">#MM-1041</a>
+                  </td>
+                  <td class="small">
+                    <span class="d-block fw-semibold">Trần Văn Minh</span>
+                    <span class="d-block text-secondary">0938 112 233</span>
+                  </td>
+                  <td class="small text-secondary">28/12/2026 08:40</td>
+                  <td class="small">COD</td>
+                  <td class="text-end small fw-semibold">640.000 ₫</td>
+                  <td><span class="badge bg-info-subtle text-info">Đang giao</span></td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="order-detail.html" class="btn btn-sm btn-light border" title="Xem chi tiết" aria-label="Xem đơn #MM-1041"><i class="bi bi-eye"></i></a>
+                      <a href="customer-detail.html" class="btn btn-sm btn-light border" title="Khách hàng" aria-label="Khách của đơn #MM-1041"><i class="bi bi-person"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#cancelOrderModal" title="Hủy đơn" aria-label="Hủy đơn #MM-1041"><i class="bi bi-x-circle"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3 small">
+                    <a href="order-detail.html" class="fw-semibold text-decoration-none" style="color: #C5001D;">#MM-1040</a>
+                  </td>
+                  <td class="small">
+                    <span class="d-block fw-semibold">Lê Thu Hà</span>
+                    <span class="d-block text-secondary">0901 445 566</span>
+                  </td>
+                  <td class="small text-secondary">27/12/2026 20:05</td>
+                  <td class="small">Chuyển khoản</td>
+                  <td class="text-end small fw-semibold">1.950.000 ₫</td>
+                  <td><span class="badge bg-success-subtle text-success">Hoàn tất</span></td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="order-detail.html" class="btn btn-sm btn-light border" title="Xem chi tiết" aria-label="Xem đơn #MM-1040"><i class="bi bi-eye"></i></a>
+                      <a href="customer-detail.html" class="btn btn-sm btn-light border" title="Khách hàng" aria-label="Khách của đơn #MM-1040"><i class="bi bi-person"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#cancelOrderModal" title="Hủy đơn" aria-label="Hủy đơn #MM-1040"><i class="bi bi-x-circle"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3 small">
+                    <a href="order-detail.html" class="fw-semibold text-decoration-none" style="color: #C5001D;">#MM-1039</a>
+                  </td>
+                  <td class="small">
+                    <span class="d-block fw-semibold">Phạm Quốc Bảo</span>
+                    <span class="d-block text-secondary">0977 889 900</span>
+                  </td>
+                  <td class="small text-secondary">27/12/2026 16:22</td>
+                  <td class="small">COD</td>
+                  <td class="text-end small fw-semibold">320.000 ₫</td>
+                  <td><span class="badge bg-success-subtle text-success">Hoàn tất</span></td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="order-detail.html" class="btn btn-sm btn-light border" title="Xem chi tiết" aria-label="Xem đơn #MM-1039"><i class="bi bi-eye"></i></a>
+                      <a href="customer-detail.html" class="btn btn-sm btn-light border" title="Khách hàng" aria-label="Khách của đơn #MM-1039"><i class="bi bi-person"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#cancelOrderModal" title="Hủy đơn" aria-label="Hủy đơn #MM-1039"><i class="bi bi-x-circle"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3 small">
+                    <a href="order-detail.html" class="fw-semibold text-decoration-none" style="color: #C5001D;">#MM-1038</a>
+                  </td>
+                  <td class="small">
+                    <span class="d-block fw-semibold">Hoàng Thị Mai</span>
+                    <span class="d-block text-secondary">0963 223 344</span>
+                  </td>
+                  <td class="small text-secondary">27/12/2026 11:10</td>
+                  <td class="small">Chuyển khoản</td>
+                  <td class="text-end small fw-semibold">3.200.000 ₫</td>
+                  <td><span class="badge bg-danger-subtle text-danger">Đã hủy</span></td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="order-detail.html" class="btn btn-sm btn-light border" title="Xem chi tiết" aria-label="Xem đơn #MM-1038"><i class="bi bi-eye"></i></a>
+                      <a href="customer-detail.html" class="btn btn-sm btn-light border" title="Khách hàng" aria-label="Khách của đơn #MM-1038"><i class="bi bi-person"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#cancelOrderModal" title="Hủy đơn" aria-label="Hủy đơn #MM-1038"><i class="bi bi-x-circle"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3 small">
+                    <a href="order-detail.html" class="fw-semibold text-decoration-none" style="color: #C5001D;">#MM-1037</a>
+                  </td>
+                  <td class="small">
+                    <span class="d-block fw-semibold">Võ Thành Đạt</span>
+                    <span class="d-block text-secondary">0944 556 677</span>
+                  </td>
+                  <td class="small text-secondary">26/12/2026 15:48</td>
+                  <td class="small">COD</td>
+                  <td class="text-end small fw-semibold">785.000 ₫</td>
+                  <td><span class="badge bg-success-subtle text-success">Hoàn tất</span></td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="order-detail.html" class="btn btn-sm btn-light border" title="Xem chi tiết" aria-label="Xem đơn #MM-1037"><i class="bi bi-eye"></i></a>
+                      <a href="customer-detail.html" class="btn btn-sm btn-light border" title="Khách hàng" aria-label="Khách của đơn #MM-1037"><i class="bi bi-person"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#cancelOrderModal" title="Hủy đơn" aria-label="Hủy đơn #MM-1037"><i class="bi bi-x-circle"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3 small">
+                    <a href="order-detail.html" class="fw-semibold text-decoration-none" style="color: #C5001D;">#MM-1036</a>
+                  </td>
+                  <td class="small">
+                    <span class="d-block fw-semibold">Đặng Kim Ngân</span>
+                    <span class="d-block text-secondary">0928 334 455</span>
+                  </td>
+                  <td class="small text-secondary">26/12/2026 10:30</td>
+                  <td class="small">Chuyển khoản</td>
+                  <td class="text-end small fw-semibold">1.120.000 ₫</td>
+                  <td><span class="badge bg-info-subtle text-info">Đang giao</span></td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="order-detail.html" class="btn btn-sm btn-light border" title="Xem chi tiết" aria-label="Xem đơn #MM-1036"><i class="bi bi-eye"></i></a>
+                      <a href="customer-detail.html" class="btn btn-sm btn-light border" title="Khách hàng" aria-label="Khách của đơn #MM-1036"><i class="bi bi-person"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#cancelOrderModal" title="Hủy đơn" aria-label="Hủy đơn #MM-1036"><i class="bi bi-x-circle"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3 small">
+                    <a href="order-detail.html" class="fw-semibold text-decoration-none" style="color: #C5001D;">#MM-1035</a>
+                  </td>
+                  <td class="small">
+                    <span class="d-block fw-semibold">Bùi Ngọc Ánh</span>
+                    <span class="d-block text-secondary">0987 776 655</span>
+                  </td>
+                  <td class="small text-secondary">25/12/2026 19:02</td>
+                  <td class="small">COD</td>
+                  <td class="text-end small fw-semibold">450.000 ₫</td>
+                  <td><span class="badge bg-success-subtle text-success">Hoàn tất</span></td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="order-detail.html" class="btn btn-sm btn-light border" title="Xem chi tiết" aria-label="Xem đơn #MM-1035"><i class="bi bi-eye"></i></a>
+                      <a href="customer-detail.html" class="btn btn-sm btn-light border" title="Khách hàng" aria-label="Khách của đơn #MM-1035"><i class="bi bi-person"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#cancelOrderModal" title="Hủy đơn" aria-label="Hủy đơn #MM-1035"><i class="bi bi-x-circle"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3 small">
+                    <a href="order-detail.html" class="fw-semibold text-decoration-none" style="color: #C5001D;">#MM-1034</a>
+                  </td>
+                  <td class="small">
+                    <span class="d-block fw-semibold">Nguyễn Hải Yến</span>
+                    <span class="d-block text-secondary">0932 101 202</span>
+                  </td>
+                  <td class="small text-secondary">25/12/2026 14:25</td>
+                  <td class="small">Chuyển khoản</td>
+                  <td class="text-end small fw-semibold">2.800.000 ₫</td>
+                  <td><span class="badge bg-warning-subtle text-warning">Chờ xác nhận</span></td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="order-detail.html" class="btn btn-sm btn-light border" title="Xem chi tiết" aria-label="Xem đơn #MM-1034"><i class="bi bi-eye"></i></a>
+                      <a href="customer-detail.html" class="btn btn-sm btn-light border" title="Khách hàng" aria-label="Khách của đơn #MM-1034"><i class="bi bi-person"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#cancelOrderModal" title="Hủy đơn" aria-label="Hủy đơn #MM-1034"><i class="bi bi-x-circle"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3 small">
+                    <a href="order-detail.html" class="fw-semibold text-decoration-none" style="color: #C5001D;">#MM-1033</a>
+                  </td>
+                  <td class="small">
+                    <span class="d-block fw-semibold">Trần Đức Anh</span>
+                    <span class="d-block text-secondary">0909 808 707</span>
+                  </td>
+                  <td class="small text-secondary">24/12/2026 17:55</td>
+                  <td class="small">COD</td>
+                  <td class="text-end small fw-semibold">560.000 ₫</td>
+                  <td><span class="badge bg-success-subtle text-success">Hoàn tất</span></td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="order-detail.html" class="btn btn-sm btn-light border" title="Xem chi tiết" aria-label="Xem đơn #MM-1033"><i class="bi bi-eye"></i></a>
+                      <a href="customer-detail.html" class="btn btn-sm btn-light border" title="Khách hàng" aria-label="Khách của đơn #MM-1033"><i class="bi bi-person"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#cancelOrderModal" title="Hủy đơn" aria-label="Hủy đơn #MM-1033"><i class="bi bi-x-circle"></i></button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="card-footer bg-white d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <span class="small text-secondary">Hiển thị 1–10 trên 486 đơn hàng</span>
+            <nav aria-label="Phân trang">
+              <ul class="pagination pagination-sm mb-0">
+                <li class="page-item disabled"><span class="page-link"><i class="bi bi-chevron-left"></i></span></li>
+                <li class="page-item active" aria-current="page"><span class="page-link" style="background-color: #C5001D; border-color: #C5001D;">1</span></li>
+                <li class="page-item"><a class="page-link" href="#" style="color: #C5001D;">2</a></li>
+                <li class="page-item"><a class="page-link" href="#" style="color: #C5001D;">3</a></li>
+                <li class="page-item"><a class="page-link" href="#" style="color: #C5001D;"><i class="bi bi-chevron-right"></i></a></li>
+              </ul>
+            </nav>
+          </div>
+        </div>
+
+  <div class="modal fade" id="cancelOrderModal" tabindex="-1" aria-labelledby="cancelOrderLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow">
+        <div class="modal-header border-0">
+          <h2 class="modal-title h5 fw-bold" id="cancelOrderLabel" style="color: #240B12;">Hủy đơn hàng</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+        </div>
+        <div class="modal-body"><p class="mb-0">Sếp có chắc muốn hủy đơn hàng này không? Đây là giao diện mẫu, chưa kết nối cơ sở dữ liệu.</p></div>
+        <div class="modal-footer border-0">
+          <button type="button" class="btn btn-light border" data-bs-dismiss="modal">Giữ đơn</button>
+          <button type="button" class="btn text-white" style="background-color: #C5001D;" data-bs-dismiss="modal">Hủy đơn</button>
+        </div>
+      </div>
+    </div>
+  </div>
+      </main>
+
+      <footer class="mt-auto px-3 px-lg-4 py-3 border-top bg-white small text-secondary d-flex flex-wrap justify-content-between gap-2">
+        <span>© 2026 Một Miếng Bakery — Trang quản trị</span>
+        <span>Phiên bản demo • Dữ liệu hiển thị là dữ liệu mẫu</span>
+      </footer>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.min.js" integrity="sha384-89aa4glufciPv46aKltztWQEmk+Tu9W2RhzXr6VcnUUEub7F8+06RcL2RYLCOHUq" crossorigin="anonymous"></script>
+  <script src="../assets/js/admin.js"></script>
+</body>
+</html>

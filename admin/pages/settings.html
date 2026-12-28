@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Settings — Quản trị Một Miếng</title>
+  <link rel="icon" type="image/png" href="../../assets/img/logo/MotMieng-64.png">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/hover.css">
+  <link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+<body class="bg-light">
+
+  <div class="d-lg-flex">
+    <div class="d-none d-lg-block" id="adminSidebar"></div>
+    <div class="offcanvas offcanvas-start text-bg-dark" tabindex="-1" id="adminSidebarOffcanvas" aria-label="Menu quản trị" style="width: 280px;">
+      <div class="offcanvas-body p-0" id="adminMobileSidebar"></div>
+    </div>
+
+    <div class="flex-grow-1 d-flex flex-column min-vh-100" style="min-width: 0;">
+      <div id="adminTopbar"></div>
+      <main class="p-3 p-lg-4">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb mb-2 small">
+            <li class="breadcrumb-item"><a href="../index.html" class="text-decoration-none text-secondary">Quản trị</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Settings</li>
+          </ol>
+        </nav>
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-4">
+          <div>
+            <h1 class="h3 fw-bold mb-1" style="font-family: Georgia, serif; color: #240B12;">Settings</h1>
+            <p class="text-secondary mb-0">Cấu hình chung của website Một Miếng.</p>
+          </div>
+          <div class="d-flex flex-wrap gap-2"><button class="btn btn-light border" type="button"><i class="bi bi-arrow-counterclockwise me-1"></i> Khôi phục mặc định</button><button class="btn text-white" type="button"><i class="bi bi-save me-1"></i> Lưu cài đặt</button></div>
+        </div>
+        <ul class="nav nav-tabs mb-3" role="tablist">
+          <li class="nav-item" role="presentation"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tab-general" type="button" role="tab" style="color: #C5001D;">Thông tin chung</button></li>
+          <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-seo" type="button" role="tab" style="color: #C5001D;">SEO</button></li>
+          <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-shipping" type="button" role="tab" style="color: #C5001D;">Giao hàng &amp; thanh toán</button></li>
+          <li class="nav-item" role="presentation"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-social" type="button" role="tab" style="color: #C5001D;">Mạng xã hội</button></li>
+        </ul>
+
+        <div class="tab-content">
+          <div class="tab-pane fade show active" id="tab-general" role="tabpanel">
+            <div class="row g-3">
+              <div class="col-lg-8">
+                <div class="card border-0 shadow-sm">
+                  <div class="card-header bg-white border-0 pt-3 pb-2"><h2 class="h6 fw-bold mb-0" style="color: #240B12;">Thông tin tiệm</h2></div>
+                  <div class="card-body">
+                    <div class="row g-3">
+                      <div class="col-md-6">
+                        <label class="form-label small fw-semibold" for="setName">Tên website</label>
+                        <input type="text" class="form-control" id="setName" value="Một Miếng Bakery">
+                      </div>
+                      <div class="col-md-6">
+                        <label class="form-label small fw-semibold" for="setPhone">Hotline</label>
+                        <input type="text" class="form-control" id="setPhone" value="0559 810 033">
+                      </div>
+                      <div class="col-md-6">
+                        <label class="form-label small fw-semibold" for="setEmail">Email liên hệ</label>
+                        <input type="email" class="form-control" id="setEmail" value="motmieng_bakery@gmail.com">
+                      </div>
+                      <div class="col-md-6">
+                        <label class="form-label small fw-semibold" for="setAddress">Địa chỉ</label>
+                        <input type="text" class="form-control" id="setAddress" value="12 Nguyễn Trung Trực, Rạch Giá, An Giang">
+                      </div>
+                      <div class="col-12">
+                        <label class="form-label small fw-semibold" for="setSlogan">Slogan</label>
+                        <input type="text" class="form-control" id="setSlogan" value="Gói trọn niềm vui – Đong đầy tinh tế">
+                      </div>
+                      <div class="col-12">
+                        <label class="form-label small fw-semibold" for="setDesc">Mô tả website</label>
+                        <textarea class="form-control" id="setDesc" rows="3">Tiệm bánh Một Miếng — bánh tươi mỗi ngày tại Rạch Giá, An Giang. Nhận đặt bánh kem, bánh cưới, tea break.</textarea>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-4">
+                <div class="card border-0 shadow-sm mb-3">
+                  <div class="card-header bg-white border-0 pt-3 pb-2"><h2 class="h6 fw-bold mb-0" style="color: #240B12;">Logo thương hiệu</h2></div>
+                  <div class="card-body">
+                    <img src="../../assets/img/logo/MotMieng-256.png" alt="Logo Một Miếng" class="img-fluid rounded border mb-2" width="96" height="96">
+                    <input type="file" class="form-control" accept="image/*" aria-label="Tải logo lên">
+                    <p class="form-text mb-0">Gợi ý 512×512 px, nền trong suốt.</p>
+                  </div>
+                </div>
+                <div class="card border-0 shadow-sm">
+                  <div class="card-header bg-white border-0 pt-3 pb-2"><h2 class="h6 fw-bold mb-0" style="color: #240B12;">Màu thương hiệu</h2></div>
+                  <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center py-1">
+                      <span class="small">Đỏ chính</span>
+                      <span class="d-inline-flex align-items-center gap-2 small"><span class="rounded border d-inline-block" style="width: 18px; height: 18px; background: #C5001D;"></span>#C5001D</span>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center py-1">
+                      <span class="small">Vàng nhấn</span>
+                      <span class="d-inline-flex align-items-center gap-2 small"><span class="rounded border d-inline-block" style="width: 18px; height: 18px; background: #FEDA62;"></span>#FEDA62</span>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center py-1">
+                      <span class="small">Nền kem</span>
+                      <span class="d-inline-flex align-items-center gap-2 small"><span class="rounded border d-inline-block" style="width: 18px; height: 18px; background: #FFF8EC;"></span>#FFF8EC</span>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center py-1">
+                      <span class="small">Chữ đậm</span>
+                      <span class="d-inline-flex align-items-center gap-2 small"><span class="rounded border d-inline-block" style="width: 18px; height: 18px; background: #240B12;"></span>#240B12</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="tab-pane fade" id="tab-seo" role="tabpanel">
+            <div class="card border-0 shadow-sm">
+              <div class="card-header bg-white border-0 pt-3 pb-2"><h2 class="h6 fw-bold mb-0" style="color: #240B12;">Tối ưu tìm kiếm</h2></div>
+              <div class="card-body">
+                <div class="mb-3">
+                  <label class="form-label small fw-semibold" for="seoTitle">Tiêu đề SEO</label>
+                  <input type="text" class="form-control" id="seoTitle" value="Một Miếng Bakery — Bánh tươi Rạch Giá, An Giang">
+                </div>
+                <div class="mb-3">
+                  <label class="form-label small fw-semibold" for="seoDesc">Mô tả SEO</label>
+                  <textarea class="form-control" id="seoDesc" rows="2">Bánh kem, bánh nướng, tea break tươi mỗi ngày. Đặt bánh sinh nhật, bánh cưới tại Rạch Giá, An Giang.</textarea>
+                </div>
+                <div class="mb-0">
+                  <label class="form-label small fw-semibold" for="seoKeys">Từ khóa</label>
+                  <input type="text" class="form-control" id="seoKeys" value="bánh kem rạch giá, bánh sinh nhật, tea break, một miếng">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="tab-pane fade" id="tab-shipping" role="tabpanel">
+            <div class="card border-0 shadow-sm">
+              <div class="card-header bg-white border-0 pt-3 pb-2"><h2 class="h6 fw-bold mb-0" style="color: #240B12;">Giao hàng</h2></div>
+              <div class="card-body">
+                <div class="row g-3">
+                  <div class="col-md-4">
+                    <label class="form-label small fw-semibold" for="shipFee">Phí giao hàng (₫)</label>
+                    <input type="number" class="form-control" id="shipFee" value="25000">
+                  </div>
+                  <div class="col-md-4">
+                    <label class="form-label small fw-semibold" for="shipFree">Miễn phí giao từ (₫)</label>
+                    <input type="number" class="form-control" id="shipFree" value="500000">
+                  </div>
+                  <div class="col-md-4">
+                    <label class="form-label small fw-semibold" for="shipTime">Thời gian giao</label>
+                    <input type="text" class="form-control" id="shipTime" value="10:00 – 20:00">
+                  </div>
+                </div>
+                <div class="form-check form-switch mt-3 mb-0">
+                  <input class="form-check-input" type="checkbox" id="shipSameDay" checked>
+                  <label class="form-check-label small" for="shipSameDay">Nhận giao trong ngày</label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="tab-pane fade" id="tab-social" role="tabpanel">
+            <div class="card border-0 shadow-sm">
+              <div class="card-header bg-white border-0 pt-3 pb-2"><h2 class="h6 fw-bold mb-0" style="color: #240B12;">Kênh mạng xã hội</h2></div>
+              <div class="card-body">
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label class="form-label small fw-semibold" for="socFb">Facebook</label>
+                    <input type="text" class="form-control" id="socFb" value="https://facebook.com/motmiengbakery">
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label small fw-semibold" for="socIg">Instagram</label>
+                    <input type="text" class="form-control" id="socIg" value="@motmieng_bakery">
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label small fw-semibold" for="socTt">TikTok</label>
+                    <input type="text" class="form-control" id="socTt" value="@motmiengbakery">
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label small fw-semibold" for="socZalo">Zalo OA</label>
+                    <input type="text" class="form-control" id="socZalo" value="0559 810 033">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <footer class="mt-auto px-3 px-lg-4 py-3 border-top bg-white small text-secondary d-flex flex-wrap justify-content-between gap-2">
+        <span>© 2026 Một Miếng Bakery — Trang quản trị</span>
+        <span>Phiên bản demo • Dữ liệu hiển thị là dữ liệu mẫu</span>
+      </footer>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.min.js" integrity="sha384-89aa4glufciPv46aKltztWQEmk+Tu9W2RhzXr6VcnUUEub7F8+06RcL2RYLCOHUq" crossorigin="anonymous"></script>
+  <script src="../assets/js/admin.js"></script>
+</body>
+</html>

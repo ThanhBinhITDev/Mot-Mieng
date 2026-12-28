@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>User Roles — Quản trị Một Miếng</title>
+  <link rel="icon" type="image/png" href="../../assets/img/logo/MotMieng-64.png">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/hover.css">
+  <link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+<body class="bg-light">
+
+  <div class="d-lg-flex">
+    <div class="d-none d-lg-block" id="adminSidebar"></div>
+    <div class="offcanvas offcanvas-start text-bg-dark" tabindex="-1" id="adminSidebarOffcanvas" aria-label="Menu quản trị" style="width: 280px;">
+      <div class="offcanvas-body p-0" id="adminMobileSidebar"></div>
+    </div>
+
+    <div class="flex-grow-1 d-flex flex-column min-vh-100" style="min-width: 0;">
+      <div id="adminTopbar"></div>
+      <main class="p-3 p-lg-4">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb mb-2 small">
+            <li class="breadcrumb-item"><a href="../index.html" class="text-decoration-none text-secondary">Quản trị</a></li>
+            <li class="breadcrumb-item active" aria-current="page">User Roles</li>
+          </ol>
+        </nav>
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-4">
+          <div>
+            <h1 class="h3 fw-bold mb-1" style="font-family: Georgia, serif; color: #240B12;">User Roles</h1>
+            <p class="text-secondary mb-0">Phân quyền chi tiết cho từng vai trò trên hệ thống.</p>
+          </div>
+          <div class="d-flex flex-wrap gap-2"><a href="users.html" class="btn btn-light border"><i class="bi bi-people me-1"></i> Danh sách người dùng</a><button class="btn text-white" type="button"><i class="bi bi-save me-1"></i> Lưu thay đổi</button></div>
+        </div>
+        <div class="card border-0 shadow-sm">
+          <div class="card-header bg-white border-0 pt-3 pb-2 d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <h2 class="h6 fw-bold mb-0" style="color: #240B12;">Ma trận phân quyền</h2>
+            <span class="small text-secondary">4 vai trò • 12 quyền</span>
+          </div>
+          <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+              <thead class="table-light">
+                <tr class="small text-secondary">
+                  <th scope="col" class="ps-3">Quyền</th>
+                  <th scope="col" class="text-center">Quản trị viên</th>
+                  <th scope="col" class="text-center">Quản lý cửa hàng</th>
+                  <th scope="col" class="text-center">Biên tập nội dung</th>
+                  <th scope="col" class="text-center">Nhân viên bán hàng</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="ps-3 small">Xem Dashboard</td>
+<td class="text-center"><i class="bi bi-check-circle-fill text-success"></i></td>
+<td class="text-center"><i class="bi bi-check-circle-fill text-success"></i></td>
+<td class="text-center"><i class="bi bi-check-circle-fill text-success"></i></td>
+<td class="text-center"><i class="bi bi-check-circle-fill text-success"></i></td>
+                </tr>
+                <tr>
+                  <td class="ps-3 small">Xem sản phẩm</td>
+<td class="text-center"><i class="bi bi-check-circle-fill text-success"></i></td>
+<td class="text-center"><i class="bi bi-check-circle-fill text-success"></i></td>
+<td class="text-center"><i class="bi bi-check-circle-fill text-success"></i></td>
+<td class="text-center"><i class="bi bi-check-circle-fill text-success"></i></td>
+                </tr>
+                <tr>
+                  <td class="ps-3 small">Thêm / sửa sản phẩm</td>
+<td class="text-center"><i class="bi bi-check-circle-fill text-success"></i></td>
+<td class="text-center"><i class="bi bi-check-circle-fill text-success"></i></td>
+<td class="text-center"><i class="bi bi-dash-circle text-secondary"></i></td>
+<td class="text-center"><i class="bi bi-dash-circle text-secondary"></i></td>
+                </tr>
+                <tr>
+                  <td class="ps-3 small">Xóa sản phẩm</td>
+<td class="text-center"><i class="bi bi-check-circle-fill text-success"></i></td>
+<td class="text-center"><i class="bi bi-dash-circle text-secondary"></i></td>
+<td class="text-center"><i class="bi bi-dash-circle text-secondary"></i></td>
+<td class="text-center"><i class="bi bi-dash-circle text-secondary"></i></td>
+                </tr>
+                <tr>
+                  <td class="ps-3 small">Quản lý đơn hàng</td>
+<td class="text-center"><i class="bi bi-check-circle-fill text-success"></i></td>
+<td class="text-center"><i class="bi bi-check-circle-fill text-success"></i></td>
+<td class="text-center"><i class="bi bi-dash-circle text-secondary"></i></td>
+<td class="text-center"><i class="bi bi-check-circle-fill text-success"></i></td>
+                </tr>
+                <tr>
+                  <td class="ps-3 small">Hủy đơn hàng</td>
+<td class="text-center"><i class="bi bi-check-circle-fill text-success"></i></td>
+<td class="text-center"><i class="bi bi-check-circle-fill text-success"></i></td>
+<td class="text-center"><i class="bi bi-dash-circle text-secondary"></i></td>
+<td class="text-center"><i class="bi bi-dash-circle text-secondary"></i></td>
+                </tr>
+                <tr>
+                  <td class="ps-3 small">Quản lý khách hàng</td>
+<td class="text-center"><i class="bi bi-check-circle-fill text-success"></i></td>
+<td class="text-center"><i class="bi bi-check-circle-fill text-success"></i></td>
+<td class="text-center"><i class="bi bi-dash-circle text-secondary"></i></td>
+<td class="text-center"><i class="bi bi-check-circle-fill text-success"></i></td>
+                </tr>
+                <tr>
+                  <td class="ps-3 small">Duyệt đánh giá</td>
+<td class="text-center"><i class="bi bi-check-circle-fill text-success"></i></td>
+<td class="text-center"><i class="bi bi-check-circle-fill text-success"></i></td>
+<td class="text-center"><i class="bi bi-check-circle-fill text-success"></i></td>
+<td class="text-center"><i class="bi bi-dash-circle text-secondary"></i></td>
+                </tr>
+                <tr>
+                  <td class="ps-3 small">Quản lý bài viết & banner</td>
+<td class="text-center"><i class="bi bi-check-circle-fill text-success"></i></td>
+<td class="text-center"><i class="bi bi-check-circle-fill text-success"></i></td>
+<td class="text-center"><i class="bi bi-check-circle-fill text-success"></i></td>
+<td class="text-center"><i class="bi bi-dash-circle text-secondary"></i></td>
+                </tr>
+                <tr>
+                  <td class="ps-3 small">Quản lý cửa hàng</td>
+<td class="text-center"><i class="bi bi-check-circle-fill text-success"></i></td>
+<td class="text-center"><i class="bi bi-check-circle-fill text-success"></i></td>
+<td class="text-center"><i class="bi bi-dash-circle text-secondary"></i></td>
+<td class="text-center"><i class="bi bi-dash-circle text-secondary"></i></td>
+                </tr>
+                <tr>
+                  <td class="ps-3 small">Quản lý người dùng & phân quyền</td>
+<td class="text-center"><i class="bi bi-check-circle-fill text-success"></i></td>
+<td class="text-center"><i class="bi bi-dash-circle text-secondary"></i></td>
+<td class="text-center"><i class="bi bi-dash-circle text-secondary"></i></td>
+<td class="text-center"><i class="bi bi-dash-circle text-secondary"></i></td>
+                </tr>
+                <tr>
+                  <td class="ps-3 small">Xem báo cáo doanh thu</td>
+<td class="text-center"><i class="bi bi-check-circle-fill text-success"></i></td>
+<td class="text-center"><i class="bi bi-check-circle-fill text-success"></i></td>
+<td class="text-center"><i class="bi bi-dash-circle text-secondary"></i></td>
+<td class="text-center"><i class="bi bi-dash-circle text-secondary"></i></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="card-footer bg-white small text-secondary">Dữ liệu mẫu, chưa phân quyền thật trên hệ thống.</div>
+        </div>
+      </main>
+
+      <footer class="mt-auto px-3 px-lg-4 py-3 border-top bg-white small text-secondary d-flex flex-wrap justify-content-between gap-2">
+        <span>© 2026 Một Miếng Bakery — Trang quản trị</span>
+        <span>Phiên bản demo • Dữ liệu hiển thị là dữ liệu mẫu</span>
+      </footer>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.min.js" integrity="sha384-89aa4glufciPv46aKltztWQEmk+Tu9W2RhzXr6VcnUUEub7F8+06RcL2RYLCOHUq" crossorigin="anonymous"></script>
+  <script src="../assets/js/admin.js"></script>
+</body>
+</html>

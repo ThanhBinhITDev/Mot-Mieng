@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thêm sản phẩm — Quản trị Một Miếng</title>
+  <link rel="icon" type="image/png" href="../../assets/img/logo/MotMieng-64.png">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/hover.css">
+  <link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+<body class="bg-light">
+
+  <div class="d-lg-flex">
+    <div class="d-none d-lg-block" id="adminSidebar"></div>
+    <div class="offcanvas offcanvas-start text-bg-dark" tabindex="-1" id="adminSidebarOffcanvas" aria-label="Menu quản trị" style="width: 280px;">
+      <div class="offcanvas-body p-0" id="adminMobileSidebar"></div>
+    </div>
+
+    <div class="flex-grow-1 d-flex flex-column min-vh-100" style="min-width: 0;">
+      <div id="adminTopbar"></div>
+      <main class="p-3 p-lg-4">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb mb-2 small">
+            <li class="breadcrumb-item"><a href="../index.html" class="text-decoration-none text-secondary">Quản trị</a></li>
+            <li class="breadcrumb-item"><a href="products.html" class="text-decoration-none text-secondary">Sản phẩm</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Thêm / sửa sản phẩm</li>
+          </ol>
+        </nav>
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-4">
+          <div>
+            <h1 class="h3 fw-bold mb-1" style="font-family: Georgia, serif; color: #240B12;">Thêm sản phẩm</h1>
+            <p class="text-secondary mb-0">Điền thông tin bên dưới để thêm hoặc cập nhật sản phẩm.</p>
+          </div>
+          <div class="d-flex flex-wrap gap-2"><a href="products.html" class="btn btn-light border"><i class="bi bi-arrow-left me-1"></i> Quay lại</a><button type="button" class="btn btn-light border"><i class="bi bi-eye me-1"></i> Xem trước</button></div>
+        </div>
+        <form class="row g-3" novalidate>
+          <div class="col-lg-8">
+            <div class="card border-0 shadow-sm mb-3">
+              <div class="card-header bg-white border-0 pt-3 pb-2"><h2 class="h6 fw-bold mb-0" style="color: #240B12;">Thông tin cơ bản</h2></div>
+              <div class="card-body">
+                <div class="mb-3">
+                  <label class="form-label small fw-semibold" for="prodName">Tên sản phẩm <span class="text-danger">*</span></label>
+                  <input type="text" class="form-control" id="prodName" value="Bánh kem dâu tây" required>
+                </div>
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label class="form-label small fw-semibold" for="prodSlug">Slug</label>
+                    <input type="text" class="form-control" id="prodSlug" value="banh-kem-dau-tay">
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label small fw-semibold" for="prodSku">Mã SKU</label>
+                    <input type="text" class="form-control" id="prodSku" value="BK-DT-001">
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label small fw-semibold" for="prodCat">Danh mục</label>
+                    <select class="form-select" id="prodCat">
+                      <option>New Collection</option>
+                      <option>Bánh Kem</option>
+                      <option>Bánh Bắp</option>
+                      <option>Cheese Cake</option>
+                      <option>Rau Câu</option>
+                      <option>Bánh Cưới</option>
+                      <option>Tea Break</option>
+                      <option>Bánh Nướng</option>
+                      <option>Gateaux</option>
+                      <option>Muffin</option>
+                      <option>Cookies</option>
+                      <option>Kem</option>
+
+                    </select>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label small fw-semibold" for="prodStatus">Trạng thái</label>
+                    <select class="form-select" id="prodStatus">
+                      <option selected>Đang bán</option>
+                      <option>Tạm ẩn</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="mt-3">
+                  <label class="form-label small fw-semibold" for="prodDesc">Mô tả</label>
+                  <textarea class="form-control" id="prodDesc" rows="4">Bánh kem tươi phủ dâu tây, phù hợp cho sinh nhật và ngày kỷ niệm. Đặt trước 1 ngày.</textarea>
+                </div>
+              </div>
+            </div>
+
+            <div class="card border-0 shadow-sm mb-3">
+              <div class="card-header bg-white border-0 pt-3 pb-2"><h2 class="h6 fw-bold mb-0" style="color: #240B12;">Giá &amp; tồn kho</h2></div>
+              <div class="card-body">
+                <div class="row g-3">
+                  <div class="col-md-4">
+                    <label class="form-label small fw-semibold" for="prodPrice">Giá bán (₫)</label>
+                    <input type="number" class="form-control" id="prodPrice" value="320000">
+                  </div>
+                  <div class="col-md-4">
+                    <label class="form-label small fw-semibold" for="prodSale">Giá khuyến mãi (₫)</label>
+                    <input type="number" class="form-control" id="prodSale" value="0">
+                  </div>
+                  <div class="col-md-4">
+                    <label class="form-label small fw-semibold" for="prodStock">Tồn kho</label>
+                    <input type="number" class="form-control" id="prodStock" value="18">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card border-0 shadow-sm">
+              <div class="card-header bg-white border-0 pt-3 pb-2"><h2 class="h6 fw-bold mb-0" style="color: #240B12;">Ảnh sản phẩm</h2></div>
+              <div class="card-body">
+                <div class="row g-3 align-items-start">
+                  <div class="col-md-3">
+                    <img src="../../assets/img/san-pham/banh-kem/40hn-018.png" alt="Ảnh sản phẩm" class="img-fluid rounded border object-fit-cover" width="140" height="140">
+                  </div>
+                  <div class="col-md-9">
+                    <label class="form-label small fw-semibold" for="prodImg">Đường dẫn ảnh</label>
+                    <input type="text" class="form-control mb-2" id="prodImg" value="assets/img/san-pham/banh-kem/40hn-018.png">
+                    <label class="form-label small fw-semibold" for="prodFile">Hoặc chọn tệp</label>
+                    <input type="file" class="form-control" id="prodFile" accept="image/*">
+                    <p class="form-text mb-0">Ảnh mẫu đang lấy từ thư mục ảnh thật trong repo (assets/img/san-pham/…).</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4">
+            <div class="card border-0 shadow-sm mb-3">
+              <div class="card-header bg-white border-0 pt-3 pb-2"><h2 class="h6 fw-bold mb-0" style="color: #240B12;">Tùy chọn hiển thị</h2></div>
+              <div class="card-body">
+                <div class="form-check form-switch mb-2">
+                  <input class="form-check-input" type="checkbox" id="optNew" checked>
+                  <label class="form-check-label small" for="optNew">Hiển thị ở mục New Collection</label>
+                </div>
+                <div class="form-check form-switch mb-2">
+                  <input class="form-check-input" type="checkbox" id="optHot" checked>
+                  <label class="form-check-label small" for="optHot">Sản phẩm nổi bật</label>
+                </div>
+                <div class="form-check form-switch mb-2">
+                  <input class="form-check-input" type="checkbox" id="optShip">
+                  <label class="form-check-label small" for="optShip">Giao hàng trong ngày</label>
+                </div>
+                <div class="form-check form-switch">
+                  <input class="form-check-input" type="checkbox" id="optHide">
+                  <label class="form-check-label small" for="optHide">Tạm ẩn khỏi website</label>
+                </div>
+              </div>
+            </div>
+
+            <div class="card border-0 shadow-sm">
+              <div class="card-body">
+                <button type="submit" class="btn w-100 text-white mb-2" style="background-color: #C5001D;"><i class="bi bi-save me-1"></i> Lưu sản phẩm</button>
+                <a href="products.html" class="btn w-100 btn-light border">Hủy</a>
+                <hr class="my-3">
+                <p class="small text-secondary mb-2">Đây là giao diện mẫu, chưa kết nối cơ sở dữ liệu.</p>
+                <a href="../../pages/san-pham/san-pham-chi-tiet.html" target="_blank" rel="noopener" class="btn btn-sm btn-light border w-100"><i class="bi bi-box-arrow-up-right me-1"></i> Xem trang sản phẩm trên web</a>
+              </div>
+            </div>
+          </div>
+        </form>
+      </main>
+
+      <footer class="mt-auto px-3 px-lg-4 py-3 border-top bg-white small text-secondary d-flex flex-wrap justify-content-between gap-2">
+        <span>© 2026 Một Miếng Bakery — Trang quản trị</span>
+        <span>Phiên bản demo • Dữ liệu hiển thị là dữ liệu mẫu</span>
+      </footer>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.min.js" integrity="sha384-89aa4glufciPv46aKltztWQEmk+Tu9W2RhzXr6VcnUUEub7F8+06RcL2RYLCOHUq" crossorigin="anonymous"></script>
+  <script src="../assets/js/admin.js"></script>
+</body>
+</html>

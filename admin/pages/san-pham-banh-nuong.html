@@ -1,0 +1,1600 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bánh Nướng — Quản trị Một Miếng</title>
+  <link rel="icon" type="image/png" href="../../assets/img/logo/MotMieng-64.png">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/hover.css">
+  <link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+<body class="bg-light">
+
+  <!--
+    Danh mục bánh: Bánh Nướng (admin/pages/san-pham-banh-nuong.html)
+    Danh sách sản phẩm mẫu lấy từ assets/img/san-pham/catalog.json (không có CSDL).
+  -->
+
+  <div class="d-lg-flex">
+    <div class="d-none d-lg-block" id="adminSidebar"></div>
+    <div class="offcanvas offcanvas-start text-bg-dark" tabindex="-1" id="adminSidebarOffcanvas" aria-label="Menu quản trị" style="width: 280px;">
+      <div class="offcanvas-body p-0" id="adminMobileSidebar"></div>
+    </div>
+
+    <div class="flex-grow-1 d-flex flex-column min-vh-100" style="min-width: 0;">
+      <div id="adminTopbar"></div>
+
+      <main class="p-3 p-lg-4">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb mb-2 small">
+            <li class="breadcrumb-item"><a href="../index.html" class="text-decoration-none text-secondary">Quản trị</a></li>
+            <li class="breadcrumb-item"><a href="products.html" class="text-decoration-none text-secondary">Sản phẩm</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Bánh Nướng</li>
+          </ol>
+        </nav>
+
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-4">
+          <div>
+            <h1 class="h3 fw-bold mb-1" style="font-family: Georgia, serif; color: #240B12;">Bánh Nướng</h1>
+            <p class="text-secondary mb-0">60 sản phẩm trong danh mục này.</p>
+          </div>
+          <div class="d-flex flex-wrap gap-2">
+            <a href="products.html" class="btn btn-light border"><i class="bi bi-arrow-left me-1"></i> Tất cả sản phẩm</a>
+            <a href="product-detail.html" class="btn text-white" style="background-color: #C5001D;"><i class="bi bi-plus-lg me-1"></i> Thêm sản phẩm</a>
+          </div>
+        </div>
+
+        <div class="row g-3 mb-4">
+          <div class="col-6 col-lg-3">
+            <div class="card border-0 shadow-sm h-100">
+              <div class="card-body">
+                <p class="text-secondary small mb-1">Tổng sản phẩm</p>
+                <h2 class="h4 fw-bold mb-0" style="color: #240B12;">60</h2>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="card border-0 shadow-sm h-100">
+              <div class="card-body">
+                <p class="text-secondary small mb-1">Đang bán</p>
+                <h2 class="h4 fw-bold mb-0 text-success">54</h2>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="card border-0 shadow-sm h-100">
+              <div class="card-body">
+                <p class="text-secondary small mb-1">Tạm ẩn</p>
+                <h2 class="h4 fw-bold mb-0 text-secondary">6</h2>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="card border-0 shadow-sm h-100">
+              <div class="card-body">
+                <p class="text-secondary small mb-1">Sắp hết hàng</p>
+                <h2 class="h4 fw-bold mb-0 text-danger">8</h2>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card border-0 shadow-sm">
+          <div class="card-header bg-white border-0 d-flex flex-wrap justify-content-between align-items-center gap-2 pt-3 pb-2">
+            <h2 class="h6 fw-bold mb-0" style="color: #240B12;">Danh sách sản phẩm</h2>
+            <div class="row g-2 col-12 col-lg-auto">
+              <div class="col-12 col-sm-6 col-lg-4"><div class="input-group input-group-sm">
+                <span class="input-group-text bg-white"><i class="bi bi-search text-secondary"></i></span>
+                <input type="search" class="form-control" placeholder="Tìm theo tên sản phẩm…" aria-label="Tìm sản phẩm">
+              </div></div>
+              <div class="col-12 col-sm-6 col-lg-auto"><select class="form-select form-select-sm" aria-label="Lọc trạng thái">
+                <option selected>Trạng thái</option>
+                <option>Đang bán</option>
+                <option>Tạm ẩn</option>
+              </select></div>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+              <thead class="table-light">
+                <tr class="small text-secondary">
+                  <th scope="col" class="ps-3" style="width: 44px;">#</th>
+                  <th scope="col">Sản phẩm</th>
+                  <th scope="col">Mã (SKU)</th>
+                  <th scope="col" class="text-end">Giá</th>
+                  <th scope="col" class="text-end">Tồn kho</th>
+                  <th scope="col">Trạng thái</th>
+                  <th scope="col">Cập nhật</th>
+                  <th scope="col" class="text-end pe-3">Hành động</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="ps-3 text-secondary small">1</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <img src="../../assets/img/san-pham/banh-nuong/banh-danish-nhan-bo.png" alt="BÁNH DANISH NHÂN BÒ" width="48" height="48" class="rounded border object-fit-cover">
+                      <div>
+                        <span class="d-block fw-semibold small">BÁNH DANISH NHÂN BÒ</span>
+                        <span class="d-block text-secondary small">banh-danish-nhan-bo</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="small text-secondary">BANH DANISH NHAN B</td>
+                  <td class="text-end small fw-semibold">95.000 ₫</td>
+                  <td class="text-end small">7</td>
+                  <td><span class="badge bg-success-subtle text-success">Đang bán</span></td>
+                  <td class="small text-secondary">02/12/2026</td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="product-detail.html" class="btn btn-sm btn-light border" title="Sửa" aria-label="Sửa BÁNH DANISH NHÂN BÒ"><i class="bi bi-pencil"></i></a>
+                      <a href="../../pages/san-pham/san-pham-banh-nuong.html" target="_blank" rel="noopener" class="btn btn-sm btn-light border" title="Xem trên web" aria-label="Xem BÁNH DANISH NHÂN BÒ"><i class="bi bi-box-arrow-up-right"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#deleteModal" title="Xóa" aria-label="Xóa BÁNH DANISH NHÂN BÒ"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3 text-secondary small">2</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <img src="../../assets/img/san-pham/banh-nuong/banh-danish-pineapple-cranberry.png" alt="BÁNH DANISH PINEAPPLE CRANBERRY" width="48" height="48" class="rounded border object-fit-cover">
+                      <div>
+                        <span class="d-block fw-semibold small">BÁNH DANISH PINEAPPLE CRANBERRY</span>
+                        <span class="d-block text-secondary small">banh-danish-pineapple-cranberry</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="small text-secondary">BANH DANISH PINEAP</td>
+                  <td class="text-end small fw-semibold">105.000 ₫</td>
+                  <td class="text-end small">14</td>
+                  <td><span class="badge bg-success-subtle text-success">Đang bán</span></td>
+                  <td class="small text-secondary">03/12/2026</td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="product-detail.html" class="btn btn-sm btn-light border" title="Sửa" aria-label="Sửa BÁNH DANISH PINEAPPLE CRANBERRY"><i class="bi bi-pencil"></i></a>
+                      <a href="../../pages/san-pham/san-pham-banh-nuong.html" target="_blank" rel="noopener" class="btn btn-sm btn-light border" title="Xem trên web" aria-label="Xem BÁNH DANISH PINEAPPLE CRANBERRY"><i class="bi bi-box-arrow-up-right"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#deleteModal" title="Xóa" aria-label="Xóa BÁNH DANISH PINEAPPLE CRANBERRY"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3 text-secondary small">3</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <img src="../../assets/img/san-pham/banh-nuong/banh-danish-xuc-xich-pho-mai.png" alt="BÁNH DANISH XÚC XÍCH PHÔ MAI" width="48" height="48" class="rounded border object-fit-cover">
+                      <div>
+                        <span class="d-block fw-semibold small">BÁNH DANISH XÚC XÍCH PHÔ MAI</span>
+                        <span class="d-block text-secondary small">banh-danish-xuc-xich-pho-mai</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="small text-secondary">BANH DANISH XUC XI</td>
+                  <td class="text-end small fw-semibold">115.000 ₫</td>
+                  <td class="text-end small">21</td>
+                  <td><span class="badge bg-success-subtle text-success">Đang bán</span></td>
+                  <td class="small text-secondary">04/12/2026</td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="product-detail.html" class="btn btn-sm btn-light border" title="Sửa" aria-label="Sửa BÁNH DANISH XÚC XÍCH PHÔ MAI"><i class="bi bi-pencil"></i></a>
+                      <a href="../../pages/san-pham/san-pham-banh-nuong.html" target="_blank" rel="noopener" class="btn btn-sm btn-light border" title="Xem trên web" aria-label="Xem BÁNH DANISH XÚC XÍCH PHÔ MAI"><i class="bi bi-box-arrow-up-right"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#deleteModal" title="Xóa" aria-label="Xóa BÁNH DANISH XÚC XÍCH PHÔ MAI"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3 text-secondary small">4</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <img src="../../assets/img/san-pham/banh-nuong/tart-pho-mai.png" alt="TART PHÔ MAI" width="48" height="48" class="rounded border object-fit-cover">
+                      <div>
+                        <span class="d-block fw-semibold small">TART PHÔ MAI</span>
+                        <span class="d-block text-secondary small">tart-pho-mai</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="small text-secondary">TART PHO MAI</td>
+                  <td class="text-end small fw-semibold">125.000 ₫</td>
+                  <td class="text-end small">28</td>
+                  <td><span class="badge bg-success-subtle text-success">Đang bán</span></td>
+                  <td class="small text-secondary">05/12/2026</td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="product-detail.html" class="btn btn-sm btn-light border" title="Sửa" aria-label="Sửa TART PHÔ MAI"><i class="bi bi-pencil"></i></a>
+                      <a href="../../pages/san-pham/san-pham-banh-nuong.html" target="_blank" rel="noopener" class="btn btn-sm btn-light border" title="Xem trên web" aria-label="Xem TART PHÔ MAI"><i class="bi bi-box-arrow-up-right"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#deleteModal" title="Xóa" aria-label="Xóa TART PHÔ MAI"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3 text-secondary small">5</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <img src="../../assets/img/san-pham/banh-nuong/banh-mi-quat.png" alt="BÁNH MÌ QUẠT" width="48" height="48" class="rounded border object-fit-cover">
+                      <div>
+                        <span class="d-block fw-semibold small">BÁNH MÌ QUẠT</span>
+                        <span class="d-block text-secondary small">banh-mi-quat</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="small text-secondary">BANH MI QUAT</td>
+                  <td class="text-end small fw-semibold">85.000 ₫</td>
+                  <td class="text-end small">35</td>
+                  <td><span class="badge bg-success-subtle text-success">Đang bán</span></td>
+                  <td class="small text-secondary">06/12/2026</td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="product-detail.html" class="btn btn-sm btn-light border" title="Sửa" aria-label="Sửa BÁNH MÌ QUẠT"><i class="bi bi-pencil"></i></a>
+                      <a href="../../pages/san-pham/san-pham-banh-nuong.html" target="_blank" rel="noopener" class="btn btn-sm btn-light border" title="Xem trên web" aria-label="Xem BÁNH MÌ QUẠT"><i class="bi bi-box-arrow-up-right"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#deleteModal" title="Xóa" aria-label="Xóa BÁNH MÌ QUẠT"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3 text-secondary small">6</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <img src="../../assets/img/san-pham/banh-nuong/banh-mi-xuc-xich.png" alt="BÁNH MÌ XÚC XÍCH" width="48" height="48" class="rounded border object-fit-cover">
+                      <div>
+                        <span class="d-block fw-semibold small">BÁNH MÌ XÚC XÍCH</span>
+                        <span class="d-block text-secondary small">banh-mi-xuc-xich</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="small text-secondary">BANH MI XUC XICH</td>
+                  <td class="text-end small fw-semibold">95.000 ₫</td>
+                  <td class="text-end small"><span class="fw-semibold text-danger">2</span></td>
+                  <td><span class="badge bg-success-subtle text-success">Đang bán</span></td>
+                  <td class="small text-secondary">07/12/2026</td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="product-detail.html" class="btn btn-sm btn-light border" title="Sửa" aria-label="Sửa BÁNH MÌ XÚC XÍCH"><i class="bi bi-pencil"></i></a>
+                      <a href="../../pages/san-pham/san-pham-banh-nuong.html" target="_blank" rel="noopener" class="btn btn-sm btn-light border" title="Xem trên web" aria-label="Xem BÁNH MÌ XÚC XÍCH"><i class="bi bi-box-arrow-up-right"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#deleteModal" title="Xóa" aria-label="Xóa BÁNH MÌ XÚC XÍCH"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3 text-secondary small">7</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <img src="../../assets/img/san-pham/banh-nuong/banana-bread-n.png" alt="Banana Bread (N)" width="48" height="48" class="rounded border object-fit-cover">
+                      <div>
+                        <span class="d-block fw-semibold small">Banana Bread (N)</span>
+                        <span class="d-block text-secondary small">banana-bread-n</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="small text-secondary">BANANA BREAD N</td>
+                  <td class="text-end small fw-semibold">105.000 ₫</td>
+                  <td class="text-end small">9</td>
+                  <td><span class="badge bg-success-subtle text-success">Đang bán</span></td>
+                  <td class="small text-secondary">08/12/2026</td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="product-detail.html" class="btn btn-sm btn-light border" title="Sửa" aria-label="Sửa Banana Bread (N)"><i class="bi bi-pencil"></i></a>
+                      <a href="../../pages/san-pham/san-pham-banh-nuong.html" target="_blank" rel="noopener" class="btn btn-sm btn-light border" title="Xem trên web" aria-label="Xem Banana Bread (N)"><i class="bi bi-box-arrow-up-right"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#deleteModal" title="Xóa" aria-label="Xóa Banana Bread (N)"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3 text-secondary small">8</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <img src="../../assets/img/san-pham/banh-nuong/banh-mi-thit-heo-xe-soi.png" alt="BÁNH MÌ THỊT HEO XÉ SỢI" width="48" height="48" class="rounded border object-fit-cover">
+                      <div>
+                        <span class="d-block fw-semibold small">BÁNH MÌ THỊT HEO XÉ SỢI</span>
+                        <span class="d-block text-secondary small">banh-mi-thit-heo-xe-soi</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="small text-secondary">BANH MI THIT HEO X</td>
+                  <td class="text-end small fw-semibold">115.000 ₫</td>
+                  <td class="text-end small">16</td>
+                  <td><span class="badge bg-success-subtle text-success">Đang bán</span></td>
+                  <td class="small text-secondary">09/12/2026</td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="product-detail.html" class="btn btn-sm btn-light border" title="Sửa" aria-label="Sửa BÁNH MÌ THỊT HEO XÉ SỢI"><i class="bi bi-pencil"></i></a>
+                      <a href="../../pages/san-pham/san-pham-banh-nuong.html" target="_blank" rel="noopener" class="btn btn-sm btn-light border" title="Xem trên web" aria-label="Xem BÁNH MÌ THỊT HEO XÉ SỢI"><i class="bi bi-box-arrow-up-right"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#deleteModal" title="Xóa" aria-label="Xóa BÁNH MÌ THỊT HEO XÉ SỢI"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3 text-secondary small">9</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <img src="../../assets/img/san-pham/banh-nuong/tart-trung-hinh-hoa.png" alt="Tart trứng hình hoa" width="48" height="48" class="rounded border object-fit-cover">
+                      <div>
+                        <span class="d-block fw-semibold small">Tart trứng hình hoa</span>
+                        <span class="d-block text-secondary small">tart-trung-hinh-hoa</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="small text-secondary">TART TRUNG HINH HO</td>
+                  <td class="text-end small fw-semibold">125.000 ₫</td>
+                  <td class="text-end small">23</td>
+                  <td><span class="badge bg-secondary-subtle text-secondary">Tạm ẩn</span></td>
+                  <td class="small text-secondary">10/12/2026</td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="product-detail.html" class="btn btn-sm btn-light border" title="Sửa" aria-label="Sửa Tart trứng hình hoa"><i class="bi bi-pencil"></i></a>
+                      <a href="../../pages/san-pham/san-pham-banh-nuong.html" target="_blank" rel="noopener" class="btn btn-sm btn-light border" title="Xem trên web" aria-label="Xem Tart trứng hình hoa"><i class="bi bi-box-arrow-up-right"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#deleteModal" title="Xóa" aria-label="Xóa Tart trứng hình hoa"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3 text-secondary small">10</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <img src="../../assets/img/san-pham/banh-nuong/banh-xop-bo-khoai-tay-nghien.png" alt="BÁNH XỐP BÒ KHOAI TÂY NGHIỀN" width="48" height="48" class="rounded border object-fit-cover">
+                      <div>
+                        <span class="d-block fw-semibold small">BÁNH XỐP BÒ KHOAI TÂY NGHIỀN</span>
+                        <span class="d-block text-secondary small">banh-xop-bo-khoai-tay-nghien</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="small text-secondary">BANH XOP BO KHOAI </td>
+                  <td class="text-end small fw-semibold">85.000 ₫</td>
+                  <td class="text-end small">30</td>
+                  <td><span class="badge bg-success-subtle text-success">Đang bán</span></td>
+                  <td class="small text-secondary">11/12/2026</td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="product-detail.html" class="btn btn-sm btn-light border" title="Sửa" aria-label="Sửa BÁNH XỐP BÒ KHOAI TÂY NGHIỀN"><i class="bi bi-pencil"></i></a>
+                      <a href="../../pages/san-pham/san-pham-banh-nuong.html" target="_blank" rel="noopener" class="btn btn-sm btn-light border" title="Xem trên web" aria-label="Xem BÁNH XỐP BÒ KHOAI TÂY NGHIỀN"><i class="bi bi-box-arrow-up-right"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#deleteModal" title="Xóa" aria-label="Xóa BÁNH XỐP BÒ KHOAI TÂY NGHIỀN"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3 text-secondary small">11</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <img src="../../assets/img/san-pham/banh-nuong/banh-nho-dua.png" alt="Bánh Nho Dừa" width="48" height="48" class="rounded border object-fit-cover">
+                      <div>
+                        <span class="d-block fw-semibold small">Bánh Nho Dừa</span>
+                        <span class="d-block text-secondary small">banh-nho-dua</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="small text-secondary">BANH NHO DUA</td>
+                  <td class="text-end small fw-semibold">95.000 ₫</td>
+                  <td class="text-end small">37</td>
+                  <td><span class="badge bg-success-subtle text-success">Đang bán</span></td>
+                  <td class="small text-secondary">12/12/2026</td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="product-detail.html" class="btn btn-sm btn-light border" title="Sửa" aria-label="Sửa Bánh Nho Dừa"><i class="bi bi-pencil"></i></a>
+                      <a href="../../pages/san-pham/san-pham-banh-nuong.html" target="_blank" rel="noopener" class="btn btn-sm btn-light border" title="Xem trên web" aria-label="Xem Bánh Nho Dừa"><i class="bi bi-box-arrow-up-right"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#deleteModal" title="Xóa" aria-label="Xóa Bánh Nho Dừa"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3 text-secondary small">12</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <img src="../../assets/img/san-pham/banh-nuong/pate-chaud-bo.png" alt="Pate Chaud Bò" width="48" height="48" class="rounded border object-fit-cover">
+                      <div>
+                        <span class="d-block fw-semibold small">Pate Chaud Bò</span>
+                        <span class="d-block text-secondary small">pate-chaud-bo</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="small text-secondary">PATE CHAUD BO</td>
+                  <td class="text-end small fw-semibold">105.000 ₫</td>
+                  <td class="text-end small"><span class="fw-semibold text-danger">4</span></td>
+                  <td><span class="badge bg-success-subtle text-success">Đang bán</span></td>
+                  <td class="small text-secondary">13/12/2026</td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="product-detail.html" class="btn btn-sm btn-light border" title="Sửa" aria-label="Sửa Pate Chaud Bò"><i class="bi bi-pencil"></i></a>
+                      <a href="../../pages/san-pham/san-pham-banh-nuong.html" target="_blank" rel="noopener" class="btn btn-sm btn-light border" title="Xem trên web" aria-label="Xem Pate Chaud Bò"><i class="bi bi-box-arrow-up-right"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#deleteModal" title="Xóa" aria-label="Xóa Pate Chaud Bò"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3 text-secondary small">13</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <img src="../../assets/img/san-pham/banh-nuong/pate-chaud.png" alt="Pate Chaud" width="48" height="48" class="rounded border object-fit-cover">
+                      <div>
+                        <span class="d-block fw-semibold small">Pate Chaud</span>
+                        <span class="d-block text-secondary small">pate-chaud</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="small text-secondary">PATE CHAUD</td>
+                  <td class="text-end small fw-semibold">115.000 ₫</td>
+                  <td class="text-end small">11</td>
+                  <td><span class="badge bg-success-subtle text-success">Đang bán</span></td>
+                  <td class="small text-secondary">14/12/2026</td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="product-detail.html" class="btn btn-sm btn-light border" title="Sửa" aria-label="Sửa Pate Chaud"><i class="bi bi-pencil"></i></a>
+                      <a href="../../pages/san-pham/san-pham-banh-nuong.html" target="_blank" rel="noopener" class="btn btn-sm btn-light border" title="Xem trên web" aria-label="Xem Pate Chaud"><i class="bi bi-box-arrow-up-right"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#deleteModal" title="Xóa" aria-label="Xóa Pate Chaud"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3 text-secondary small">14</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <img src="../../assets/img/san-pham/banh-nuong/banh-mi-tam-vi.png" alt="Bánh Mì Tam Vị" width="48" height="48" class="rounded border object-fit-cover">
+                      <div>
+                        <span class="d-block fw-semibold small">Bánh Mì Tam Vị</span>
+                        <span class="d-block text-secondary small">banh-mi-tam-vi</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="small text-secondary">BANH MI TAM VI</td>
+                  <td class="text-end small fw-semibold">125.000 ₫</td>
+                  <td class="text-end small">18</td>
+                  <td><span class="badge bg-success-subtle text-success">Đang bán</span></td>
+                  <td class="small text-secondary">15/12/2026</td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="product-detail.html" class="btn btn-sm btn-light border" title="Sửa" aria-label="Sửa Bánh Mì Tam Vị"><i class="bi bi-pencil"></i></a>
+                      <a href="../../pages/san-pham/san-pham-banh-nuong.html" target="_blank" rel="noopener" class="btn btn-sm btn-light border" title="Xem trên web" aria-label="Xem Bánh Mì Tam Vị"><i class="bi bi-box-arrow-up-right"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#deleteModal" title="Xóa" aria-label="Xóa Bánh Mì Tam Vị"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3 text-secondary small">15</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <img src="../../assets/img/san-pham/banh-nuong/xep-tao.png" alt="Xếp Táo" width="48" height="48" class="rounded border object-fit-cover">
+                      <div>
+                        <span class="d-block fw-semibold small">Xếp Táo</span>
+                        <span class="d-block text-secondary small">xep-tao</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="small text-secondary">XEP TAO</td>
+                  <td class="text-end small fw-semibold">85.000 ₫</td>
+                  <td class="text-end small">25</td>
+                  <td><span class="badge bg-success-subtle text-success">Đang bán</span></td>
+                  <td class="small text-secondary">16/12/2026</td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="product-detail.html" class="btn btn-sm btn-light border" title="Sửa" aria-label="Sửa Xếp Táo"><i class="bi bi-pencil"></i></a>
+                      <a href="../../pages/san-pham/san-pham-banh-nuong.html" target="_blank" rel="noopener" class="btn btn-sm btn-light border" title="Xem trên web" aria-label="Xem Xếp Táo"><i class="bi bi-box-arrow-up-right"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#deleteModal" title="Xóa" aria-label="Xóa Xếp Táo"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3 text-secondary small">16</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <img src="../../assets/img/san-pham/banh-nuong/vac-bo.png" alt="Vạc Bò" width="48" height="48" class="rounded border object-fit-cover">
+                      <div>
+                        <span class="d-block fw-semibold small">Vạc Bò</span>
+                        <span class="d-block text-secondary small">vac-bo</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="small text-secondary">VAC BO</td>
+                  <td class="text-end small fw-semibold">95.000 ₫</td>
+                  <td class="text-end small">32</td>
+                  <td><span class="badge bg-success-subtle text-success">Đang bán</span></td>
+                  <td class="small text-secondary">17/12/2026</td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="product-detail.html" class="btn btn-sm btn-light border" title="Sửa" aria-label="Sửa Vạc Bò"><i class="bi bi-pencil"></i></a>
+                      <a href="../../pages/san-pham/san-pham-banh-nuong.html" target="_blank" rel="noopener" class="btn btn-sm btn-light border" title="Xem trên web" aria-label="Xem Vạc Bò"><i class="bi bi-box-arrow-up-right"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#deleteModal" title="Xóa" aria-label="Xóa Vạc Bò"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3 text-secondary small">17</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <img src="../../assets/img/san-pham/banh-nuong/croissant-bo.png" alt="Croissant Bơ" width="48" height="48" class="rounded border object-fit-cover">
+                      <div>
+                        <span class="d-block fw-semibold small">Croissant Bơ</span>
+                        <span class="d-block text-secondary small">croissant-bo</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="small text-secondary">CROISSANT BO</td>
+                  <td class="text-end small fw-semibold">105.000 ₫</td>
+                  <td class="text-end small">39</td>
+                  <td><span class="badge bg-success-subtle text-success">Đang bán</span></td>
+                  <td class="small text-secondary">18/12/2026</td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="product-detail.html" class="btn btn-sm btn-light border" title="Sửa" aria-label="Sửa Croissant Bơ"><i class="bi bi-pencil"></i></a>
+                      <a href="../../pages/san-pham/san-pham-banh-nuong.html" target="_blank" rel="noopener" class="btn btn-sm btn-light border" title="Xem trên web" aria-label="Xem Croissant Bơ"><i class="bi bi-box-arrow-up-right"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#deleteModal" title="Xóa" aria-label="Xóa Croissant Bơ"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3 text-secondary small">18</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <img src="../../assets/img/san-pham/banh-nuong/croissant-jambon.png" alt="Croissant Jambon" width="48" height="48" class="rounded border object-fit-cover">
+                      <div>
+                        <span class="d-block fw-semibold small">Croissant Jambon</span>
+                        <span class="d-block text-secondary small">croissant-jambon</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="small text-secondary">CROISSANT JAMBON</td>
+                  <td class="text-end small fw-semibold">115.000 ₫</td>
+                  <td class="text-end small">6</td>
+                  <td><span class="badge bg-secondary-subtle text-secondary">Tạm ẩn</span></td>
+                  <td class="small text-secondary">19/12/2026</td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="product-detail.html" class="btn btn-sm btn-light border" title="Sửa" aria-label="Sửa Croissant Jambon"><i class="bi bi-pencil"></i></a>
+                      <a href="../../pages/san-pham/san-pham-banh-nuong.html" target="_blank" rel="noopener" class="btn btn-sm btn-light border" title="Xem trên web" aria-label="Xem Croissant Jambon"><i class="bi bi-box-arrow-up-right"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#deleteModal" title="Xóa" aria-label="Xóa Croissant Jambon"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3 text-secondary small">19</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <img src="../../assets/img/san-pham/banh-nuong/croissant-pho-mai.png" alt="Croissant Phô Mai" width="48" height="48" class="rounded border object-fit-cover">
+                      <div>
+                        <span class="d-block fw-semibold small">Croissant Phô Mai</span>
+                        <span class="d-block text-secondary small">croissant-pho-mai</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="small text-secondary">CROISSANT PHO MAI</td>
+                  <td class="text-end small fw-semibold">125.000 ₫</td>
+                  <td class="text-end small">13</td>
+                  <td><span class="badge bg-success-subtle text-success">Đang bán</span></td>
+                  <td class="small text-secondary">20/12/2026</td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="product-detail.html" class="btn btn-sm btn-light border" title="Sửa" aria-label="Sửa Croissant Phô Mai"><i class="bi bi-pencil"></i></a>
+                      <a href="../../pages/san-pham/san-pham-banh-nuong.html" target="_blank" rel="noopener" class="btn btn-sm btn-light border" title="Xem trên web" aria-label="Xem Croissant Phô Mai"><i class="bi bi-box-arrow-up-right"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#deleteModal" title="Xóa" aria-label="Xóa Croissant Phô Mai"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3 text-secondary small">20</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <img src="../../assets/img/san-pham/banh-nuong/croissant-man-2.png" alt="Croissant Mặn" width="48" height="48" class="rounded border object-fit-cover">
+                      <div>
+                        <span class="d-block fw-semibold small">Croissant Mặn</span>
+                        <span class="d-block text-secondary small">croissant-man-2</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="small text-secondary">CROISSANT MAN 2</td>
+                  <td class="text-end small fw-semibold">85.000 ₫</td>
+                  <td class="text-end small">20</td>
+                  <td><span class="badge bg-success-subtle text-success">Đang bán</span></td>
+                  <td class="small text-secondary">21/12/2026</td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="product-detail.html" class="btn btn-sm btn-light border" title="Sửa" aria-label="Sửa Croissant Mặn"><i class="bi bi-pencil"></i></a>
+                      <a href="../../pages/san-pham/san-pham-banh-nuong.html" target="_blank" rel="noopener" class="btn btn-sm btn-light border" title="Xem trên web" aria-label="Xem Croissant Mặn"><i class="bi bi-box-arrow-up-right"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#deleteModal" title="Xóa" aria-label="Xóa Croissant Mặn"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3 text-secondary small">21</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <img src="../../assets/img/san-pham/banh-nuong/danish-cream-cheese.png" alt="Danish Cream Cheese" width="48" height="48" class="rounded border object-fit-cover">
+                      <div>
+                        <span class="d-block fw-semibold small">Danish Cream Cheese</span>
+                        <span class="d-block text-secondary small">danish-cream-cheese</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="small text-secondary">DANISH CREAM CHEES</td>
+                  <td class="text-end small fw-semibold">95.000 ₫</td>
+                  <td class="text-end small">27</td>
+                  <td><span class="badge bg-success-subtle text-success">Đang bán</span></td>
+                  <td class="small text-secondary">22/12/2026</td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="product-detail.html" class="btn btn-sm btn-light border" title="Sửa" aria-label="Sửa Danish Cream Cheese"><i class="bi bi-pencil"></i></a>
+                      <a href="../../pages/san-pham/san-pham-banh-nuong.html" target="_blank" rel="noopener" class="btn btn-sm btn-light border" title="Xem trên web" aria-label="Xem Danish Cream Cheese"><i class="bi bi-box-arrow-up-right"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#deleteModal" title="Xóa" aria-label="Xóa Danish Cream Cheese"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3 text-secondary small">22</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <img src="../../assets/img/san-pham/banh-nuong/choux-tron.jpg" alt="Choux Tròn" width="48" height="48" class="rounded border object-fit-cover">
+                      <div>
+                        <span class="d-block fw-semibold small">Choux Tròn</span>
+                        <span class="d-block text-secondary small">choux-tron</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="small text-secondary">CHOUX TRON</td>
+                  <td class="text-end small fw-semibold">105.000 ₫</td>
+                  <td class="text-end small">34</td>
+                  <td><span class="badge bg-success-subtle text-success">Đang bán</span></td>
+                  <td class="small text-secondary">23/12/2026</td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="product-detail.html" class="btn btn-sm btn-light border" title="Sửa" aria-label="Sửa Choux Tròn"><i class="bi bi-pencil"></i></a>
+                      <a href="../../pages/san-pham/san-pham-banh-nuong.html" target="_blank" rel="noopener" class="btn btn-sm btn-light border" title="Xem trên web" aria-label="Xem Choux Tròn"><i class="bi bi-box-arrow-up-right"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#deleteModal" title="Xóa" aria-label="Xóa Choux Tròn"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3 text-secondary small">23</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <img src="../../assets/img/san-pham/banh-nuong/choux-cream.jpg" alt="Choux Cream" width="48" height="48" class="rounded border object-fit-cover">
+                      <div>
+                        <span class="d-block fw-semibold small">Choux Cream</span>
+                        <span class="d-block text-secondary small">choux-cream</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="small text-secondary">CHOUX CREAM</td>
+                  <td class="text-end small fw-semibold">115.000 ₫</td>
+                  <td class="text-end small"><span class="fw-semibold text-danger">1</span></td>
+                  <td><span class="badge bg-success-subtle text-success">Đang bán</span></td>
+                  <td class="small text-secondary">24/12/2026</td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="product-detail.html" class="btn btn-sm btn-light border" title="Sửa" aria-label="Sửa Choux Cream"><i class="bi bi-pencil"></i></a>
+                      <a href="../../pages/san-pham/san-pham-banh-nuong.html" target="_blank" rel="noopener" class="btn btn-sm btn-light border" title="Xem trên web" aria-label="Xem Choux Cream"><i class="bi bi-box-arrow-up-right"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#deleteModal" title="Xóa" aria-label="Xóa Choux Cream"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3 text-secondary small">24</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <img src="../../assets/img/san-pham/banh-nuong/banh-mi-pho-mai-tan-chay-o.jpg" alt="Bánh mì Phô Mai Tan Chảy (Ổ)" width="48" height="48" class="rounded border object-fit-cover">
+                      <div>
+                        <span class="d-block fw-semibold small">Bánh mì Phô Mai Tan Chảy (Ổ)</span>
+                        <span class="d-block text-secondary small">banh-mi-pho-mai-tan-chay-o</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="small text-secondary">BANH MI PHO MAI TA</td>
+                  <td class="text-end small fw-semibold">125.000 ₫</td>
+                  <td class="text-end small">8</td>
+                  <td><span class="badge bg-success-subtle text-success">Đang bán</span></td>
+                  <td class="small text-secondary">25/12/2026</td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="product-detail.html" class="btn btn-sm btn-light border" title="Sửa" aria-label="Sửa Bánh mì Phô Mai Tan Chảy (Ổ)"><i class="bi bi-pencil"></i></a>
+                      <a href="../../pages/san-pham/san-pham-banh-nuong.html" target="_blank" rel="noopener" class="btn btn-sm btn-light border" title="Xem trên web" aria-label="Xem Bánh mì Phô Mai Tan Chảy (Ổ)"><i class="bi bi-box-arrow-up-right"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#deleteModal" title="Xóa" aria-label="Xóa Bánh mì Phô Mai Tan Chảy (Ổ)"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3 text-secondary small">25</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <img src="../../assets/img/san-pham/banh-nuong/banh-mi-baguette-mini.jpg" alt="Bánh mì Baguette Mini" width="48" height="48" class="rounded border object-fit-cover">
+                      <div>
+                        <span class="d-block fw-semibold small">Bánh mì Baguette Mini</span>
+                        <span class="d-block text-secondary small">banh-mi-baguette-mini</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="small text-secondary">BANH MI BAGUETTE M</td>
+                  <td class="text-end small fw-semibold">85.000 ₫</td>
+                  <td class="text-end small">15</td>
+                  <td><span class="badge bg-success-subtle text-success">Đang bán</span></td>
+                  <td class="small text-secondary">26/12/2026</td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="product-detail.html" class="btn btn-sm btn-light border" title="Sửa" aria-label="Sửa Bánh mì Baguette Mini"><i class="bi bi-pencil"></i></a>
+                      <a href="../../pages/san-pham/san-pham-banh-nuong.html" target="_blank" rel="noopener" class="btn btn-sm btn-light border" title="Xem trên web" aria-label="Xem Bánh mì Baguette Mini"><i class="bi bi-box-arrow-up-right"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#deleteModal" title="Xóa" aria-label="Xóa Bánh mì Baguette Mini"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3 text-secondary small">26</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <img src="../../assets/img/san-pham/banh-nuong/banh-mi-hoa-cuc-1656645940.png" alt="Bánh Mì Hoa Cúc" width="48" height="48" class="rounded border object-fit-cover">
+                      <div>
+                        <span class="d-block fw-semibold small">Bánh Mì Hoa Cúc</span>
+                        <span class="d-block text-secondary small">banh-mi-hoa-cuc-1656645940</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="small text-secondary">BANH MI HOA CUC 16</td>
+                  <td class="text-end small fw-semibold">95.000 ₫</td>
+                  <td class="text-end small">22</td>
+                  <td><span class="badge bg-success-subtle text-success">Đang bán</span></td>
+                  <td class="small text-secondary">27/12/2026</td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="product-detail.html" class="btn btn-sm btn-light border" title="Sửa" aria-label="Sửa Bánh Mì Hoa Cúc"><i class="bi bi-pencil"></i></a>
+                      <a href="../../pages/san-pham/san-pham-banh-nuong.html" target="_blank" rel="noopener" class="btn btn-sm btn-light border" title="Xem trên web" aria-label="Xem Bánh Mì Hoa Cúc"><i class="bi bi-box-arrow-up-right"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#deleteModal" title="Xóa" aria-label="Xóa Bánh Mì Hoa Cúc"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3 text-secondary small">27</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <img src="../../assets/img/san-pham/banh-nuong/banh-mi-pho-mai-bo-toi-1601534613.png" alt="Bánh Mì Phô Mai Bơ Tỏi" width="48" height="48" class="rounded border object-fit-cover">
+                      <div>
+                        <span class="d-block fw-semibold small">Bánh Mì Phô Mai Bơ Tỏi</span>
+                        <span class="d-block text-secondary small">banh-mi-pho-mai-bo-toi-1601534613</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="small text-secondary">BANH MI PHO MAI BO</td>
+                  <td class="text-end small fw-semibold">105.000 ₫</td>
+                  <td class="text-end small">29</td>
+                  <td><span class="badge bg-secondary-subtle text-secondary">Tạm ẩn</span></td>
+                  <td class="small text-secondary">28/12/2026</td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="product-detail.html" class="btn btn-sm btn-light border" title="Sửa" aria-label="Sửa Bánh Mì Phô Mai Bơ Tỏi"><i class="bi bi-pencil"></i></a>
+                      <a href="../../pages/san-pham/san-pham-banh-nuong.html" target="_blank" rel="noopener" class="btn btn-sm btn-light border" title="Xem trên web" aria-label="Xem Bánh Mì Phô Mai Bơ Tỏi"><i class="bi bi-box-arrow-up-right"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#deleteModal" title="Xóa" aria-label="Xóa Bánh Mì Phô Mai Bơ Tỏi"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3 text-secondary small">28</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <img src="../../assets/img/san-pham/banh-nuong/banh-bao-nuong.png" alt="Bánh Bao Nướng" width="48" height="48" class="rounded border object-fit-cover">
+                      <div>
+                        <span class="d-block fw-semibold small">Bánh Bao Nướng</span>
+                        <span class="d-block text-secondary small">banh-bao-nuong</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="small text-secondary">BANH BAO NUONG</td>
+                  <td class="text-end small fw-semibold">115.000 ₫</td>
+                  <td class="text-end small">36</td>
+                  <td><span class="badge bg-success-subtle text-success">Đang bán</span></td>
+                  <td class="small text-secondary">01/12/2026</td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="product-detail.html" class="btn btn-sm btn-light border" title="Sửa" aria-label="Sửa Bánh Bao Nướng"><i class="bi bi-pencil"></i></a>
+                      <a href="../../pages/san-pham/san-pham-banh-nuong.html" target="_blank" rel="noopener" class="btn btn-sm btn-light border" title="Xem trên web" aria-label="Xem Bánh Bao Nướng"><i class="bi bi-box-arrow-up-right"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#deleteModal" title="Xóa" aria-label="Xóa Bánh Bao Nướng"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3 text-secondary small">29</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <img src="../../assets/img/san-pham/banh-nuong/banh-mi-mut-thom-2.png" alt="Bánh Mì Mứt Thơm" width="48" height="48" class="rounded border object-fit-cover">
+                      <div>
+                        <span class="d-block fw-semibold small">Bánh Mì Mứt Thơm</span>
+                        <span class="d-block text-secondary small">banh-mi-mut-thom-2</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="small text-secondary">BANH MI MUT THOM 2</td>
+                  <td class="text-end small fw-semibold">125.000 ₫</td>
+                  <td class="text-end small"><span class="fw-semibold text-danger">3</span></td>
+                  <td><span class="badge bg-success-subtle text-success">Đang bán</span></td>
+                  <td class="small text-secondary">02/12/2026</td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="product-detail.html" class="btn btn-sm btn-light border" title="Sửa" aria-label="Sửa Bánh Mì Mứt Thơm"><i class="bi bi-pencil"></i></a>
+                      <a href="../../pages/san-pham/san-pham-banh-nuong.html" target="_blank" rel="noopener" class="btn btn-sm btn-light border" title="Xem trên web" aria-label="Xem Bánh Mì Mứt Thơm"><i class="bi bi-box-arrow-up-right"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#deleteModal" title="Xóa" aria-label="Xóa Bánh Mì Mứt Thơm"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3 text-secondary small">30</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <img src="../../assets/img/san-pham/banh-nuong/banh-mi-bi-goi.png" alt="Bánh Mì Bi (Gói)" width="48" height="48" class="rounded border object-fit-cover">
+                      <div>
+                        <span class="d-block fw-semibold small">Bánh Mì Bi (Gói)</span>
+                        <span class="d-block text-secondary small">banh-mi-bi-goi</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="small text-secondary">BANH MI BI GOI</td>
+                  <td class="text-end small fw-semibold">85.000 ₫</td>
+                  <td class="text-end small">10</td>
+                  <td><span class="badge bg-success-subtle text-success">Đang bán</span></td>
+                  <td class="small text-secondary">03/12/2026</td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="product-detail.html" class="btn btn-sm btn-light border" title="Sửa" aria-label="Sửa Bánh Mì Bi (Gói)"><i class="bi bi-pencil"></i></a>
+                      <a href="../../pages/san-pham/san-pham-banh-nuong.html" target="_blank" rel="noopener" class="btn btn-sm btn-light border" title="Xem trên web" aria-label="Xem Bánh Mì Bi (Gói)"><i class="bi bi-box-arrow-up-right"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#deleteModal" title="Xóa" aria-label="Xóa Bánh Mì Bi (Gói)"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3 text-secondary small">31</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <img src="../../assets/img/san-pham/banh-nuong/banh-mi-pate.png" alt="Bánh Mì Pate" width="48" height="48" class="rounded border object-fit-cover">
+                      <div>
+                        <span class="d-block fw-semibold small">Bánh Mì Pate</span>
+                        <span class="d-block text-secondary small">banh-mi-pate</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="small text-secondary">BANH MI PATE</td>
+                  <td class="text-end small fw-semibold">95.000 ₫</td>
+                  <td class="text-end small">17</td>
+                  <td><span class="badge bg-success-subtle text-success">Đang bán</span></td>
+                  <td class="small text-secondary">04/12/2026</td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="product-detail.html" class="btn btn-sm btn-light border" title="Sửa" aria-label="Sửa Bánh Mì Pate"><i class="bi bi-pencil"></i></a>
+                      <a href="../../pages/san-pham/san-pham-banh-nuong.html" target="_blank" rel="noopener" class="btn btn-sm btn-light border" title="Xem trên web" aria-label="Xem Bánh Mì Pate"><i class="bi bi-box-arrow-up-right"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#deleteModal" title="Xóa" aria-label="Xóa Bánh Mì Pate"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3 text-secondary small">32</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <img src="../../assets/img/san-pham/banh-nuong/banh-mi-cha-bong.png" alt="Bánh Mì Chà Bông" width="48" height="48" class="rounded border object-fit-cover">
+                      <div>
+                        <span class="d-block fw-semibold small">Bánh Mì Chà Bông</span>
+                        <span class="d-block text-secondary small">banh-mi-cha-bong</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="small text-secondary">BANH MI CHA BONG</td>
+                  <td class="text-end small fw-semibold">105.000 ₫</td>
+                  <td class="text-end small">24</td>
+                  <td><span class="badge bg-success-subtle text-success">Đang bán</span></td>
+                  <td class="small text-secondary">05/12/2026</td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="product-detail.html" class="btn btn-sm btn-light border" title="Sửa" aria-label="Sửa Bánh Mì Chà Bông"><i class="bi bi-pencil"></i></a>
+                      <a href="../../pages/san-pham/san-pham-banh-nuong.html" target="_blank" rel="noopener" class="btn btn-sm btn-light border" title="Xem trên web" aria-label="Xem Bánh Mì Chà Bông"><i class="bi bi-box-arrow-up-right"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#deleteModal" title="Xóa" aria-label="Xóa Bánh Mì Chà Bông"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3 text-secondary small">33</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <img src="../../assets/img/san-pham/banh-nuong/banh-oc-kem.png" alt="Bánh Ốc Kem" width="48" height="48" class="rounded border object-fit-cover">
+                      <div>
+                        <span class="d-block fw-semibold small">Bánh Ốc Kem</span>
+                        <span class="d-block text-secondary small">banh-oc-kem</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="small text-secondary">BANH OC KEM</td>
+                  <td class="text-end small fw-semibold">115.000 ₫</td>
+                  <td class="text-end small">31</td>
+                  <td><span class="badge bg-success-subtle text-success">Đang bán</span></td>
+                  <td class="small text-secondary">06/12/2026</td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="product-detail.html" class="btn btn-sm btn-light border" title="Sửa" aria-label="Sửa Bánh Ốc Kem"><i class="bi bi-pencil"></i></a>
+                      <a href="../../pages/san-pham/san-pham-banh-nuong.html" target="_blank" rel="noopener" class="btn btn-sm btn-light border" title="Xem trên web" aria-label="Xem Bánh Ốc Kem"><i class="bi bi-box-arrow-up-right"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#deleteModal" title="Xóa" aria-label="Xóa Bánh Ốc Kem"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3 text-secondary small">34</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <img src="../../assets/img/san-pham/banh-nuong/dan-mach-nho.png" alt="Đan Mạch Nho" width="48" height="48" class="rounded border object-fit-cover">
+                      <div>
+                        <span class="d-block fw-semibold small">Đan Mạch Nho</span>
+                        <span class="d-block text-secondary small">dan-mach-nho</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="small text-secondary">DAN MACH NHO</td>
+                  <td class="text-end small fw-semibold">125.000 ₫</td>
+                  <td class="text-end small">38</td>
+                  <td><span class="badge bg-success-subtle text-success">Đang bán</span></td>
+                  <td class="small text-secondary">07/12/2026</td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="product-detail.html" class="btn btn-sm btn-light border" title="Sửa" aria-label="Sửa Đan Mạch Nho"><i class="bi bi-pencil"></i></a>
+                      <a href="../../pages/san-pham/san-pham-banh-nuong.html" target="_blank" rel="noopener" class="btn btn-sm btn-light border" title="Xem trên web" aria-label="Xem Đan Mạch Nho"><i class="bi bi-box-arrow-up-right"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#deleteModal" title="Xóa" aria-label="Xóa Đan Mạch Nho"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3 text-secondary small">35</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <img src="../../assets/img/san-pham/banh-nuong/banh-mi-sandwich-goi.png" alt="Bánh Mì Sandwich (Gói)" width="48" height="48" class="rounded border object-fit-cover">
+                      <div>
+                        <span class="d-block fw-semibold small">Bánh Mì Sandwich (Gói)</span>
+                        <span class="d-block text-secondary small">banh-mi-sandwich-goi</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="small text-secondary">BANH MI SANDWICH G</td>
+                  <td class="text-end small fw-semibold">85.000 ₫</td>
+                  <td class="text-end small"><span class="fw-semibold text-danger">5</span></td>
+                  <td><span class="badge bg-success-subtle text-success">Đang bán</span></td>
+                  <td class="small text-secondary">08/12/2026</td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="product-detail.html" class="btn btn-sm btn-light border" title="Sửa" aria-label="Sửa Bánh Mì Sandwich (Gói)"><i class="bi bi-pencil"></i></a>
+                      <a href="../../pages/san-pham/san-pham-banh-nuong.html" target="_blank" rel="noopener" class="btn btn-sm btn-light border" title="Xem trên web" aria-label="Xem Bánh Mì Sandwich (Gói)"><i class="bi bi-box-arrow-up-right"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#deleteModal" title="Xóa" aria-label="Xóa Bánh Mì Sandwich (Gói)"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3 text-secondary small">36</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <img src="../../assets/img/san-pham/banh-nuong/banh-buom.png" alt="Bánh Bướm" width="48" height="48" class="rounded border object-fit-cover">
+                      <div>
+                        <span class="d-block fw-semibold small">Bánh Bướm</span>
+                        <span class="d-block text-secondary small">banh-buom</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="small text-secondary">BANH BUOM</td>
+                  <td class="text-end small fw-semibold">95.000 ₫</td>
+                  <td class="text-end small">12</td>
+                  <td><span class="badge bg-secondary-subtle text-secondary">Tạm ẩn</span></td>
+                  <td class="small text-secondary">09/12/2026</td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="product-detail.html" class="btn btn-sm btn-light border" title="Sửa" aria-label="Sửa Bánh Bướm"><i class="bi bi-pencil"></i></a>
+                      <a href="../../pages/san-pham/san-pham-banh-nuong.html" target="_blank" rel="noopener" class="btn btn-sm btn-light border" title="Xem trên web" aria-label="Xem Bánh Bướm"><i class="bi bi-box-arrow-up-right"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#deleteModal" title="Xóa" aria-label="Xóa Bánh Bướm"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3 text-secondary small">37</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <img src="../../assets/img/san-pham/banh-nuong/shell-madolernu.jpg" alt="Shell Madolernu" width="48" height="48" class="rounded border object-fit-cover">
+                      <div>
+                        <span class="d-block fw-semibold small">Shell Madolernu</span>
+                        <span class="d-block text-secondary small">shell-madolernu</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="small text-secondary">SHELL MADOLERNU</td>
+                  <td class="text-end small fw-semibold">105.000 ₫</td>
+                  <td class="text-end small">19</td>
+                  <td><span class="badge bg-success-subtle text-success">Đang bán</span></td>
+                  <td class="small text-secondary">10/12/2026</td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="product-detail.html" class="btn btn-sm btn-light border" title="Sửa" aria-label="Sửa Shell Madolernu"><i class="bi bi-pencil"></i></a>
+                      <a href="../../pages/san-pham/san-pham-banh-nuong.html" target="_blank" rel="noopener" class="btn btn-sm btn-light border" title="Xem trên web" aria-label="Xem Shell Madolernu"><i class="bi bi-box-arrow-up-right"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#deleteModal" title="Xóa" aria-label="Xóa Shell Madolernu"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3 text-secondary small">38</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <img src="../../assets/img/san-pham/banh-nuong/banh-mi-bacon-mayonaise.png" alt="Bánh Mì Bacon Mayonaise" width="48" height="48" class="rounded border object-fit-cover">
+                      <div>
+                        <span class="d-block fw-semibold small">Bánh Mì Bacon Mayonaise</span>
+                        <span class="d-block text-secondary small">banh-mi-bacon-mayonaise</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="small text-secondary">BANH MI BACON MAYO</td>
+                  <td class="text-end small fw-semibold">115.000 ₫</td>
+                  <td class="text-end small">26</td>
+                  <td><span class="badge bg-success-subtle text-success">Đang bán</span></td>
+                  <td class="small text-secondary">11/12/2026</td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="product-detail.html" class="btn btn-sm btn-light border" title="Sửa" aria-label="Sửa Bánh Mì Bacon Mayonaise"><i class="bi bi-pencil"></i></a>
+                      <a href="../../pages/san-pham/san-pham-banh-nuong.html" target="_blank" rel="noopener" class="btn btn-sm btn-light border" title="Xem trên web" aria-label="Xem Bánh Mì Bacon Mayonaise"><i class="bi bi-box-arrow-up-right"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#deleteModal" title="Xóa" aria-label="Xóa Bánh Mì Bacon Mayonaise"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3 text-secondary small">39</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <img src="../../assets/img/san-pham/banh-nuong/doughnut-hanh-nhan.jpg" alt="Doughnut Hạnh Nhân" width="48" height="48" class="rounded border object-fit-cover">
+                      <div>
+                        <span class="d-block fw-semibold small">Doughnut Hạnh Nhân</span>
+                        <span class="d-block text-secondary small">doughnut-hanh-nhan</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="small text-secondary">DOUGHNUT HANH NHAN</td>
+                  <td class="text-end small fw-semibold">125.000 ₫</td>
+                  <td class="text-end small">33</td>
+                  <td><span class="badge bg-success-subtle text-success">Đang bán</span></td>
+                  <td class="small text-secondary">12/12/2026</td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="product-detail.html" class="btn btn-sm btn-light border" title="Sửa" aria-label="Sửa Doughnut Hạnh Nhân"><i class="bi bi-pencil"></i></a>
+                      <a href="../../pages/san-pham/san-pham-banh-nuong.html" target="_blank" rel="noopener" class="btn btn-sm btn-light border" title="Xem trên web" aria-label="Xem Doughnut Hạnh Nhân"><i class="bi bi-box-arrow-up-right"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#deleteModal" title="Xóa" aria-label="Xóa Doughnut Hạnh Nhân"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3 text-secondary small">40</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <img src="../../assets/img/san-pham/banh-nuong/doughnut-hanh-nhan-2.jpg" alt="Doughnut Hạnh Nhân" width="48" height="48" class="rounded border object-fit-cover">
+                      <div>
+                        <span class="d-block fw-semibold small">Doughnut Hạnh Nhân</span>
+                        <span class="d-block text-secondary small">doughnut-hanh-nhan-2</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="small text-secondary">DOUGHNUT HANH NHAN</td>
+                  <td class="text-end small fw-semibold">85.000 ₫</td>
+                  <td class="text-end small"><span class="fw-semibold text-danger">0</span></td>
+                  <td><span class="badge bg-success-subtle text-success">Đang bán</span></td>
+                  <td class="small text-secondary">13/12/2026</td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="product-detail.html" class="btn btn-sm btn-light border" title="Sửa" aria-label="Sửa Doughnut Hạnh Nhân"><i class="bi bi-pencil"></i></a>
+                      <a href="../../pages/san-pham/san-pham-banh-nuong.html" target="_blank" rel="noopener" class="btn btn-sm btn-light border" title="Xem trên web" aria-label="Xem Doughnut Hạnh Nhân"><i class="bi bi-box-arrow-up-right"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#deleteModal" title="Xóa" aria-label="Xóa Doughnut Hạnh Nhân"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3 text-secondary small">41</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <img src="../../assets/img/san-pham/banh-nuong/banh-mi-nuong-bo-duong-hop.jpg" alt="Bánh Mì Nướng Bơ Đường (Hộp)" width="48" height="48" class="rounded border object-fit-cover">
+                      <div>
+                        <span class="d-block fw-semibold small">Bánh Mì Nướng Bơ Đường (Hộp)</span>
+                        <span class="d-block text-secondary small">banh-mi-nuong-bo-duong-hop</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="small text-secondary">BANH MI NUONG BO D</td>
+                  <td class="text-end small fw-semibold">95.000 ₫</td>
+                  <td class="text-end small">7</td>
+                  <td><span class="badge bg-success-subtle text-success">Đang bán</span></td>
+                  <td class="small text-secondary">14/12/2026</td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="product-detail.html" class="btn btn-sm btn-light border" title="Sửa" aria-label="Sửa Bánh Mì Nướng Bơ Đường (Hộp)"><i class="bi bi-pencil"></i></a>
+                      <a href="../../pages/san-pham/san-pham-banh-nuong.html" target="_blank" rel="noopener" class="btn btn-sm btn-light border" title="Xem trên web" aria-label="Xem Bánh Mì Nướng Bơ Đường (Hộp)"><i class="bi bi-box-arrow-up-right"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#deleteModal" title="Xóa" aria-label="Xóa Bánh Mì Nướng Bơ Đường (Hộp)"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3 text-secondary small">42</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <img src="../../assets/img/san-pham/banh-nuong/banh-mi-nuong-bo-toi-hop.png" alt="Bánh Mì Nướng Bơ Tỏi (Hộp)" width="48" height="48" class="rounded border object-fit-cover">
+                      <div>
+                        <span class="d-block fw-semibold small">Bánh Mì Nướng Bơ Tỏi (Hộp)</span>
+                        <span class="d-block text-secondary small">banh-mi-nuong-bo-toi-hop</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="small text-secondary">BANH MI NUONG BO T</td>
+                  <td class="text-end small fw-semibold">105.000 ₫</td>
+                  <td class="text-end small">14</td>
+                  <td><span class="badge bg-success-subtle text-success">Đang bán</span></td>
+                  <td class="small text-secondary">15/12/2026</td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="product-detail.html" class="btn btn-sm btn-light border" title="Sửa" aria-label="Sửa Bánh Mì Nướng Bơ Tỏi (Hộp)"><i class="bi bi-pencil"></i></a>
+                      <a href="../../pages/san-pham/san-pham-banh-nuong.html" target="_blank" rel="noopener" class="btn btn-sm btn-light border" title="Xem trên web" aria-label="Xem Bánh Mì Nướng Bơ Tỏi (Hộp)"><i class="bi bi-box-arrow-up-right"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#deleteModal" title="Xóa" aria-label="Xóa Bánh Mì Nướng Bơ Tỏi (Hộp)"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3 text-secondary small">43</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <img src="../../assets/img/san-pham/banh-nuong/xop-ga-ngu-vi.png" alt="Xốp Gà Ngũ Vị" width="48" height="48" class="rounded border object-fit-cover">
+                      <div>
+                        <span class="d-block fw-semibold small">Xốp Gà Ngũ Vị</span>
+                        <span class="d-block text-secondary small">xop-ga-ngu-vi</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="small text-secondary">XOP GA NGU VI</td>
+                  <td class="text-end small fw-semibold">115.000 ₫</td>
+                  <td class="text-end small">21</td>
+                  <td><span class="badge bg-success-subtle text-success">Đang bán</span></td>
+                  <td class="small text-secondary">16/12/2026</td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="product-detail.html" class="btn btn-sm btn-light border" title="Sửa" aria-label="Sửa Xốp Gà Ngũ Vị"><i class="bi bi-pencil"></i></a>
+                      <a href="../../pages/san-pham/san-pham-banh-nuong.html" target="_blank" rel="noopener" class="btn btn-sm btn-light border" title="Xem trên web" aria-label="Xem Xốp Gà Ngũ Vị"><i class="bi bi-box-arrow-up-right"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#deleteModal" title="Xóa" aria-label="Xóa Xốp Gà Ngũ Vị"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3 text-secondary small">44</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <img src="../../assets/img/san-pham/banh-nuong/xop-bo-bo-toi.png" alt="Xốp Bò Bơ Tỏi" width="48" height="48" class="rounded border object-fit-cover">
+                      <div>
+                        <span class="d-block fw-semibold small">Xốp Bò Bơ Tỏi</span>
+                        <span class="d-block text-secondary small">xop-bo-bo-toi</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="small text-secondary">XOP BO BO TOI</td>
+                  <td class="text-end small fw-semibold">125.000 ₫</td>
+                  <td class="text-end small">28</td>
+                  <td><span class="badge bg-success-subtle text-success">Đang bán</span></td>
+                  <td class="small text-secondary">17/12/2026</td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="product-detail.html" class="btn btn-sm btn-light border" title="Sửa" aria-label="Sửa Xốp Bò Bơ Tỏi"><i class="bi bi-pencil"></i></a>
+                      <a href="../../pages/san-pham/san-pham-banh-nuong.html" target="_blank" rel="noopener" class="btn btn-sm btn-light border" title="Xem trên web" aria-label="Xem Xốp Bò Bơ Tỏi"><i class="bi bi-box-arrow-up-right"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#deleteModal" title="Xóa" aria-label="Xóa Xốp Bò Bơ Tỏi"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3 text-secondary small">45</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <img src="../../assets/img/san-pham/banh-nuong/banh-mi-khoai-lang-tim.png" alt="Bánh Mì Khoai Lang Tím" width="48" height="48" class="rounded border object-fit-cover">
+                      <div>
+                        <span class="d-block fw-semibold small">Bánh Mì Khoai Lang Tím</span>
+                        <span class="d-block text-secondary small">banh-mi-khoai-lang-tim</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="small text-secondary">BANH MI KHOAI LANG</td>
+                  <td class="text-end small fw-semibold">85.000 ₫</td>
+                  <td class="text-end small">35</td>
+                  <td><span class="badge bg-secondary-subtle text-secondary">Tạm ẩn</span></td>
+                  <td class="small text-secondary">18/12/2026</td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="product-detail.html" class="btn btn-sm btn-light border" title="Sửa" aria-label="Sửa Bánh Mì Khoai Lang Tím"><i class="bi bi-pencil"></i></a>
+                      <a href="../../pages/san-pham/san-pham-banh-nuong.html" target="_blank" rel="noopener" class="btn btn-sm btn-light border" title="Xem trên web" aria-label="Xem Bánh Mì Khoai Lang Tím"><i class="bi bi-box-arrow-up-right"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#deleteModal" title="Xóa" aria-label="Xóa Bánh Mì Khoai Lang Tím"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3 text-secondary small">46</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <img src="../../assets/img/san-pham/banh-nuong/croissant-plain.jpg" alt="Croissant Plain" width="48" height="48" class="rounded border object-fit-cover">
+                      <div>
+                        <span class="d-block fw-semibold small">Croissant Plain</span>
+                        <span class="d-block text-secondary small">croissant-plain</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="small text-secondary">CROISSANT PLAIN</td>
+                  <td class="text-end small fw-semibold">95.000 ₫</td>
+                  <td class="text-end small"><span class="fw-semibold text-danger">2</span></td>
+                  <td><span class="badge bg-success-subtle text-success">Đang bán</span></td>
+                  <td class="small text-secondary">19/12/2026</td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="product-detail.html" class="btn btn-sm btn-light border" title="Sửa" aria-label="Sửa Croissant Plain"><i class="bi bi-pencil"></i></a>
+                      <a href="../../pages/san-pham/san-pham-banh-nuong.html" target="_blank" rel="noopener" class="btn btn-sm btn-light border" title="Xem trên web" aria-label="Xem Croissant Plain"><i class="bi bi-box-arrow-up-right"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#deleteModal" title="Xóa" aria-label="Xóa Croissant Plain"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3 text-secondary small">47</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <img src="../../assets/img/san-pham/banh-nuong/croissant-fromage-gv.png" alt="Croissant Fromage" width="48" height="48" class="rounded border object-fit-cover">
+                      <div>
+                        <span class="d-block fw-semibold small">Croissant Fromage</span>
+                        <span class="d-block text-secondary small">croissant-fromage-gv</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="small text-secondary">CROISSANT FROMAGE </td>
+                  <td class="text-end small fw-semibold">105.000 ₫</td>
+                  <td class="text-end small">9</td>
+                  <td><span class="badge bg-success-subtle text-success">Đang bán</span></td>
+                  <td class="small text-secondary">20/12/2026</td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="product-detail.html" class="btn btn-sm btn-light border" title="Sửa" aria-label="Sửa Croissant Fromage"><i class="bi bi-pencil"></i></a>
+                      <a href="../../pages/san-pham/san-pham-banh-nuong.html" target="_blank" rel="noopener" class="btn btn-sm btn-light border" title="Xem trên web" aria-label="Xem Croissant Fromage"><i class="bi bi-box-arrow-up-right"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#deleteModal" title="Xóa" aria-label="Xóa Croissant Fromage"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3 text-secondary small">48</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <img src="../../assets/img/san-pham/banh-nuong/banh-mi-bacon-bap-pho-mai.png" alt="Bánh Mì Bacon Bắp Phô Mai" width="48" height="48" class="rounded border object-fit-cover">
+                      <div>
+                        <span class="d-block fw-semibold small">Bánh Mì Bacon Bắp Phô Mai</span>
+                        <span class="d-block text-secondary small">banh-mi-bacon-bap-pho-mai</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="small text-secondary">BANH MI BACON BAP </td>
+                  <td class="text-end small fw-semibold">115.000 ₫</td>
+                  <td class="text-end small">16</td>
+                  <td><span class="badge bg-success-subtle text-success">Đang bán</span></td>
+                  <td class="small text-secondary">21/12/2026</td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="product-detail.html" class="btn btn-sm btn-light border" title="Sửa" aria-label="Sửa Bánh Mì Bacon Bắp Phô Mai"><i class="bi bi-pencil"></i></a>
+                      <a href="../../pages/san-pham/san-pham-banh-nuong.html" target="_blank" rel="noopener" class="btn btn-sm btn-light border" title="Xem trên web" aria-label="Xem Bánh Mì Bacon Bắp Phô Mai"><i class="bi bi-box-arrow-up-right"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#deleteModal" title="Xóa" aria-label="Xóa Bánh Mì Bacon Bắp Phô Mai"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3 text-secondary small">49</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <img src="../../assets/img/san-pham/banh-nuong/banh-xop-luoi-thom.png" alt="BÁNH XỐP LƯỚI THƠM" width="48" height="48" class="rounded border object-fit-cover">
+                      <div>
+                        <span class="d-block fw-semibold small">BÁNH XỐP LƯỚI THƠM</span>
+                        <span class="d-block text-secondary small">banh-xop-luoi-thom</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="small text-secondary">BANH XOP LUOI THOM</td>
+                  <td class="text-end small fw-semibold">125.000 ₫</td>
+                  <td class="text-end small">23</td>
+                  <td><span class="badge bg-success-subtle text-success">Đang bán</span></td>
+                  <td class="small text-secondary">22/12/2026</td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="product-detail.html" class="btn btn-sm btn-light border" title="Sửa" aria-label="Sửa BÁNH XỐP LƯỚI THƠM"><i class="bi bi-pencil"></i></a>
+                      <a href="../../pages/san-pham/san-pham-banh-nuong.html" target="_blank" rel="noopener" class="btn btn-sm btn-light border" title="Xem trên web" aria-label="Xem BÁNH XỐP LƯỚI THƠM"><i class="bi bi-box-arrow-up-right"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#deleteModal" title="Xóa" aria-label="Xóa BÁNH XỐP LƯỚI THƠM"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3 text-secondary small">50</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <img src="../../assets/img/san-pham/banh-nuong/banh-mi-cha-bong-cay.png" alt="BÁNH MÌ CHÀ BÔNG CAY" width="48" height="48" class="rounded border object-fit-cover">
+                      <div>
+                        <span class="d-block fw-semibold small">BÁNH MÌ CHÀ BÔNG CAY</span>
+                        <span class="d-block text-secondary small">banh-mi-cha-bong-cay</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="small text-secondary">BANH MI CHA BONG C</td>
+                  <td class="text-end small fw-semibold">85.000 ₫</td>
+                  <td class="text-end small">30</td>
+                  <td><span class="badge bg-success-subtle text-success">Đang bán</span></td>
+                  <td class="small text-secondary">23/12/2026</td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="product-detail.html" class="btn btn-sm btn-light border" title="Sửa" aria-label="Sửa BÁNH MÌ CHÀ BÔNG CAY"><i class="bi bi-pencil"></i></a>
+                      <a href="../../pages/san-pham/san-pham-banh-nuong.html" target="_blank" rel="noopener" class="btn btn-sm btn-light border" title="Xem trên web" aria-label="Xem BÁNH MÌ CHÀ BÔNG CAY"><i class="bi bi-box-arrow-up-right"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#deleteModal" title="Xóa" aria-label="Xóa BÁNH MÌ CHÀ BÔNG CAY"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3 text-secondary small">51</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <img src="../../assets/img/san-pham/banh-nuong/banh-mi-mexico-chocolate.png" alt="BÁNH MÌ MEXICO CHOCOLATE" width="48" height="48" class="rounded border object-fit-cover">
+                      <div>
+                        <span class="d-block fw-semibold small">BÁNH MÌ MEXICO CHOCOLATE</span>
+                        <span class="d-block text-secondary small">banh-mi-mexico-chocolate</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="small text-secondary">BANH MI MEXICO CHO</td>
+                  <td class="text-end small fw-semibold">95.000 ₫</td>
+                  <td class="text-end small">37</td>
+                  <td><span class="badge bg-success-subtle text-success">Đang bán</span></td>
+                  <td class="small text-secondary">24/12/2026</td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="product-detail.html" class="btn btn-sm btn-light border" title="Sửa" aria-label="Sửa BÁNH MÌ MEXICO CHOCOLATE"><i class="bi bi-pencil"></i></a>
+                      <a href="../../pages/san-pham/san-pham-banh-nuong.html" target="_blank" rel="noopener" class="btn btn-sm btn-light border" title="Xem trên web" aria-label="Xem BÁNH MÌ MEXICO CHOCOLATE"><i class="bi bi-box-arrow-up-right"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#deleteModal" title="Xóa" aria-label="Xóa BÁNH MÌ MEXICO CHOCOLATE"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3 text-secondary small">52</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <img src="../../assets/img/san-pham/banh-nuong/banh-mi-nhan-choux-chocochip.png" alt="BÁNH MÌ NHÂN CHOUX - CHOCOCHIP" width="48" height="48" class="rounded border object-fit-cover">
+                      <div>
+                        <span class="d-block fw-semibold small">BÁNH MÌ NHÂN CHOUX - CHOCOCHIP</span>
+                        <span class="d-block text-secondary small">banh-mi-nhan-choux-chocochip</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="small text-secondary">BANH MI NHAN CHOUX</td>
+                  <td class="text-end small fw-semibold">105.000 ₫</td>
+                  <td class="text-end small"><span class="fw-semibold text-danger">4</span></td>
+                  <td><span class="badge bg-success-subtle text-success">Đang bán</span></td>
+                  <td class="small text-secondary">25/12/2026</td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="product-detail.html" class="btn btn-sm btn-light border" title="Sửa" aria-label="Sửa BÁNH MÌ NHÂN CHOUX - CHOCOCHIP"><i class="bi bi-pencil"></i></a>
+                      <a href="../../pages/san-pham/san-pham-banh-nuong.html" target="_blank" rel="noopener" class="btn btn-sm btn-light border" title="Xem trên web" aria-label="Xem BÁNH MÌ NHÂN CHOUX - CHOCOCHIP"><i class="bi bi-box-arrow-up-right"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#deleteModal" title="Xóa" aria-label="Xóa BÁNH MÌ NHÂN CHOUX - CHOCOCHIP"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3 text-secondary small">53</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <img src="../../assets/img/san-pham/banh-nuong/banh-mi-oc-dau-xanh.png" alt="BÁNH MÌ ỐC ĐẬU XANH" width="48" height="48" class="rounded border object-fit-cover">
+                      <div>
+                        <span class="d-block fw-semibold small">BÁNH MÌ ỐC ĐẬU XANH</span>
+                        <span class="d-block text-secondary small">banh-mi-oc-dau-xanh</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="small text-secondary">BANH MI OC DAU XAN</td>
+                  <td class="text-end small fw-semibold">115.000 ₫</td>
+                  <td class="text-end small">11</td>
+                  <td><span class="badge bg-success-subtle text-success">Đang bán</span></td>
+                  <td class="small text-secondary">26/12/2026</td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="product-detail.html" class="btn btn-sm btn-light border" title="Sửa" aria-label="Sửa BÁNH MÌ ỐC ĐẬU XANH"><i class="bi bi-pencil"></i></a>
+                      <a href="../../pages/san-pham/san-pham-banh-nuong.html" target="_blank" rel="noopener" class="btn btn-sm btn-light border" title="Xem trên web" aria-label="Xem BÁNH MÌ ỐC ĐẬU XANH"><i class="bi bi-box-arrow-up-right"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#deleteModal" title="Xóa" aria-label="Xóa BÁNH MÌ ỐC ĐẬU XANH"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3 text-secondary small">54</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <img src="../../assets/img/san-pham/banh-nuong/banh-mi-trung-cut-cha-bong.png" alt="BÁNH MÌ TRỨNG CÚT CHÀ BÔNG" width="48" height="48" class="rounded border object-fit-cover">
+                      <div>
+                        <span class="d-block fw-semibold small">BÁNH MÌ TRỨNG CÚT CHÀ BÔNG</span>
+                        <span class="d-block text-secondary small">banh-mi-trung-cut-cha-bong</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="small text-secondary">BANH MI TRUNG CUT </td>
+                  <td class="text-end small fw-semibold">125.000 ₫</td>
+                  <td class="text-end small">18</td>
+                  <td><span class="badge bg-secondary-subtle text-secondary">Tạm ẩn</span></td>
+                  <td class="small text-secondary">27/12/2026</td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="product-detail.html" class="btn btn-sm btn-light border" title="Sửa" aria-label="Sửa BÁNH MÌ TRỨNG CÚT CHÀ BÔNG"><i class="bi bi-pencil"></i></a>
+                      <a href="../../pages/san-pham/san-pham-banh-nuong.html" target="_blank" rel="noopener" class="btn btn-sm btn-light border" title="Xem trên web" aria-label="Xem BÁNH MÌ TRỨNG CÚT CHÀ BÔNG"><i class="bi bi-box-arrow-up-right"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#deleteModal" title="Xóa" aria-label="Xóa BÁNH MÌ TRỨNG CÚT CHÀ BÔNG"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3 text-secondary small">55</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <img src="../../assets/img/san-pham/banh-nuong/banh-mi-xuc-xich-cha-bong.png" alt="BÁNH MÌ XÚC XÍCH CHÀ BÔNG" width="48" height="48" class="rounded border object-fit-cover">
+                      <div>
+                        <span class="d-block fw-semibold small">BÁNH MÌ XÚC XÍCH CHÀ BÔNG</span>
+                        <span class="d-block text-secondary small">banh-mi-xuc-xich-cha-bong</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="small text-secondary">BANH MI XUC XICH C</td>
+                  <td class="text-end small fw-semibold">85.000 ₫</td>
+                  <td class="text-end small">25</td>
+                  <td><span class="badge bg-success-subtle text-success">Đang bán</span></td>
+                  <td class="small text-secondary">28/12/2026</td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="product-detail.html" class="btn btn-sm btn-light border" title="Sửa" aria-label="Sửa BÁNH MÌ XÚC XÍCH CHÀ BÔNG"><i class="bi bi-pencil"></i></a>
+                      <a href="../../pages/san-pham/san-pham-banh-nuong.html" target="_blank" rel="noopener" class="btn btn-sm btn-light border" title="Xem trên web" aria-label="Xem BÁNH MÌ XÚC XÍCH CHÀ BÔNG"><i class="bi bi-box-arrow-up-right"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#deleteModal" title="Xóa" aria-label="Xóa BÁNH MÌ XÚC XÍCH CHÀ BÔNG"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3 text-secondary small">56</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <img src="../../assets/img/san-pham/banh-nuong/banh-mi-ngan-lop.png" alt="Bánh Mì Ngàn Lớp" width="48" height="48" class="rounded border object-fit-cover">
+                      <div>
+                        <span class="d-block fw-semibold small">Bánh Mì Ngàn Lớp</span>
+                        <span class="d-block text-secondary small">banh-mi-ngan-lop</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="small text-secondary">BANH MI NGAN LOP</td>
+                  <td class="text-end small fw-semibold">95.000 ₫</td>
+                  <td class="text-end small">32</td>
+                  <td><span class="badge bg-success-subtle text-success">Đang bán</span></td>
+                  <td class="small text-secondary">01/12/2026</td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="product-detail.html" class="btn btn-sm btn-light border" title="Sửa" aria-label="Sửa Bánh Mì Ngàn Lớp"><i class="bi bi-pencil"></i></a>
+                      <a href="../../pages/san-pham/san-pham-banh-nuong.html" target="_blank" rel="noopener" class="btn btn-sm btn-light border" title="Xem trên web" aria-label="Xem Bánh Mì Ngàn Lớp"><i class="bi bi-box-arrow-up-right"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#deleteModal" title="Xóa" aria-label="Xóa Bánh Mì Ngàn Lớp"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3 text-secondary small">57</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <img src="../../assets/img/san-pham/banh-nuong/banh-mi-hoa-cuc-nhan-khoai-lang-tim.png" alt="BÁNH MÌ HOA CÚC NHÂN KHOAI LANG TÍM" width="48" height="48" class="rounded border object-fit-cover">
+                      <div>
+                        <span class="d-block fw-semibold small">BÁNH MÌ HOA CÚC NHÂN KHOAI LANG TÍM</span>
+                        <span class="d-block text-secondary small">banh-mi-hoa-cuc-nhan-khoai-lang-tim</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="small text-secondary">BANH MI HOA CUC NH</td>
+                  <td class="text-end small fw-semibold">105.000 ₫</td>
+                  <td class="text-end small">39</td>
+                  <td><span class="badge bg-success-subtle text-success">Đang bán</span></td>
+                  <td class="small text-secondary">02/12/2026</td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="product-detail.html" class="btn btn-sm btn-light border" title="Sửa" aria-label="Sửa BÁNH MÌ HOA CÚC NHÂN KHOAI LANG TÍM"><i class="bi bi-pencil"></i></a>
+                      <a href="../../pages/san-pham/san-pham-banh-nuong.html" target="_blank" rel="noopener" class="btn btn-sm btn-light border" title="Xem trên web" aria-label="Xem BÁNH MÌ HOA CÚC NHÂN KHOAI LANG TÍM"><i class="bi bi-box-arrow-up-right"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#deleteModal" title="Xóa" aria-label="Xóa BÁNH MÌ HOA CÚC NHÂN KHOAI LANG TÍM"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3 text-secondary small">58</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <img src="../../assets/img/san-pham/banh-nuong/banh-mi-jambon-pho-mai-cheddar.png" alt="BÁNH MÌ JAMBON PHÔ MAI CHEDDAR" width="48" height="48" class="rounded border object-fit-cover">
+                      <div>
+                        <span class="d-block fw-semibold small">BÁNH MÌ JAMBON PHÔ MAI CHEDDAR</span>
+                        <span class="d-block text-secondary small">banh-mi-jambon-pho-mai-cheddar</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="small text-secondary">BANH MI JAMBON PHO</td>
+                  <td class="text-end small fw-semibold">115.000 ₫</td>
+                  <td class="text-end small">6</td>
+                  <td><span class="badge bg-success-subtle text-success">Đang bán</span></td>
+                  <td class="small text-secondary">03/12/2026</td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="product-detail.html" class="btn btn-sm btn-light border" title="Sửa" aria-label="Sửa BÁNH MÌ JAMBON PHÔ MAI CHEDDAR"><i class="bi bi-pencil"></i></a>
+                      <a href="../../pages/san-pham/san-pham-banh-nuong.html" target="_blank" rel="noopener" class="btn btn-sm btn-light border" title="Xem trên web" aria-label="Xem BÁNH MÌ JAMBON PHÔ MAI CHEDDAR"><i class="bi bi-box-arrow-up-right"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#deleteModal" title="Xóa" aria-label="Xóa BÁNH MÌ JAMBON PHÔ MAI CHEDDAR"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3 text-secondary small">59</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <img src="../../assets/img/san-pham/banh-nuong/banh-mi-que-pho-mai.png" alt="BÁNH MÌ QUE PHÔ MAI" width="48" height="48" class="rounded border object-fit-cover">
+                      <div>
+                        <span class="d-block fw-semibold small">BÁNH MÌ QUE PHÔ MAI</span>
+                        <span class="d-block text-secondary small">banh-mi-que-pho-mai</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="small text-secondary">BANH MI QUE PHO MA</td>
+                  <td class="text-end small fw-semibold">125.000 ₫</td>
+                  <td class="text-end small">13</td>
+                  <td><span class="badge bg-success-subtle text-success">Đang bán</span></td>
+                  <td class="small text-secondary">04/12/2026</td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="product-detail.html" class="btn btn-sm btn-light border" title="Sửa" aria-label="Sửa BÁNH MÌ QUE PHÔ MAI"><i class="bi bi-pencil"></i></a>
+                      <a href="../../pages/san-pham/san-pham-banh-nuong.html" target="_blank" rel="noopener" class="btn btn-sm btn-light border" title="Xem trên web" aria-label="Xem BÁNH MÌ QUE PHÔ MAI"><i class="bi bi-box-arrow-up-right"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#deleteModal" title="Xóa" aria-label="Xóa BÁNH MÌ QUE PHÔ MAI"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3 text-secondary small">60</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <img src="../../assets/img/san-pham/banh-nuong/almond-croissant.jpg" alt="Almond Croissant" width="48" height="48" class="rounded border object-fit-cover">
+                      <div>
+                        <span class="d-block fw-semibold small">Almond Croissant</span>
+                        <span class="d-block text-secondary small">almond-croissant</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="small text-secondary">ALMOND CROISSANT</td>
+                  <td class="text-end small fw-semibold">85.000 ₫</td>
+                  <td class="text-end small">20</td>
+                  <td><span class="badge bg-success-subtle text-success">Đang bán</span></td>
+                  <td class="small text-secondary">05/12/2026</td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="product-detail.html" class="btn btn-sm btn-light border" title="Sửa" aria-label="Sửa Almond Croissant"><i class="bi bi-pencil"></i></a>
+                      <a href="../../pages/san-pham/san-pham-banh-nuong.html" target="_blank" rel="noopener" class="btn btn-sm btn-light border" title="Xem trên web" aria-label="Xem Almond Croissant"><i class="bi bi-box-arrow-up-right"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#deleteModal" title="Xóa" aria-label="Xóa Almond Croissant"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="card-footer bg-white d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <span class="small text-secondary">Hiển thị 1–60 trên 60 sản phẩm</span>
+            <nav aria-label="Phân trang">
+              <ul class="pagination pagination-sm mb-0">
+                <li class="page-item disabled"><span class="page-link"><i class="bi bi-chevron-left"></i></span></li>
+                <li class="page-item active" aria-current="page"><span class="page-link" style="background-color: #C5001D; border-color: #C5001D;">1</span></li>
+                <li class="page-item disabled"><span class="page-link"><i class="bi bi-chevron-right"></i></span></li>
+              </ul>
+            </nav>
+          </div>
+        </div>
+      </main>
+
+      <footer class="mt-auto px-3 px-lg-4 py-3 border-top bg-white small text-secondary d-flex flex-wrap justify-content-between gap-2">
+        <span>© 2026 Một Miếng Bakery — Trang quản trị</span>
+        <span>Phiên bản demo • Dữ liệu hiển thị là dữ liệu mẫu</span>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Modal xác nhận xóa -->
+  <div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow">
+        <div class="modal-header border-0">
+          <h2 class="modal-title h5 fw-bold" id="deleteModalLabel" style="color: #240B12;">Xóa sản phẩm</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+        </div>
+        <div class="modal-body">
+          <p class="mb-0">Sếp có chắc muốn xóa sản phẩm này không? Thao tác này chỉ là giao diện mẫu, chưa kết nối cơ sở dữ liệu.</p>
+        </div>
+        <div class="modal-footer border-0">
+          <button type="button" class="btn btn-light border" data-bs-dismiss="modal">Hủy</button>
+          <button type="button" class="btn text-white" style="background-color: #C5001D;" data-bs-dismiss="modal">Xóa</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.min.js" integrity="sha384-89aa4glufciPv46aKltztWQEmk+Tu9W2RhzXr6VcnUUEub7F8+06RcL2RYLCOHUq" crossorigin="anonymous"></script>
+  <script src="../assets/js/admin.js"></script>
+</body>
+</html>

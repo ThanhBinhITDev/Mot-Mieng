@@ -1,0 +1,616 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cookies — Quản trị Một Miếng</title>
+  <link rel="icon" type="image/png" href="../../assets/img/logo/MotMieng-64.png">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/hover.css">
+  <link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+<body class="bg-light">
+
+  <!--
+    Danh mục bánh: Cookies (admin/pages/san-pham-cookies.html)
+    Danh sách sản phẩm mẫu lấy từ assets/img/san-pham/catalog.json (không có CSDL).
+  -->
+
+  <div class="d-lg-flex">
+    <div class="d-none d-lg-block" id="adminSidebar"></div>
+    <div class="offcanvas offcanvas-start text-bg-dark" tabindex="-1" id="adminSidebarOffcanvas" aria-label="Menu quản trị" style="width: 280px;">
+      <div class="offcanvas-body p-0" id="adminMobileSidebar"></div>
+    </div>
+
+    <div class="flex-grow-1 d-flex flex-column min-vh-100" style="min-width: 0;">
+      <div id="adminTopbar"></div>
+
+      <main class="p-3 p-lg-4">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb mb-2 small">
+            <li class="breadcrumb-item"><a href="../index.html" class="text-decoration-none text-secondary">Quản trị</a></li>
+            <li class="breadcrumb-item"><a href="products.html" class="text-decoration-none text-secondary">Sản phẩm</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Cookies</li>
+          </ol>
+        </nav>
+
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-4">
+          <div>
+            <h1 class="h3 fw-bold mb-1" style="font-family: Georgia, serif; color: #240B12;">Cookies</h1>
+            <p class="text-secondary mb-0">19 sản phẩm trong danh mục này.</p>
+          </div>
+          <div class="d-flex flex-wrap gap-2">
+            <a href="products.html" class="btn btn-light border"><i class="bi bi-arrow-left me-1"></i> Tất cả sản phẩm</a>
+            <a href="product-detail.html" class="btn text-white" style="background-color: #C5001D;"><i class="bi bi-plus-lg me-1"></i> Thêm sản phẩm</a>
+          </div>
+        </div>
+
+        <div class="row g-3 mb-4">
+          <div class="col-6 col-lg-3">
+            <div class="card border-0 shadow-sm h-100">
+              <div class="card-body">
+                <p class="text-secondary small mb-1">Tổng sản phẩm</p>
+                <h2 class="h4 fw-bold mb-0" style="color: #240B12;">19</h2>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="card border-0 shadow-sm h-100">
+              <div class="card-body">
+                <p class="text-secondary small mb-1">Đang bán</p>
+                <h2 class="h4 fw-bold mb-0 text-success">17</h2>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="card border-0 shadow-sm h-100">
+              <div class="card-body">
+                <p class="text-secondary small mb-1">Tạm ẩn</p>
+                <h2 class="h4 fw-bold mb-0 text-secondary">2</h2>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="card border-0 shadow-sm h-100">
+              <div class="card-body">
+                <p class="text-secondary small mb-1">Sắp hết hàng</p>
+                <h2 class="h4 fw-bold mb-0 text-danger">2</h2>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card border-0 shadow-sm">
+          <div class="card-header bg-white border-0 d-flex flex-wrap justify-content-between align-items-center gap-2 pt-3 pb-2">
+            <h2 class="h6 fw-bold mb-0" style="color: #240B12;">Danh sách sản phẩm</h2>
+            <div class="row g-2 col-12 col-lg-auto">
+              <div class="col-12 col-sm-6 col-lg-4"><div class="input-group input-group-sm">
+                <span class="input-group-text bg-white"><i class="bi bi-search text-secondary"></i></span>
+                <input type="search" class="form-control" placeholder="Tìm theo tên sản phẩm…" aria-label="Tìm sản phẩm">
+              </div></div>
+              <div class="col-12 col-sm-6 col-lg-auto"><select class="form-select form-select-sm" aria-label="Lọc trạng thái">
+                <option selected>Trạng thái</option>
+                <option>Đang bán</option>
+                <option>Tạm ẩn</option>
+              </select></div>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+              <thead class="table-light">
+                <tr class="small text-secondary">
+                  <th scope="col" class="ps-3" style="width: 44px;">#</th>
+                  <th scope="col">Sản phẩm</th>
+                  <th scope="col">Mã (SKU)</th>
+                  <th scope="col" class="text-end">Giá</th>
+                  <th scope="col" class="text-end">Tồn kho</th>
+                  <th scope="col">Trạng thái</th>
+                  <th scope="col">Cập nhật</th>
+                  <th scope="col" class="text-end pe-3">Hành động</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="ps-3 text-secondary small">1</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <img src="../../assets/img/san-pham/cookies/banh-cracker-vi-rau.png" alt="BÁNH CRACKER VỊ RAU" width="48" height="48" class="rounded border object-fit-cover">
+                      <div>
+                        <span class="d-block fw-semibold small">BÁNH CRACKER VỊ RAU</span>
+                        <span class="d-block text-secondary small">banh-cracker-vi-rau</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="small text-secondary">BANH CRACKER VI RA</td>
+                  <td class="text-end small fw-semibold">100.000 ₫</td>
+                  <td class="text-end small">7</td>
+                  <td><span class="badge bg-success-subtle text-success">Đang bán</span></td>
+                  <td class="small text-secondary">02/12/2026</td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="product-detail.html" class="btn btn-sm btn-light border" title="Sửa" aria-label="Sửa BÁNH CRACKER VỊ RAU"><i class="bi bi-pencil"></i></a>
+                      <a href="../../pages/san-pham/san-pham-cookies.html" target="_blank" rel="noopener" class="btn btn-sm btn-light border" title="Xem trên web" aria-label="Xem BÁNH CRACKER VỊ RAU"><i class="bi bi-box-arrow-up-right"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#deleteModal" title="Xóa" aria-label="Xóa BÁNH CRACKER VỊ RAU"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3 text-secondary small">2</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <img src="../../assets/img/san-pham/cookies/banh-cracker-vi-bap.png" alt="BÁNH CRACKER VỊ BẮP" width="48" height="48" class="rounded border object-fit-cover">
+                      <div>
+                        <span class="d-block fw-semibold small">BÁNH CRACKER VỊ BẮP</span>
+                        <span class="d-block text-secondary small">banh-cracker-vi-bap</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="small text-secondary">BANH CRACKER VI BA</td>
+                  <td class="text-end small fw-semibold">110.000 ₫</td>
+                  <td class="text-end small">14</td>
+                  <td><span class="badge bg-success-subtle text-success">Đang bán</span></td>
+                  <td class="small text-secondary">03/12/2026</td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="product-detail.html" class="btn btn-sm btn-light border" title="Sửa" aria-label="Sửa BÁNH CRACKER VỊ BẮP"><i class="bi bi-pencil"></i></a>
+                      <a href="../../pages/san-pham/san-pham-cookies.html" target="_blank" rel="noopener" class="btn btn-sm btn-light border" title="Xem trên web" aria-label="Xem BÁNH CRACKER VỊ BẮP"><i class="bi bi-box-arrow-up-right"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#deleteModal" title="Xóa" aria-label="Xóa BÁNH CRACKER VỊ BẮP"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3 text-secondary small">3</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <img src="../../assets/img/san-pham/cookies/banh-quy-thanh-long-yen-mach.png" alt="BÁNH QUY THANH LONG YẾN MẠCH" width="48" height="48" class="rounded border object-fit-cover">
+                      <div>
+                        <span class="d-block fw-semibold small">BÁNH QUY THANH LONG YẾN MẠCH</span>
+                        <span class="d-block text-secondary small">banh-quy-thanh-long-yen-mach</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="small text-secondary">BANH QUY THANH LON</td>
+                  <td class="text-end small fw-semibold">120.000 ₫</td>
+                  <td class="text-end small">21</td>
+                  <td><span class="badge bg-success-subtle text-success">Đang bán</span></td>
+                  <td class="small text-secondary">04/12/2026</td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="product-detail.html" class="btn btn-sm btn-light border" title="Sửa" aria-label="Sửa BÁNH QUY THANH LONG YẾN MẠCH"><i class="bi bi-pencil"></i></a>
+                      <a href="../../pages/san-pham/san-pham-cookies.html" target="_blank" rel="noopener" class="btn btn-sm btn-light border" title="Xem trên web" aria-label="Xem BÁNH QUY THANH LONG YẾN MẠCH"><i class="bi bi-box-arrow-up-right"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#deleteModal" title="Xóa" aria-label="Xóa BÁNH QUY THANH LONG YẾN MẠCH"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3 text-secondary small">4</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <img src="../../assets/img/san-pham/cookies/hanh-nhan-kieu-nhat.png" alt="Hạnh nhân kiểu nhật" width="48" height="48" class="rounded border object-fit-cover">
+                      <div>
+                        <span class="d-block fw-semibold small">Hạnh nhân kiểu nhật</span>
+                        <span class="d-block text-secondary small">hanh-nhan-kieu-nhat</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="small text-secondary">HANH NHAN KIEU NHA</td>
+                  <td class="text-end small fw-semibold">130.000 ₫</td>
+                  <td class="text-end small">28</td>
+                  <td><span class="badge bg-success-subtle text-success">Đang bán</span></td>
+                  <td class="small text-secondary">05/12/2026</td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="product-detail.html" class="btn btn-sm btn-light border" title="Sửa" aria-label="Sửa Hạnh nhân kiểu nhật"><i class="bi bi-pencil"></i></a>
+                      <a href="../../pages/san-pham/san-pham-cookies.html" target="_blank" rel="noopener" class="btn btn-sm btn-light border" title="Xem trên web" aria-label="Xem Hạnh nhân kiểu nhật"><i class="bi bi-box-arrow-up-right"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#deleteModal" title="Xóa" aria-label="Xóa Hạnh nhân kiểu nhật"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3 text-secondary small">5</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <img src="../../assets/img/san-pham/cookies/banh-ngoi.png" alt="Bánh Ngói" width="48" height="48" class="rounded border object-fit-cover">
+                      <div>
+                        <span class="d-block fw-semibold small">Bánh Ngói</span>
+                        <span class="d-block text-secondary small">banh-ngoi</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="small text-secondary">BANH NGOI</td>
+                  <td class="text-end small fw-semibold">90.000 ₫</td>
+                  <td class="text-end small">35</td>
+                  <td><span class="badge bg-success-subtle text-success">Đang bán</span></td>
+                  <td class="small text-secondary">06/12/2026</td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="product-detail.html" class="btn btn-sm btn-light border" title="Sửa" aria-label="Sửa Bánh Ngói"><i class="bi bi-pencil"></i></a>
+                      <a href="../../pages/san-pham/san-pham-cookies.html" target="_blank" rel="noopener" class="btn btn-sm btn-light border" title="Xem trên web" aria-label="Xem Bánh Ngói"><i class="bi bi-box-arrow-up-right"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#deleteModal" title="Xóa" aria-label="Xóa Bánh Ngói"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3 text-secondary small">6</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <img src="../../assets/img/san-pham/cookies/cookies-magnet.png" alt="Cookies Magnet" width="48" height="48" class="rounded border object-fit-cover">
+                      <div>
+                        <span class="d-block fw-semibold small">Cookies Magnet</span>
+                        <span class="d-block text-secondary small">cookies-magnet</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="small text-secondary">COOKIES MAGNET</td>
+                  <td class="text-end small fw-semibold">100.000 ₫</td>
+                  <td class="text-end small"><span class="fw-semibold text-danger">2</span></td>
+                  <td><span class="badge bg-success-subtle text-success">Đang bán</span></td>
+                  <td class="small text-secondary">07/12/2026</td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="product-detail.html" class="btn btn-sm btn-light border" title="Sửa" aria-label="Sửa Cookies Magnet"><i class="bi bi-pencil"></i></a>
+                      <a href="../../pages/san-pham/san-pham-cookies.html" target="_blank" rel="noopener" class="btn btn-sm btn-light border" title="Xem trên web" aria-label="Xem Cookies Magnet"><i class="bi bi-box-arrow-up-right"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#deleteModal" title="Xóa" aria-label="Xóa Cookies Magnet"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3 text-secondary small">7</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <img src="../../assets/img/san-pham/cookies/cookies-white-sesame.png" alt="Cookies White Sesame" width="48" height="48" class="rounded border object-fit-cover">
+                      <div>
+                        <span class="d-block fw-semibold small">Cookies White Sesame</span>
+                        <span class="d-block text-secondary small">cookies-white-sesame</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="small text-secondary">COOKIES WHITE SESA</td>
+                  <td class="text-end small fw-semibold">110.000 ₫</td>
+                  <td class="text-end small">9</td>
+                  <td><span class="badge bg-success-subtle text-success">Đang bán</span></td>
+                  <td class="small text-secondary">08/12/2026</td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="product-detail.html" class="btn btn-sm btn-light border" title="Sửa" aria-label="Sửa Cookies White Sesame"><i class="bi bi-pencil"></i></a>
+                      <a href="../../pages/san-pham/san-pham-cookies.html" target="_blank" rel="noopener" class="btn btn-sm btn-light border" title="Xem trên web" aria-label="Xem Cookies White Sesame"><i class="bi bi-box-arrow-up-right"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#deleteModal" title="Xóa" aria-label="Xóa Cookies White Sesame"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3 text-secondary small">8</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <img src="../../assets/img/san-pham/cookies/cookies-crumble.png" alt="Cookies Crumble" width="48" height="48" class="rounded border object-fit-cover">
+                      <div>
+                        <span class="d-block fw-semibold small">Cookies Crumble</span>
+                        <span class="d-block text-secondary small">cookies-crumble</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="small text-secondary">COOKIES CRUMBLE</td>
+                  <td class="text-end small fw-semibold">120.000 ₫</td>
+                  <td class="text-end small">16</td>
+                  <td><span class="badge bg-success-subtle text-success">Đang bán</span></td>
+                  <td class="small text-secondary">09/12/2026</td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="product-detail.html" class="btn btn-sm btn-light border" title="Sửa" aria-label="Sửa Cookies Crumble"><i class="bi bi-pencil"></i></a>
+                      <a href="../../pages/san-pham/san-pham-cookies.html" target="_blank" rel="noopener" class="btn btn-sm btn-light border" title="Xem trên web" aria-label="Xem Cookies Crumble"><i class="bi bi-box-arrow-up-right"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#deleteModal" title="Xóa" aria-label="Xóa Cookies Crumble"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3 text-secondary small">9</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <img src="../../assets/img/san-pham/cookies/ngoi-cranberry.png" alt="Ngói Cranberry" width="48" height="48" class="rounded border object-fit-cover">
+                      <div>
+                        <span class="d-block fw-semibold small">Ngói Cranberry</span>
+                        <span class="d-block text-secondary small">ngoi-cranberry</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="small text-secondary">NGOI CRANBERRY</td>
+                  <td class="text-end small fw-semibold">130.000 ₫</td>
+                  <td class="text-end small">23</td>
+                  <td><span class="badge bg-secondary-subtle text-secondary">Tạm ẩn</span></td>
+                  <td class="small text-secondary">10/12/2026</td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="product-detail.html" class="btn btn-sm btn-light border" title="Sửa" aria-label="Sửa Ngói Cranberry"><i class="bi bi-pencil"></i></a>
+                      <a href="../../pages/san-pham/san-pham-cookies.html" target="_blank" rel="noopener" class="btn btn-sm btn-light border" title="Xem trên web" aria-label="Xem Ngói Cranberry"><i class="bi bi-box-arrow-up-right"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#deleteModal" title="Xóa" aria-label="Xóa Ngói Cranberry"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3 text-secondary small">10</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <img src="../../assets/img/san-pham/cookies/cookies-vani.png" alt="Cookies Vani" width="48" height="48" class="rounded border object-fit-cover">
+                      <div>
+                        <span class="d-block fw-semibold small">Cookies Vani</span>
+                        <span class="d-block text-secondary small">cookies-vani</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="small text-secondary">COOKIES VANI</td>
+                  <td class="text-end small fw-semibold">90.000 ₫</td>
+                  <td class="text-end small">30</td>
+                  <td><span class="badge bg-success-subtle text-success">Đang bán</span></td>
+                  <td class="small text-secondary">11/12/2026</td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="product-detail.html" class="btn btn-sm btn-light border" title="Sửa" aria-label="Sửa Cookies Vani"><i class="bi bi-pencil"></i></a>
+                      <a href="../../pages/san-pham/san-pham-cookies.html" target="_blank" rel="noopener" class="btn btn-sm btn-light border" title="Xem trên web" aria-label="Xem Cookies Vani"><i class="bi bi-box-arrow-up-right"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#deleteModal" title="Xóa" aria-label="Xóa Cookies Vani"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3 text-secondary small">11</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <img src="../../assets/img/san-pham/cookies/mixed-fruit-cookies.png" alt="Mixed Fruit Cookies" width="48" height="48" class="rounded border object-fit-cover">
+                      <div>
+                        <span class="d-block fw-semibold small">Mixed Fruit Cookies</span>
+                        <span class="d-block text-secondary small">mixed-fruit-cookies</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="small text-secondary">MIXED FRUIT COOKIE</td>
+                  <td class="text-end small fw-semibold">100.000 ₫</td>
+                  <td class="text-end small">37</td>
+                  <td><span class="badge bg-success-subtle text-success">Đang bán</span></td>
+                  <td class="small text-secondary">12/12/2026</td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="product-detail.html" class="btn btn-sm btn-light border" title="Sửa" aria-label="Sửa Mixed Fruit Cookies"><i class="bi bi-pencil"></i></a>
+                      <a href="../../pages/san-pham/san-pham-cookies.html" target="_blank" rel="noopener" class="btn btn-sm btn-light border" title="Xem trên web" aria-label="Xem Mixed Fruit Cookies"><i class="bi bi-box-arrow-up-right"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#deleteModal" title="Xóa" aria-label="Xóa Mixed Fruit Cookies"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3 text-secondary small">12</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <img src="../../assets/img/san-pham/cookies/meringue.png" alt="Meringue" width="48" height="48" class="rounded border object-fit-cover">
+                      <div>
+                        <span class="d-block fw-semibold small">Meringue</span>
+                        <span class="d-block text-secondary small">meringue</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="small text-secondary">MERINGUE</td>
+                  <td class="text-end small fw-semibold">110.000 ₫</td>
+                  <td class="text-end small"><span class="fw-semibold text-danger">4</span></td>
+                  <td><span class="badge bg-success-subtle text-success">Đang bán</span></td>
+                  <td class="small text-secondary">13/12/2026</td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="product-detail.html" class="btn btn-sm btn-light border" title="Sửa" aria-label="Sửa Meringue"><i class="bi bi-pencil"></i></a>
+                      <a href="../../pages/san-pham/san-pham-cookies.html" target="_blank" rel="noopener" class="btn btn-sm btn-light border" title="Xem trên web" aria-label="Xem Meringue"><i class="bi bi-box-arrow-up-right"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#deleteModal" title="Xóa" aria-label="Xóa Meringue"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3 text-secondary small">13</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <img src="../../assets/img/san-pham/cookies/french-crusty-cookies.png" alt="French Crusty Cookies" width="48" height="48" class="rounded border object-fit-cover">
+                      <div>
+                        <span class="d-block fw-semibold small">French Crusty Cookies</span>
+                        <span class="d-block text-secondary small">french-crusty-cookies</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="small text-secondary">FRENCH CRUSTY COOK</td>
+                  <td class="text-end small fw-semibold">120.000 ₫</td>
+                  <td class="text-end small">11</td>
+                  <td><span class="badge bg-success-subtle text-success">Đang bán</span></td>
+                  <td class="small text-secondary">14/12/2026</td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="product-detail.html" class="btn btn-sm btn-light border" title="Sửa" aria-label="Sửa French Crusty Cookies"><i class="bi bi-pencil"></i></a>
+                      <a href="../../pages/san-pham/san-pham-cookies.html" target="_blank" rel="noopener" class="btn btn-sm btn-light border" title="Xem trên web" aria-label="Xem French Crusty Cookies"><i class="bi bi-box-arrow-up-right"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#deleteModal" title="Xóa" aria-label="Xóa French Crusty Cookies"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3 text-secondary small">14</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <img src="../../assets/img/san-pham/cookies/cookies-nhat.png" alt="Cookies Nhật" width="48" height="48" class="rounded border object-fit-cover">
+                      <div>
+                        <span class="d-block fw-semibold small">Cookies Nhật</span>
+                        <span class="d-block text-secondary small">cookies-nhat</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="small text-secondary">COOKIES NHAT</td>
+                  <td class="text-end small fw-semibold">130.000 ₫</td>
+                  <td class="text-end small">18</td>
+                  <td><span class="badge bg-success-subtle text-success">Đang bán</span></td>
+                  <td class="small text-secondary">15/12/2026</td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="product-detail.html" class="btn btn-sm btn-light border" title="Sửa" aria-label="Sửa Cookies Nhật"><i class="bi bi-pencil"></i></a>
+                      <a href="../../pages/san-pham/san-pham-cookies.html" target="_blank" rel="noopener" class="btn btn-sm btn-light border" title="Xem trên web" aria-label="Xem Cookies Nhật"><i class="bi bi-box-arrow-up-right"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#deleteModal" title="Xóa" aria-label="Xóa Cookies Nhật"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3 text-secondary small">15</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <img src="../../assets/img/san-pham/cookies/almond-ngoi.png" alt="Almond ngói" width="48" height="48" class="rounded border object-fit-cover">
+                      <div>
+                        <span class="d-block fw-semibold small">Almond ngói</span>
+                        <span class="d-block text-secondary small">almond-ngoi</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="small text-secondary">ALMOND NGOI</td>
+                  <td class="text-end small fw-semibold">90.000 ₫</td>
+                  <td class="text-end small">25</td>
+                  <td><span class="badge bg-success-subtle text-success">Đang bán</span></td>
+                  <td class="small text-secondary">16/12/2026</td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="product-detail.html" class="btn btn-sm btn-light border" title="Sửa" aria-label="Sửa Almond ngói"><i class="bi bi-pencil"></i></a>
+                      <a href="../../pages/san-pham/san-pham-cookies.html" target="_blank" rel="noopener" class="btn btn-sm btn-light border" title="Xem trên web" aria-label="Xem Almond ngói"><i class="bi bi-box-arrow-up-right"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#deleteModal" title="Xóa" aria-label="Xóa Almond ngói"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3 text-secondary small">16</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <img src="../../assets/img/san-pham/cookies/cookies-tra-xanh.png" alt="Cookies Trà Xanh" width="48" height="48" class="rounded border object-fit-cover">
+                      <div>
+                        <span class="d-block fw-semibold small">Cookies Trà Xanh</span>
+                        <span class="d-block text-secondary small">cookies-tra-xanh</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="small text-secondary">COOKIES TRA XANH</td>
+                  <td class="text-end small fw-semibold">100.000 ₫</td>
+                  <td class="text-end small">32</td>
+                  <td><span class="badge bg-success-subtle text-success">Đang bán</span></td>
+                  <td class="small text-secondary">17/12/2026</td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="product-detail.html" class="btn btn-sm btn-light border" title="Sửa" aria-label="Sửa Cookies Trà Xanh"><i class="bi bi-pencil"></i></a>
+                      <a href="../../pages/san-pham/san-pham-cookies.html" target="_blank" rel="noopener" class="btn btn-sm btn-light border" title="Xem trên web" aria-label="Xem Cookies Trà Xanh"><i class="bi bi-box-arrow-up-right"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#deleteModal" title="Xóa" aria-label="Xóa Cookies Trà Xanh"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3 text-secondary small">17</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <img src="../../assets/img/san-pham/cookies/champagne.png" alt="Champagne" width="48" height="48" class="rounded border object-fit-cover">
+                      <div>
+                        <span class="d-block fw-semibold small">Champagne</span>
+                        <span class="d-block text-secondary small">champagne</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="small text-secondary">CHAMPAGNE</td>
+                  <td class="text-end small fw-semibold">110.000 ₫</td>
+                  <td class="text-end small">39</td>
+                  <td><span class="badge bg-success-subtle text-success">Đang bán</span></td>
+                  <td class="small text-secondary">18/12/2026</td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="product-detail.html" class="btn btn-sm btn-light border" title="Sửa" aria-label="Sửa Champagne"><i class="bi bi-pencil"></i></a>
+                      <a href="../../pages/san-pham/san-pham-cookies.html" target="_blank" rel="noopener" class="btn btn-sm btn-light border" title="Xem trên web" aria-label="Xem Champagne"><i class="bi bi-box-arrow-up-right"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#deleteModal" title="Xóa" aria-label="Xóa Champagne"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3 text-secondary small">18</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <img src="../../assets/img/san-pham/cookies/luoi-meo.png" alt="Lưỡi mèo" width="48" height="48" class="rounded border object-fit-cover">
+                      <div>
+                        <span class="d-block fw-semibold small">Lưỡi mèo</span>
+                        <span class="d-block text-secondary small">luoi-meo</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="small text-secondary">LUOI MEO</td>
+                  <td class="text-end small fw-semibold">120.000 ₫</td>
+                  <td class="text-end small">6</td>
+                  <td><span class="badge bg-secondary-subtle text-secondary">Tạm ẩn</span></td>
+                  <td class="small text-secondary">19/12/2026</td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="product-detail.html" class="btn btn-sm btn-light border" title="Sửa" aria-label="Sửa Lưỡi mèo"><i class="bi bi-pencil"></i></a>
+                      <a href="../../pages/san-pham/san-pham-cookies.html" target="_blank" rel="noopener" class="btn btn-sm btn-light border" title="Xem trên web" aria-label="Xem Lưỡi mèo"><i class="bi bi-box-arrow-up-right"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#deleteModal" title="Xóa" aria-label="Xóa Lưỡi mèo"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3 text-secondary small">19</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <img src="../../assets/img/san-pham/cookies/luoi-meo-nhat.png" alt="Lưỡi mèo Nhật" width="48" height="48" class="rounded border object-fit-cover">
+                      <div>
+                        <span class="d-block fw-semibold small">Lưỡi mèo Nhật</span>
+                        <span class="d-block text-secondary small">luoi-meo-nhat</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="small text-secondary">LUOI MEO NHAT</td>
+                  <td class="text-end small fw-semibold">130.000 ₫</td>
+                  <td class="text-end small">13</td>
+                  <td><span class="badge bg-success-subtle text-success">Đang bán</span></td>
+                  <td class="small text-secondary">20/12/2026</td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="product-detail.html" class="btn btn-sm btn-light border" title="Sửa" aria-label="Sửa Lưỡi mèo Nhật"><i class="bi bi-pencil"></i></a>
+                      <a href="../../pages/san-pham/san-pham-cookies.html" target="_blank" rel="noopener" class="btn btn-sm btn-light border" title="Xem trên web" aria-label="Xem Lưỡi mèo Nhật"><i class="bi bi-box-arrow-up-right"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#deleteModal" title="Xóa" aria-label="Xóa Lưỡi mèo Nhật"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="card-footer bg-white d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <span class="small text-secondary">Hiển thị 1–19 trên 19 sản phẩm</span>
+            <nav aria-label="Phân trang">
+              <ul class="pagination pagination-sm mb-0">
+                <li class="page-item disabled"><span class="page-link"><i class="bi bi-chevron-left"></i></span></li>
+                <li class="page-item active" aria-current="page"><span class="page-link" style="background-color: #C5001D; border-color: #C5001D;">1</span></li>
+                <li class="page-item disabled"><span class="page-link"><i class="bi bi-chevron-right"></i></span></li>
+              </ul>
+            </nav>
+          </div>
+        </div>
+      </main>
+
+      <footer class="mt-auto px-3 px-lg-4 py-3 border-top bg-white small text-secondary d-flex flex-wrap justify-content-between gap-2">
+        <span>© 2026 Một Miếng Bakery — Trang quản trị</span>
+        <span>Phiên bản demo • Dữ liệu hiển thị là dữ liệu mẫu</span>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Modal xác nhận xóa -->
+  <div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow">
+        <div class="modal-header border-0">
+          <h2 class="modal-title h5 fw-bold" id="deleteModalLabel" style="color: #240B12;">Xóa sản phẩm</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+        </div>
+        <div class="modal-body">
+          <p class="mb-0">Sếp có chắc muốn xóa sản phẩm này không? Thao tác này chỉ là giao diện mẫu, chưa kết nối cơ sở dữ liệu.</p>
+        </div>
+        <div class="modal-footer border-0">
+          <button type="button" class="btn btn-light border" data-bs-dismiss="modal">Hủy</button>
+          <button type="button" class="btn text-white" style="background-color: #C5001D;" data-bs-dismiss="modal">Xóa</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.min.js" integrity="sha384-89aa4glufciPv46aKltztWQEmk+Tu9W2RhzXr6VcnUUEub7F8+06RcL2RYLCOHUq" crossorigin="anonymous"></script>
+  <script src="../assets/js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Khách hàng Nguyễn Thị Lan — Quản trị Một Miếng</title>
+  <link rel="icon" type="image/png" href="../../assets/img/logo/MotMieng-64.png">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/hover.css">
+  <link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+<body class="bg-light">
+
+  <div class="d-lg-flex">
+    <div class="d-none d-lg-block" id="adminSidebar"></div>
+    <div class="offcanvas offcanvas-start text-bg-dark" tabindex="-1" id="adminSidebarOffcanvas" aria-label="Menu quản trị" style="width: 280px;">
+      <div class="offcanvas-body p-0" id="adminMobileSidebar"></div>
+    </div>
+
+    <div class="flex-grow-1 d-flex flex-column min-vh-100" style="min-width: 0;">
+      <div id="adminTopbar"></div>
+      <main class="p-3 p-lg-4">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb mb-2 small">
+            <li class="breadcrumb-item"><a href="../index.html" class="text-decoration-none text-secondary">Quản trị</a></li>
+            <li class="breadcrumb-item"><a href="customers.html" class="text-decoration-none text-secondary">Customers</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Nguyễn Thị Lan</li>
+          </ol>
+        </nav>
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-4">
+          <div>
+            <h1 class="h3 fw-bold mb-1" style="font-family: Georgia, serif; color: #240B12;">Nguyễn Thị Lan</h1>
+            <p class="text-secondary mb-0">Khách thân thiết • 12 đơn hàng • Tham gia từ 03/2026</p>
+          </div>
+          <div class="d-flex flex-wrap gap-2"><a href="customers.html" class="btn btn-light border"><i class="bi bi-arrow-left me-1"></i> Danh sách khách</a><button class="btn btn-light border" type="button"><i class="bi bi-envelope me-1"></i> Gửi email</button><button class="btn text-white" type="button" style="background-color: #C5001D;"><i class="bi bi-pencil me-1"></i> Sửa thông tin</button></div>
+        </div>
+        <div class="row g-3">
+          <div class="col-lg-4">
+            <div class="card border-0 shadow-sm mb-3">
+              <div class="card-body text-center">
+                <span class="rounded-circle bg-danger-subtle text-danger d-inline-flex align-items-center justify-content-center fw-bold fs-4 mb-3" style="width: 88px; height: 88px;">L</span>
+                <h2 class="h5 fw-bold mb-1" style="color: #240B12;">Nguyễn Thị Lan</h2>
+                <p class="small text-secondary mb-3">Thành viên từ 12/03/2026</p>
+                <span class="badge bg-danger-subtle text-danger mb-3">Khách thân thiết</span>
+                <ul class="list-unstyled text-start small mb-0">
+                  <li class="mb-2"><i class="bi bi-envelope me-2 text-secondary"></i>lan.nguyen@example.com</li>
+                  <li class="mb-2"><i class="bi bi-telephone me-2 text-secondary"></i>0912 345 678</li>
+                  <li class="mb-2"><i class="bi bi-geo-alt me-2 text-secondary"></i>12 Nguyễn Trung Trực, Rạch Giá, An Giang</li>
+                  <li class="mb-2"><i class="bi bi-calendar3 me-2 text-secondary"></i>Sinh nhật: 14/08/1996</li>
+                  <li><i class="bi bi-chat-left-text me-2 text-secondary"></i>Thích bánh ít ngọt, ghi chú trên bánh</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="card border-0 shadow-sm">
+              <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                  <h2 class="h6 fw-bold mb-0" style="color: #240B12;">Thống kê</h2>
+                </div>
+                <div class="row g-2 text-center">
+                  <div class="col-6"><div class="border rounded p-2"><p class="small text-secondary mb-1">Tổng chi</p><p class="fw-bold mb-0">8.620.000 ₫</p></div></div>
+                  <div class="col-6"><div class="border rounded p-2"><p class="small text-secondary mb-1">Đơn</p><p class="fw-bold mb-0">12</p></div></div>
+                  <div class="col-6"><div class="border rounded p-2"><p class="small text-secondary mb-1">Đơn TB</p><p class="fw-bold mb-0">718.000 ₫</p></div></div>
+                  <div class="col-6"><div class="border rounded p-2"><p class="small text-secondary mb-1">Lần cuối</p><p class="fw-bold mb-0">28/12/2026</p></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-8">
+            <div class="card border-0 shadow-sm mb-3">
+              <div class="card-header bg-white border-0 pt-3 pb-2"><h2 class="h6 fw-bold mb-0" style="color: #240B12;">Đơn hàng gần đây</h2></div>
+              <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                  <thead class="table-light">
+                    <tr class="small text-secondary">
+                      <th scope="col" class="ps-3">Mã đơn</th>
+                      <th scope="col">Ngày</th>
+                      <th scope="col" class="text-end">Tổng tiền</th>
+                      <th scope="col">Trạng thái</th>
+                      <th scope="col" class="text-end pe-3">Hành động</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                <tr>
+                  <td class="ps-3 small"><a href="order-detail.html" class="fw-semibold text-decoration-none" style="color: #C5001D;">#MM-1042</a></td>
+                  <td class="small text-secondary">28/12/2026</td>
+                  <td class="text-end small fw-semibold">2.480.000 ₫</td>
+                  <td><span class="badge bg-warning-subtle text-warning">Chờ xác nhận</span></td>
+                  <td class="text-end pe-3"><a href="order-detail.html" class="btn btn-sm btn-light border" title="Xem đơn"><i class="bi bi-eye"></i></a></td>
+                </tr>
+                <tr>
+                  <td class="ps-3 small"><a href="order-detail.html" class="fw-semibold text-decoration-none" style="color: #C5001D;">#MM-1028</a></td>
+                  <td class="small text-secondary">19/12/2026</td>
+                  <td class="text-end small fw-semibold">640.000 ₫</td>
+                  <td><span class="badge bg-success-subtle text-success">Hoàn tất</span></td>
+                  <td class="text-end pe-3"><a href="order-detail.html" class="btn btn-sm btn-light border" title="Xem đơn"><i class="bi bi-eye"></i></a></td>
+                </tr>
+                <tr>
+                  <td class="ps-3 small"><a href="order-detail.html" class="fw-semibold text-decoration-none" style="color: #C5001D;">#MM-1019</a></td>
+                  <td class="small text-secondary">11/12/2026</td>
+                  <td class="text-end small fw-semibold">1.120.000 ₫</td>
+                  <td><span class="badge bg-success-subtle text-success">Hoàn tất</span></td>
+                  <td class="text-end pe-3"><a href="order-detail.html" class="btn btn-sm btn-light border" title="Xem đơn"><i class="bi bi-eye"></i></a></td>
+                </tr>
+                <tr>
+                  <td class="ps-3 small"><a href="order-detail.html" class="fw-semibold text-decoration-none" style="color: #C5001D;">#MM-1007</a></td>
+                  <td class="small text-secondary">02/12/2026</td>
+                  <td class="text-end small fw-semibold">980.000 ₫</td>
+                  <td><span class="badge bg-danger-subtle text-danger">Đã hủy</span></td>
+                  <td class="text-end pe-3"><a href="order-detail.html" class="btn btn-sm btn-light border" title="Xem đơn"><i class="bi bi-eye"></i></a></td>
+                </tr>
+                <tr>
+                  <td class="ps-3 small"><a href="order-detail.html" class="fw-semibold text-decoration-none" style="color: #C5001D;">#MM-0998</a></td>
+                  <td class="small text-secondary">24/11/2026</td>
+                  <td class="text-end small fw-semibold">320.000 ₫</td>
+                  <td><span class="badge bg-success-subtle text-success">Hoàn tất</span></td>
+                  <td class="text-end pe-3"><a href="order-detail.html" class="btn btn-sm btn-light border" title="Xem đơn"><i class="bi bi-eye"></i></a></td>
+                </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="card-footer bg-white"><a href="orders.html" class="small text-decoration-none" style="color: #C5001D;">Xem tất cả đơn của khách <i class="bi bi-arrow-right"></i></a></div>
+            </div>
+
+            <div class="card border-0 shadow-sm mb-3">
+              <div class="card-header bg-white border-0 pt-3 pb-2"><h2 class="h6 fw-bold mb-0" style="color: #240B12;">Ghi chú nội bộ</h2></div>
+              <div class="card-body">
+                <div class="border rounded p-3 mb-2 small">
+                  <p class="mb-1 fw-semibold">Lê Thanh Bình <span class="text-secondary fw-normal">• 20/12/2026</span></p>
+                  <p class="mb-0 text-secondary">Khách hay đặt bánh kem cho sinh nhật con gái, nhắc ghi chữ lên bánh.</p>
+                </div>
+                <label class="form-label small fw-semibold" for="custNote">Thêm ghi chú</label>
+                <textarea class="form-control mb-2" id="custNote" rows="2" placeholder="Ghi chú về khách hàng…"></textarea>
+                <button type="button" class="btn btn-sm text-white" style="background-color: #C5001D;">Lưu ghi chú</button>
+              </div>
+            </div>
+
+            <div class="card border-0 shadow-sm">
+              <div class="card-header bg-white border-0 pt-3 pb-2"><h2 class="h6 fw-bold mb-0" style="color: #240B12;">Hoạt động gần đây</h2></div>
+              <div class="card-body">
+                <ul class="list-unstyled mb-0 small">
+                  <li class="d-flex justify-content-between py-2 border-bottom"><span><i class="bi bi-bag me-2 text-secondary"></i>Đặt đơn #MM-1042</span><span class="text-secondary">28/12/2026</span></li>
+                  <li class="d-flex justify-content-between py-2 border-bottom"><span><i class="bi bi-star me-2 text-secondary"></i>Đánh giá 5 sao cho Bánh kem dâu tây</span><span class="text-secondary">19/12/2026</span></li>
+                  <li class="d-flex justify-content-between py-2"><span><i class="bi bi-person me-2 text-secondary"></i>Cập nhật địa chỉ giao hàng</span><span class="text-secondary">15/11/2026</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <footer class="mt-auto px-3 px-lg-4 py-3 border-top bg-white small text-secondary d-flex flex-wrap justify-content-between gap-2">
+        <span>© 2026 Một Miếng Bakery — Trang quản trị</span>
+        <span>Phiên bản demo • Dữ liệu hiển thị là dữ liệu mẫu</span>
+      </footer>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.min.js" integrity="sha384-89aa4glufciPv46aKltztWQEmk+Tu9W2RhzXr6VcnUUEub7F8+06RcL2RYLCOHUq" crossorigin="anonymous"></script>
+  <script src="../assets/js/admin.js"></script>
+</body>
+</html>

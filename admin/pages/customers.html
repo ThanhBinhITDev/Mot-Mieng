@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Customers — Quản trị Một Miếng</title>
+  <link rel="icon" type="image/png" href="../../assets/img/logo/MotMieng-64.png">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/hover.css">
+  <link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+<body class="bg-light">
+
+  <div class="d-lg-flex">
+    <div class="d-none d-lg-block" id="adminSidebar"></div>
+    <div class="offcanvas offcanvas-start text-bg-dark" tabindex="-1" id="adminSidebarOffcanvas" aria-label="Menu quản trị" style="width: 280px;">
+      <div class="offcanvas-body p-0" id="adminMobileSidebar"></div>
+    </div>
+
+    <div class="flex-grow-1 d-flex flex-column min-vh-100" style="min-width: 0;">
+      <div id="adminTopbar"></div>
+      <main class="p-3 p-lg-4">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb mb-2 small">
+            <li class="breadcrumb-item"><a href="../index.html" class="text-decoration-none text-secondary">Quản trị</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Customers</li>
+          </ol>
+        </nav>
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-4">
+          <div>
+            <h1 class="h3 fw-bold mb-1" style="font-family: Georgia, serif; color: #240B12;">Customers</h1>
+            <p class="text-secondary mb-0">1.284 khách hàng đã đăng ký tài khoản trên website.</p>
+          </div>
+          <div class="d-flex flex-wrap gap-2"><button class="btn btn-light border" type="button"><i class="bi bi-download me-1"></i> Xuất danh sách</button><button class="btn text-white" type="button"><i class="bi bi-plus-lg me-1"></i> Thêm khách hàng</button></div>
+        </div>
+        <div class="row g-3 mb-4">
+          <div class="col-6 col-lg-3">
+            <div class="card border-0 shadow-sm h-100"><div class="card-body">
+              <p class="text-secondary small mb-1">Tổng khách hàng</p>
+              <h2 class="h4 fw-bold mb-0 " style="color: #240B12 !important;">1.284</h2>
+            </div></div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="card border-0 shadow-sm h-100"><div class="card-body">
+              <p class="text-secondary small mb-1">Khách mới tháng này</p>
+              <h2 class="h4 fw-bold mb-0 text-success" style="color: #240B12 !important;">86</h2>
+            </div></div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="card border-0 shadow-sm h-100"><div class="card-body">
+              <p class="text-secondary small mb-1">Khách thân thiết</p>
+              <h2 class="h4 fw-bold mb-0 text-danger" style="color: #240B12 !important;">124</h2>
+            </div></div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="card border-0 shadow-sm h-100"><div class="card-body">
+              <p class="text-secondary small mb-1">Giá trị TB mỗi khách</p>
+              <h2 class="h4 fw-bold mb-0 " style="color:#240B12">1.180.000 ₫</h2>
+            </div></div>
+          </div>
+        </div>
+
+        <div class="card border-0 shadow-sm">
+          <div class="card-header bg-white border-0 d-flex flex-wrap justify-content-between align-items-center gap-2 pt-3 pb-2">
+            <h2 class="h6 fw-bold mb-0" style="color: #240B12;">Danh sách khách hàng</h2>
+            <div class="row g-2 col-12 col-lg-auto">
+              <div class="col-12 col-sm-6 col-lg-4"><div class="input-group input-group-sm">
+                <span class="input-group-text bg-white"><i class="bi bi-search text-secondary"></i></span>
+                <input type="search" class="form-control" placeholder="Tên, email, số điện thoại…" aria-label="Tìm khách hàng">
+              </div></div>
+              <div class="col-12 col-sm-6 col-lg-auto"><select class="form-select form-select-sm" aria-label="Lọc hạng">
+                <option selected>Tất cả hạng</option>
+                <option>Thân thiết</option>
+                <option>Thành viên</option>
+                <option>Mới</option>
+              </select></div>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+              <thead class="table-light">
+                <tr class="small text-secondary">
+                  <th scope="col" class="ps-3" style="width: 44px;">#</th>
+                  <th scope="col">Khách hàng</th>
+                  <th scope="col">Điện thoại</th>
+                  <th scope="col">Khu vực</th>
+                  <th scope="col" class="text-end">Đơn</th>
+                  <th scope="col" class="text-end">Đã chi</th>
+                  <th scope="col">Hạng</th>
+                  <th scope="col" class="text-end pe-3">Hành động</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="ps-3 small text-secondary">1</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <span class="rounded-circle bg-danger-subtle text-danger d-inline-flex align-items-center justify-content-center fw-bold small" style="width: 40px; height: 40px;">L</span>
+                      <div>
+                        <a href="customer-detail.html" class="d-block fw-semibold small text-decoration-none" style="color: #240B12;">Nguyễn Thị Lan</a>
+                        <span class="d-block text-secondary small">lan.nguyen@example.com</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="small text-secondary">0912 345 678</td>
+                  <td class="small text-secondary">Rạch Giá, An Giang</td>
+                  <td class="text-end small">12</td>
+                  <td class="text-end small fw-semibold">2.480.000 ₫</td>
+                  <td><span class="badge bg-success-subtle text-success">Thành viên</span></td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="customer-detail.html" class="btn btn-sm btn-light border" title="Xem hồ sơ" aria-label="Xem Nguyễn Thị Lan"><i class="bi bi-eye"></i></a>
+                      <a href="order-detail.html" class="btn btn-sm btn-light border" title="Đơn gần nhất" aria-label="Đơn của Nguyễn Thị Lan"><i class="bi bi-receipt"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" title="Khóa" aria-label="Khóa Nguyễn Thị Lan"><i class="bi bi-slash-circle"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3 small text-secondary">2</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <span class="rounded-circle bg-danger-subtle text-danger d-inline-flex align-items-center justify-content-center fw-bold small" style="width: 40px; height: 40px;">M</span>
+                      <div>
+                        <a href="customer-detail.html" class="d-block fw-semibold small text-decoration-none" style="color: #240B12;">Trần Văn Minh</a>
+                        <span class="d-block text-secondary small">minh.tran@example.com</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="small text-secondary">0938 112 233</td>
+                  <td class="small text-secondary">Rạch Giá, An Giang</td>
+                  <td class="text-end small">5</td>
+                  <td class="text-end small fw-semibold">1.120.000 ₫</td>
+                  <td><span class="badge bg-danger-subtle text-danger">Thân thiết</span></td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="customer-detail.html" class="btn btn-sm btn-light border" title="Xem hồ sơ" aria-label="Xem Trần Văn Minh"><i class="bi bi-eye"></i></a>
+                      <a href="order-detail.html" class="btn btn-sm btn-light border" title="Đơn gần nhất" aria-label="Đơn của Trần Văn Minh"><i class="bi bi-receipt"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" title="Khóa" aria-label="Khóa Trần Văn Minh"><i class="bi bi-slash-circle"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3 small text-secondary">3</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <span class="rounded-circle bg-danger-subtle text-danger d-inline-flex align-items-center justify-content-center fw-bold small" style="width: 40px; height: 40px;">H</span>
+                      <div>
+                        <a href="customer-detail.html" class="d-block fw-semibold small text-decoration-none" style="color: #240B12;">Lê Thu Hà</a>
+                        <span class="d-block text-secondary small">ha.le@example.com</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="small text-secondary">0901 445 566</td>
+                  <td class="small text-secondary">Long Xuyên, An Giang</td>
+                  <td class="text-end small">18</td>
+                  <td class="text-end small fw-semibold">4.960.000 ₫</td>
+                  <td><span class="badge bg-danger-subtle text-danger">Thân thiết</span></td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="customer-detail.html" class="btn btn-sm btn-light border" title="Xem hồ sơ" aria-label="Xem Lê Thu Hà"><i class="bi bi-eye"></i></a>
+                      <a href="order-detail.html" class="btn btn-sm btn-light border" title="Đơn gần nhất" aria-label="Đơn của Lê Thu Hà"><i class="bi bi-receipt"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" title="Khóa" aria-label="Khóa Lê Thu Hà"><i class="bi bi-slash-circle"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3 small text-secondary">4</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <span class="rounded-circle bg-danger-subtle text-danger d-inline-flex align-items-center justify-content-center fw-bold small" style="width: 40px; height: 40px;">B</span>
+                      <div>
+                        <a href="customer-detail.html" class="d-block fw-semibold small text-decoration-none" style="color: #240B12;">Phạm Quốc Bảo</a>
+                        <span class="d-block text-secondary small">bao.pham@example.com</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="small text-secondary">0977 889 900</td>
+                  <td class="small text-secondary">Rạch Giá, An Giang</td>
+                  <td class="text-end small">3</td>
+                  <td class="text-end small fw-semibold">560.000 ₫</td>
+                  <td><span class="badge bg-secondary-subtle text-secondary">Mới</span></td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="customer-detail.html" class="btn btn-sm btn-light border" title="Xem hồ sơ" aria-label="Xem Phạm Quốc Bảo"><i class="bi bi-eye"></i></a>
+                      <a href="order-detail.html" class="btn btn-sm btn-light border" title="Đơn gần nhất" aria-label="Đơn của Phạm Quốc Bảo"><i class="bi bi-receipt"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" title="Khóa" aria-label="Khóa Phạm Quốc Bảo"><i class="bi bi-slash-circle"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3 small text-secondary">5</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <span class="rounded-circle bg-danger-subtle text-danger d-inline-flex align-items-center justify-content-center fw-bold small" style="width: 40px; height: 40px;">M</span>
+                      <div>
+                        <a href="customer-detail.html" class="d-block fw-semibold small text-decoration-none" style="color: #240B12;">Hoàng Thị Mai</a>
+                        <span class="d-block text-secondary small">mai.hoang@example.com</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="small text-secondary">0963 223 344</td>
+                  <td class="small text-secondary">Hà Tiên, Kiên Giang</td>
+                  <td class="text-end small">8</td>
+                  <td class="text-end small fw-semibold">3.200.000 ₫</td>
+                  <td><span class="badge bg-success-subtle text-success">Thành viên</span></td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="customer-detail.html" class="btn btn-sm btn-light border" title="Xem hồ sơ" aria-label="Xem Hoàng Thị Mai"><i class="bi bi-eye"></i></a>
+                      <a href="order-detail.html" class="btn btn-sm btn-light border" title="Đơn gần nhất" aria-label="Đơn của Hoàng Thị Mai"><i class="bi bi-receipt"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" title="Khóa" aria-label="Khóa Hoàng Thị Mai"><i class="bi bi-slash-circle"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3 small text-secondary">6</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <span class="rounded-circle bg-danger-subtle text-danger d-inline-flex align-items-center justify-content-center fw-bold small" style="width: 40px; height: 40px;">Đ</span>
+                      <div>
+                        <a href="customer-detail.html" class="d-block fw-semibold small text-decoration-none" style="color: #240B12;">Võ Thành Đạt</a>
+                        <span class="d-block text-secondary small">dat.vo@example.com</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="small text-secondary">0944 556 677</td>
+                  <td class="small text-secondary">Rạch Giá, An Giang</td>
+                  <td class="text-end small">2</td>
+                  <td class="text-end small fw-semibold">785.000 ₫</td>
+                  <td><span class="badge bg-secondary-subtle text-secondary">Mới</span></td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="customer-detail.html" class="btn btn-sm btn-light border" title="Xem hồ sơ" aria-label="Xem Võ Thành Đạt"><i class="bi bi-eye"></i></a>
+                      <a href="order-detail.html" class="btn btn-sm btn-light border" title="Đơn gần nhất" aria-label="Đơn của Võ Thành Đạt"><i class="bi bi-receipt"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" title="Khóa" aria-label="Khóa Võ Thành Đạt"><i class="bi bi-slash-circle"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3 small text-secondary">7</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <span class="rounded-circle bg-danger-subtle text-danger d-inline-flex align-items-center justify-content-center fw-bold small" style="width: 40px; height: 40px;">N</span>
+                      <div>
+                        <a href="customer-detail.html" class="d-block fw-semibold small text-decoration-none" style="color: #240B12;">Đặng Kim Ngân</a>
+                        <span class="d-block text-secondary small">ngan.dang@example.com</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="small text-secondary">0928 334 455</td>
+                  <td class="small text-secondary">Long Xuyên, An Giang</td>
+                  <td class="text-end small">9</td>
+                  <td class="text-end small fw-semibold">1.850.000 ₫</td>
+                  <td><span class="badge bg-success-subtle text-success">Thành viên</span></td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="customer-detail.html" class="btn btn-sm btn-light border" title="Xem hồ sơ" aria-label="Xem Đặng Kim Ngân"><i class="bi bi-eye"></i></a>
+                      <a href="order-detail.html" class="btn btn-sm btn-light border" title="Đơn gần nhất" aria-label="Đơn của Đặng Kim Ngân"><i class="bi bi-receipt"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" title="Khóa" aria-label="Khóa Đặng Kim Ngân"><i class="bi bi-slash-circle"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3 small text-secondary">8</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <span class="rounded-circle bg-danger-subtle text-danger d-inline-flex align-items-center justify-content-center fw-bold small" style="width: 40px; height: 40px;">Á</span>
+                      <div>
+                        <a href="customer-detail.html" class="d-block fw-semibold small text-decoration-none" style="color: #240B12;">Bùi Ngọc Ánh</a>
+                        <span class="d-block text-secondary small">anh.bui@example.com</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="small text-secondary">0987 776 655</td>
+                  <td class="small text-secondary">Rạch Giá, An Giang</td>
+                  <td class="text-end small">4</td>
+                  <td class="text-end small fw-semibold">450.000 ₫</td>
+                  <td><span class="badge bg-secondary-subtle text-secondary">Mới</span></td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="customer-detail.html" class="btn btn-sm btn-light border" title="Xem hồ sơ" aria-label="Xem Bùi Ngọc Ánh"><i class="bi bi-eye"></i></a>
+                      <a href="order-detail.html" class="btn btn-sm btn-light border" title="Đơn gần nhất" aria-label="Đơn của Bùi Ngọc Ánh"><i class="bi bi-receipt"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" title="Khóa" aria-label="Khóa Bùi Ngọc Ánh"><i class="bi bi-slash-circle"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3 small text-secondary">9</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <span class="rounded-circle bg-danger-subtle text-danger d-inline-flex align-items-center justify-content-center fw-bold small" style="width: 40px; height: 40px;">Y</span>
+                      <div>
+                        <a href="customer-detail.html" class="d-block fw-semibold small text-decoration-none" style="color: #240B12;">Nguyễn Hải Yến</a>
+                        <span class="d-block text-secondary small">yen.nguyen@example.com</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="small text-secondary">0932 101 202</td>
+                  <td class="small text-secondary">Châu Đốc, An Giang</td>
+                  <td class="text-end small">14</td>
+                  <td class="text-end small fw-semibold">5.300.000 ₫</td>
+                  <td><span class="badge bg-danger-subtle text-danger">Thân thiết</span></td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="customer-detail.html" class="btn btn-sm btn-light border" title="Xem hồ sơ" aria-label="Xem Nguyễn Hải Yến"><i class="bi bi-eye"></i></a>
+                      <a href="order-detail.html" class="btn btn-sm btn-light border" title="Đơn gần nhất" aria-label="Đơn của Nguyễn Hải Yến"><i class="bi bi-receipt"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" title="Khóa" aria-label="Khóa Nguyễn Hải Yến"><i class="bi bi-slash-circle"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3 small text-secondary">10</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <span class="rounded-circle bg-danger-subtle text-danger d-inline-flex align-items-center justify-content-center fw-bold small" style="width: 40px; height: 40px;">A</span>
+                      <div>
+                        <a href="customer-detail.html" class="d-block fw-semibold small text-decoration-none" style="color: #240B12;">Trần Đức Anh</a>
+                        <span class="d-block text-secondary small">anh.tran@example.com</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="small text-secondary">0909 808 707</td>
+                  <td class="small text-secondary">Rạch Giá, An Giang</td>
+                  <td class="text-end small">6</td>
+                  <td class="text-end small fw-semibold">1.240.000 ₫</td>
+                  <td><span class="badge bg-success-subtle text-success">Thành viên</span></td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="customer-detail.html" class="btn btn-sm btn-light border" title="Xem hồ sơ" aria-label="Xem Trần Đức Anh"><i class="bi bi-eye"></i></a>
+                      <a href="order-detail.html" class="btn btn-sm btn-light border" title="Đơn gần nhất" aria-label="Đơn của Trần Đức Anh"><i class="bi bi-receipt"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" title="Khóa" aria-label="Khóa Trần Đức Anh"><i class="bi bi-slash-circle"></i></button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="card-footer bg-white d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <span class="small text-secondary">Hiển thị 1–10 trên 1.284 khách hàng</span>
+            <nav aria-label="Phân trang">
+              <ul class="pagination pagination-sm mb-0">
+                <li class="page-item disabled"><span class="page-link"><i class="bi bi-chevron-left"></i></span></li>
+                <li class="page-item active" aria-current="page"><span class="page-link" style="background-color: #C5001D; border-color: #C5001D;">1</span></li>
+                <li class="page-item"><a class="page-link" href="#" style="color: #C5001D;">2</a></li>
+                <li class="page-item"><a class="page-link" href="#" style="color: #C5001D;">3</a></li>
+                <li class="page-item"><a class="page-link" href="#" style="color: #C5001D;"><i class="bi bi-chevron-right"></i></a></li>
+              </ul>
+            </nav>
+          </div>
+        </div>
+      </main>
+
+      <footer class="mt-auto px-3 px-lg-4 py-3 border-top bg-white small text-secondary d-flex flex-wrap justify-content-between gap-2">
+        <span>© 2026 Một Miếng Bakery — Trang quản trị</span>
+        <span>Phiên bản demo • Dữ liệu hiển thị là dữ liệu mẫu</span>
+      </footer>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.min.js" integrity="sha384-89aa4glufciPv46aKltztWQEmk+Tu9W2RhzXr6VcnUUEub7F8+06RcL2RYLCOHUq" crossorigin="anonymous"></script>
+  <script src="../assets/js/admin.js"></script>
+</body>
+</html>

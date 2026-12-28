@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Banners — Quản trị Một Miếng</title>
+  <link rel="icon" type="image/png" href="../../assets/img/logo/MotMieng-64.png">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/hover.css">
+  <link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+<body class="bg-light">
+
+  <div class="d-lg-flex">
+    <div class="d-none d-lg-block" id="adminSidebar"></div>
+    <div class="offcanvas offcanvas-start text-bg-dark" tabindex="-1" id="adminSidebarOffcanvas" aria-label="Menu quản trị" style="width: 280px;">
+      <div class="offcanvas-body p-0" id="adminMobileSidebar"></div>
+    </div>
+
+    <div class="flex-grow-1 d-flex flex-column min-vh-100" style="min-width: 0;">
+      <div id="adminTopbar"></div>
+      <main class="p-3 p-lg-4">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb mb-2 small">
+            <li class="breadcrumb-item"><a href="../index.html" class="text-decoration-none text-secondary">Quản trị</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Banners</li>
+          </ol>
+        </nav>
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-4">
+          <div>
+            <h1 class="h3 fw-bold mb-1" style="font-family: Georgia, serif; color: #240B12;">Banners</h1>
+            <p class="text-secondary mb-0">Hình ảnh banner hiển thị trên trang chủ và các trang nội dung.</p>
+          </div>
+          <div class="d-flex flex-wrap gap-2"><button class="btn text-white" type="button" data-bs-toggle="modal" data-bs-target="#addBannerModal"><i class="bi bi-plus-lg me-1"></i> Thêm banner</button></div>
+        </div>
+        <div class="card border-0 shadow-sm">
+          <div class="card-header bg-white border-0 pt-3 pb-2 d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <h2 class="h6 fw-bold mb-0" style="color: #240B12;">Danh sách banner</h2>
+            <div class="col-12 col-sm-auto"><select class="form-select form-select-sm" aria-label="Lọc vị trí">
+              <option selected>Tất cả vị trí</option>
+              <option>Trang chủ — slider</option>
+              <option>Giới thiệu</option>
+              <option>Tin tức</option>
+            </select></div>
+          </div>
+          <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+              <thead class="table-light">
+                <tr class="small text-secondary">
+                  <th scope="col" class="ps-3">Banner</th>
+                  <th scope="col">Vị trí</th>
+                  <th scope="col">Thời gian</th>
+                  <th scope="col">Trạng thái</th>
+                  <th scope="col" class="text-end pe-3">Hành động</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="ps-3">
+                    <div class="d-flex align-items-center gap-3">
+                      <img src="../../assets/img/givral/banner/banner-trang-chu-01-1.jpg" alt="Banner trang chủ 01" width="96" height="54" class="rounded border object-fit-cover flex-shrink-0">
+                      <div>
+                        <span class="d-block fw-semibold small">Banner trang chủ 01</span>
+                        <span class="d-block text-secondary small">assets/img/givral/banner/banner-trang-chu-01-1.jpg</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="small">Trang chủ — slider</td>
+                  <td class="small text-secondary">01/12/2026 – 31/12/2026</td>
+                  <td><span class="badge bg-success-subtle text-success">Đang hiển thị</span></td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <button type="button" class="btn btn-sm btn-light border" title="Sửa" aria-label="Sửa Banner trang chủ 01"><i class="bi bi-pencil"></i></button>
+                      <button type="button" class="btn btn-sm btn-light border" title="Bật/tắt" aria-label="Bật tắt Banner trang chủ 01"><i class="bi bi-toggle2-on"></i></button>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#deleteModal" title="Xóa" aria-label="Xóa Banner trang chủ 01"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3">
+                    <div class="d-flex align-items-center gap-3">
+                      <img src="../../assets/img/givral/banner/banner-trang-chu-02.jpg" alt="Banner trang chủ 02" width="96" height="54" class="rounded border object-fit-cover flex-shrink-0">
+                      <div>
+                        <span class="d-block fw-semibold small">Banner trang chủ 02</span>
+                        <span class="d-block text-secondary small">assets/img/givral/banner/banner-trang-chu-02.jpg</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="small">Trang chủ — slider</td>
+                  <td class="small text-secondary">01/12/2026 – 31/12/2026</td>
+                  <td><span class="badge bg-success-subtle text-success">Đang hiển thị</span></td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <button type="button" class="btn btn-sm btn-light border" title="Sửa" aria-label="Sửa Banner trang chủ 02"><i class="bi bi-pencil"></i></button>
+                      <button type="button" class="btn btn-sm btn-light border" title="Bật/tắt" aria-label="Bật tắt Banner trang chủ 02"><i class="bi bi-toggle2-on"></i></button>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#deleteModal" title="Xóa" aria-label="Xóa Banner trang chủ 02"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3">
+                    <div class="d-flex align-items-center gap-3">
+                      <img src="../../assets/img/givral/banner/banner-trang-chu-03.jpg" alt="Banner trang chủ 03" width="96" height="54" class="rounded border object-fit-cover flex-shrink-0">
+                      <div>
+                        <span class="d-block fw-semibold small">Banner trang chủ 03</span>
+                        <span class="d-block text-secondary small">assets/img/givral/banner/banner-trang-chu-03.jpg</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="small">Trang chủ — slider</td>
+                  <td class="small text-secondary">15/12/2026 – 15/01/2027</td>
+                  <td><span class="badge bg-success-subtle text-success">Đang hiển thị</span></td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <button type="button" class="btn btn-sm btn-light border" title="Sửa" aria-label="Sửa Banner trang chủ 03"><i class="bi bi-pencil"></i></button>
+                      <button type="button" class="btn btn-sm btn-light border" title="Bật/tắt" aria-label="Bật tắt Banner trang chủ 03"><i class="bi bi-toggle2-on"></i></button>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#deleteModal" title="Xóa" aria-label="Xóa Banner trang chủ 03"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3">
+                    <div class="d-flex align-items-center gap-3">
+                      <img src="../../assets/img/givral/banner/banner-trang-chu-04.jpg" alt="Banner trang chủ 04" width="96" height="54" class="rounded border object-fit-cover flex-shrink-0">
+                      <div>
+                        <span class="d-block fw-semibold small">Banner trang chủ 04</span>
+                        <span class="d-block text-secondary small">assets/img/givral/banner/banner-trang-chu-04.jpg</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="small">Trang chủ — slider</td>
+                  <td class="small text-secondary">—</td>
+                  <td><span class="badge bg-secondary-subtle text-secondary">Tạm ẩn</span></td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <button type="button" class="btn btn-sm btn-light border" title="Sửa" aria-label="Sửa Banner trang chủ 04"><i class="bi bi-pencil"></i></button>
+                      <button type="button" class="btn btn-sm btn-light border" title="Bật/tắt" aria-label="Bật tắt Banner trang chủ 04"><i class="bi bi-toggle2-on"></i></button>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#deleteModal" title="Xóa" aria-label="Xóa Banner trang chủ 04"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3">
+                    <div class="d-flex align-items-center gap-3">
+                      <img src="../../assets/img/givral/banner/BANNER-WEB.jpg" alt="Banner giới thiệu tiệm" width="96" height="54" class="rounded border object-fit-cover flex-shrink-0">
+                      <div>
+                        <span class="d-block fw-semibold small">Banner giới thiệu tiệm</span>
+                        <span class="d-block text-secondary small">assets/img/givral/banner/BANNER-WEB.jpg</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="small">Giới thiệu</td>
+                  <td class="small text-secondary">01/12/2026 – 31/12/2026</td>
+                  <td><span class="badge bg-success-subtle text-success">Đang hiển thị</span></td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <button type="button" class="btn btn-sm btn-light border" title="Sửa" aria-label="Sửa Banner giới thiệu tiệm"><i class="bi bi-pencil"></i></button>
+                      <button type="button" class="btn btn-sm btn-light border" title="Bật/tắt" aria-label="Bật tắt Banner giới thiệu tiệm"><i class="bi bi-toggle2-on"></i></button>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#deleteModal" title="Xóa" aria-label="Xóa Banner giới thiệu tiệm"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3">
+                    <div class="d-flex align-items-center gap-3">
+                      <img src="../../assets/img/givral/banner/BANNER-TIN-TUC-2000X1125-2-1024x576.jpg" alt="Banner tin tức" width="96" height="54" class="rounded border object-fit-cover flex-shrink-0">
+                      <div>
+                        <span class="d-block fw-semibold small">Banner tin tức</span>
+                        <span class="d-block text-secondary small">assets/img/givral/banner/BANNER-TIN-TUC-2000X1125-2-1024x576.jpg</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="small">Tin tức</td>
+                  <td class="small text-secondary">01/12/2026 – 31/12/2026</td>
+                  <td><span class="badge bg-success-subtle text-success">Đang hiển thị</span></td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <button type="button" class="btn btn-sm btn-light border" title="Sửa" aria-label="Sửa Banner tin tức"><i class="bi bi-pencil"></i></button>
+                      <button type="button" class="btn btn-sm btn-light border" title="Bật/tắt" aria-label="Bật tắt Banner tin tức"><i class="bi bi-toggle2-on"></i></button>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#deleteModal" title="Xóa" aria-label="Xóa Banner tin tức"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="card-footer bg-white small text-secondary">Tổng cộng 6 banner</div>
+        </div>
+
+  <div class="modal fade" id="addBannerModal" tabindex="-1" aria-labelledby="addBannerLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow">
+        <div class="modal-header border-0"><h2 class="modal-title h5 fw-bold" id="addBannerLabel" style="color: #240B12;">Thêm banner</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button></div>
+        <div class="modal-body">
+          <div class="mb-3">
+            <label class="form-label small fw-semibold" for="bannerName">Tên banner</label>
+            <input type="text" class="form-control" id="bannerName" placeholder="Ví dụ: Banner khuyến mãi Tết">
+          </div>
+          <div class="mb-3">
+            <label class="form-label small fw-semibold" for="bannerPos">Vị trí</label>
+            <select class="form-select" id="bannerPos">
+              <option>Trang chủ — slider</option>
+              <option>Giới thiệu</option>
+              <option>Tin tức</option>
+            </select>
+          </div>
+          <div class="mb-0">
+            <label class="form-label small fw-semibold" for="bannerImg">Ảnh banner</label>
+            <input type="file" class="form-control" id="bannerImg" accept="image/*">
+          </div>
+        </div>
+        <div class="modal-footer border-0">
+          <button type="button" class="btn btn-light border" data-bs-dismiss="modal">Hủy</button>
+          <button type="button" class="btn text-white" style="background-color: #C5001D;" data-bs-dismiss="modal">Lưu banner</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow">
+        <div class="modal-header border-0"><h2 class="modal-title h5 fw-bold" id="deleteModalLabel" style="color: #240B12;">Xóa banner</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button></div>
+        <div class="modal-body"><p class="mb-0">Banner sẽ ngừng hiển thị trên website. Đây là giao diện mẫu, chưa kết nối cơ sở dữ liệu.</p></div>
+        <div class="modal-footer border-0">
+          <button type="button" class="btn btn-light border" data-bs-dismiss="modal">Hủy</button>
+          <button type="button" class="btn text-white" style="background-color: #C5001D;" data-bs-dismiss="modal">Xóa</button>
+        </div>
+      </div>
+    </div>
+  </div>
+      </main>
+
+      <footer class="mt-auto px-3 px-lg-4 py-3 border-top bg-white small text-secondary d-flex flex-wrap justify-content-between gap-2">
+        <span>© 2026 Một Miếng Bakery — Trang quản trị</span>
+        <span>Phiên bản demo • Dữ liệu hiển thị là dữ liệu mẫu</span>
+      </footer>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.min.js" integrity="sha384-89aa4glufciPv46aKltztWQEmk+Tu9W2RhzXr6VcnUUEub7F8+06RcL2RYLCOHUq" crossorigin="anonymous"></script>
+  <script src="../assets/js/admin.js"></script>
+</body>
+</html>

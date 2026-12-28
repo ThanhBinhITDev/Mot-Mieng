@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Search Results — Quản trị Một Miếng</title>
+  <link rel="icon" type="image/png" href="../../assets/img/logo/MotMieng-64.png">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/hover.css">
+  <link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+<body class="bg-light">
+
+  <div class="d-lg-flex">
+    <div class="d-none d-lg-block" id="adminSidebar"></div>
+    <div class="offcanvas offcanvas-start text-bg-dark" tabindex="-1" id="adminSidebarOffcanvas" aria-label="Menu quản trị" style="width: 280px;">
+      <div class="offcanvas-body p-0" id="adminMobileSidebar"></div>
+    </div>
+
+    <div class="flex-grow-1 d-flex flex-column min-vh-100" style="min-width: 0;">
+      <div id="adminTopbar"></div>
+      <main class="p-3 p-lg-4">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb mb-2 small">
+            <li class="breadcrumb-item"><a href="../index.html" class="text-decoration-none text-secondary">Quản trị</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Search Results</li>
+          </ol>
+        </nav>
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-4">
+          <div>
+            <h1 class="h3 fw-bold mb-1" style="font-family: Georgia, serif; color: #240B12;">Search Results</h1>
+            <p class="text-secondary mb-0">Kết quả cho từ khóa <span class="text-dark fw-semibold">“bánh kem”</span> — 12 kết quả.</p>
+          </div>
+          <div class="d-flex flex-wrap gap-2"><a href="../index.html" class="btn btn-light border"><i class="bi bi-arrow-left me-1"></i> Về Dashboard</a></div>
+        </div>
+        <div class="card border-0 shadow-sm mb-3">
+          <div class="card-body">
+            <form class="row g-2 align-items-center" role="search">
+              <div class="col">
+                <label class="visually-hidden" for="searchQ">Từ khóa</label>
+                <div class="input-group">
+                  <span class="input-group-text bg-white"><i class="bi bi-search text-secondary"></i></span>
+                  <input type="search" class="form-control" id="searchQ" name="q" value="bánh kem" placeholder="Tìm sản phẩm, đơn hàng, khách hàng, bài viết…">
+                </div>
+              </div>
+              <div class="col-auto">
+                <button class="btn text-white" type="submit" style="background-color: #C5001D;">Tìm kiếm</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <div class="row g-3">
+          <div class="col-lg-8">
+            <div class="card border-0 shadow-sm mb-3">
+              <div class="card-header bg-white border-0 pt-3 pb-2"><h2 class="h6 fw-bold mb-0" style="color: #240B12;">Sản phẩm <span class="badge bg-light text-secondary border ms-1">4</span></h2></div>
+              <div class="list-group list-group-flush">
+                <a href="product-detail.html" class="list-group-item list-group-item-action d-flex align-items-center gap-3">
+                  <img src="../../assets/img/san-pham/banh-kem/40hn-018.png" alt="Bánh kem dâu tây" width="48" height="48" class="rounded border object-fit-cover">
+                  <span class="flex-grow-1"><span class="d-block fw-semibold small">Bánh kem dâu tây</span><span class="d-block text-secondary small">Bánh Kem • SKU BK-DT-001 • 320.000 ₫</span></span>
+                  <span class="badge bg-success-subtle text-success">Đang bán</span>
+                </a>
+                <a href="san-pham-banh-kem.html" class="list-group-item list-group-item-action d-flex align-items-center gap-3">
+                  <img src="../../assets/img/san-pham/banh-kem/13hn-024.png" alt="Bánh kem" width="48" height="48" class="rounded border object-fit-cover">
+                  <span class="flex-grow-1"><span class="d-block fw-semibold small">Bánh kem dâu tây</span><span class="d-block text-secondary small">Bánh Kem • SKU BK-DT-002 • 330.000 ₫</span></span>
+                  <span class="badge bg-success-subtle text-success">Đang bán</span>
+                </a>
+                <a href="san-pham-cheese-cake.html" class="list-group-item list-group-item-action d-flex align-items-center gap-3">
+                  <img src="../../assets/img/san-pham/cheese-cake/banh-peach-cheese-entremet.png" alt="Peach cheese entremet" width="48" height="48" class="rounded border object-fit-cover">
+                  <span class="flex-grow-1"><span class="d-block fw-semibold small">Bánh kem đào cheese entremet</span><span class="d-block text-secondary small">Cheese Cake • SKU CS-PC-001 • 340.000 ₫</span></span>
+                  <span class="badge bg-success-subtle text-success">Đang bán</span>
+                </a>
+                <a href="san-pham-banh-kem.html" class="list-group-item list-group-item-action d-flex align-items-center gap-3">
+                  <img src="../../assets/img/san-pham/banh-kem/banh-kem-xoai-sua-chua-mini-m1.png" alt="Bánh kem xoài sữa chua" width="48" height="48" class="rounded border object-fit-cover">
+                  <span class="flex-grow-1"><span class="d-block fw-semibold small">Bánh kem xoài sữa chua mini</span><span class="d-block text-secondary small">Bánh Kem • SKU BK-XS-001 • 45.000 ₫</span></span>
+                  <span class="badge bg-secondary-subtle text-secondary">Tạm ẩn</span>
+                </a>
+              </div>
+              <div class="card-footer bg-white"><a href="products.html" class="small text-decoration-none" style="color: #C5001D;">Xem tất cả sản phẩm trong Products <i class="bi bi-arrow-right"></i></a></div>
+            </div>
+
+            <div class="card border-0 shadow-sm">
+              <div class="card-header bg-white border-0 pt-3 pb-2"><h2 class="h6 fw-bold mb-0" style="color: #240B12;">Bài viết <span class="badge bg-light text-secondary border ms-1">2</span></h2></div>
+              <div class="list-group list-group-flush">
+                <a href="news-detail.html" class="list-group-item list-group-item-action d-flex align-items-center gap-3">
+                  <img src="../../assets/img/givral/banner/banner-trang-chu-03.jpg" alt="Bí quyết chọn bánh cưới" width="76" height="48" class="rounded border object-fit-cover">
+                  <span class="flex-grow-1"><span class="d-block fw-semibold small">Bí quyết chọn bánh cưới cho lễ cưới mùa khô</span><span class="d-block text-secondary small">Tư vấn • 18/12/2026</span></span>
+                  <i class="bi bi-chevron-right text-secondary"></i>
+                </a>
+                <a href="news-detail.html" class="list-group-item list-group-item-action d-flex align-items-center gap-3">
+                  <img src="../../assets/img/givral/banner/banner-trang-chu-02.jpg" alt="Cách bảo quản bánh kem tươi" width="76" height="48" class="rounded border object-fit-cover">
+                  <span class="flex-grow-1"><span class="d-block fw-semibold small">Cách bảo quản bánh kem tươi trong 2 ngày</span><span class="d-block text-secondary small">Tư vấn • 05/12/2026</span></span>
+                  <i class="bi bi-chevron-right text-secondary"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4">
+            <div class="card border-0 shadow-sm mb-3">
+              <div class="card-header bg-white border-0 pt-3 pb-2"><h2 class="h6 fw-bold mb-0" style="color: #240B12;">Lọc kết quả theo loại</h2></div>
+              <div class="list-group list-group-flush">
+                <button class="list-group-item list-group-item-action d-flex justify-content-between align-items-center active" style="background-color: #C5001D; border-color: #C5001D;">Tất cả <span class="badge bg-light text-dark">12</span></button>
+                <button class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">Sản phẩm <span class="badge bg-light text-dark border">4</span></button>
+                <button class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">Danh mục <span class="badge bg-light text-dark border">2</span></button>
+                <button class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">Đơn hàng <span class="badge bg-light text-dark border">3</span></button>
+                <button class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">Khách hàng <span class="badge bg-light text-dark border">1</span></button>
+                <button class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">Bài viết <span class="badge bg-light text-dark border">2</span></button>
+              </div>
+            </div>
+
+            <div class="card border-0 shadow-sm">
+              <div class="card-header bg-white border-0 pt-3 pb-2"><h2 class="h6 fw-bold mb-0" style="color: #240B12;">Tìm nhanh</h2></div>
+              <div class="card-body">
+                <div class="d-flex flex-wrap gap-2">
+                  <a href="products.html" class="btn btn-sm btn-light border">Sản phẩm</a>
+                  <a href="orders.html" class="btn btn-sm btn-light border">Đơn hàng</a>
+                  <a href="customers.html" class="btn btn-sm btn-light border">Khách hàng</a>
+                  <a href="reviews.html" class="btn btn-sm btn-light border">Đánh giá</a>
+                  <a href="news.html" class="btn btn-sm btn-light border">Bài viết</a>
+                  <a href="stores.html" class="btn btn-sm btn-light border">Cửa hàng</a>
+                  <a href="users.html" class="btn btn-sm btn-light border">Người dùng</a>
+                  <a href="notifications.html" class="btn btn-sm btn-light border">Thông báo</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <footer class="mt-auto px-3 px-lg-4 py-3 border-top bg-white small text-secondary d-flex flex-wrap justify-content-between gap-2">
+        <span>© 2026 Một Miếng Bakery — Trang quản trị</span>
+        <span>Phiên bản demo • Dữ liệu hiển thị là dữ liệu mẫu</span>
+      </footer>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.min.js" integrity="sha384-89aa4glufciPv46aKltztWQEmk+Tu9W2RhzXr6VcnUUEub7F8+06RcL2RYLCOHUq" crossorigin="anonymous"></script>
+  <script src="../assets/js/admin.js"></script>
+</body>
+</html>

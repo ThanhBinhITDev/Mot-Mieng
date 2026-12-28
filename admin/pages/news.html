@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>News — Quản trị Một Miếng</title>
+  <link rel="icon" type="image/png" href="../../assets/img/logo/MotMieng-64.png">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/hover.css">
+  <link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+<body class="bg-light">
+
+  <div class="d-lg-flex">
+    <div class="d-none d-lg-block" id="adminSidebar"></div>
+    <div class="offcanvas offcanvas-start text-bg-dark" tabindex="-1" id="adminSidebarOffcanvas" aria-label="Menu quản trị" style="width: 280px;">
+      <div class="offcanvas-body p-0" id="adminMobileSidebar"></div>
+    </div>
+
+    <div class="flex-grow-1 d-flex flex-column min-vh-100" style="min-width: 0;">
+      <div id="adminTopbar"></div>
+      <main class="p-3 p-lg-4">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb mb-2 small">
+            <li class="breadcrumb-item"><a href="../index.html" class="text-decoration-none text-secondary">Quản trị</a></li>
+            <li class="breadcrumb-item active" aria-current="page">News</li>
+          </ol>
+        </nav>
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-4">
+          <div>
+            <h1 class="h3 fw-bold mb-1" style="font-family: Georgia, serif; color: #240B12;">News</h1>
+            <p class="text-secondary mb-0">Bài viết, tin tức và khuyến mãi hiển thị trên website.</p>
+          </div>
+          <div class="d-flex flex-wrap gap-2"><button class="btn btn-light border" type="button"><i class="bi bi-tags me-1"></i> Quản lý chuyên mục</button><a href="news-detail.html" class="btn text-white" style="background-color: #C5001D;"><i class="bi bi-plus-lg me-1"></i> Viết bài mới</a></div>
+        </div>
+        <div class="row g-3 mb-4">
+          <div class="col-6 col-lg-3">
+            <div class="card border-0 shadow-sm h-100"><div class="card-body">
+              <p class="text-secondary small mb-1">Tổng bài viết</p>
+              <h2 class="h4 fw-bold mb-0 " style="color: #240B12 !important;">48</h2>
+            </div></div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="card border-0 shadow-sm h-100"><div class="card-body">
+              <p class="text-secondary small mb-1">Đã đăng</p>
+              <h2 class="h4 fw-bold mb-0 text-success" style="color: #240B12 !important;">42</h2>
+            </div></div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="card border-0 shadow-sm h-100"><div class="card-body">
+              <p class="text-secondary small mb-1">Chờ duyệt</p>
+              <h2 class="h4 fw-bold mb-0 text-warning" style="color: #240B12 !important;">4</h2>
+            </div></div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="card border-0 shadow-sm h-100"><div class="card-body">
+              <p class="text-secondary small mb-1">Tổng lượt xem</p>
+              <h2 class="h4 fw-bold mb-0 " style="color:#240B12">26.840</h2>
+            </div></div>
+          </div>
+        </div>
+
+        <div class="card border-0 shadow-sm">
+          <div class="card-header bg-white border-0 d-flex flex-wrap justify-content-between align-items-center gap-2 pt-3 pb-2">
+            <h2 class="h6 fw-bold mb-0" style="color: #240B12;">Danh sách bài viết</h2>
+            <div class="row g-2 col-12 col-lg-auto">
+              <div class="col-12 col-sm-6 col-lg-4"><div class="input-group input-group-sm">
+                <span class="input-group-text bg-white"><i class="bi bi-search text-secondary"></i></span>
+                <input type="search" class="form-control" placeholder="Tìm theo tiêu đề…" aria-label="Tìm bài viết">
+              </div></div>
+              <div class="col-12 col-sm-6 col-lg-auto"><select class="form-select form-select-sm" aria-label="Lọc chuyên mục">
+                <option selected>Tất cả chuyên mục</option>
+                <option>Tin tức</option>
+                <option>Bộ sưu tập</option>
+                <option>Tư vấn</option>
+                <option>Sự kiện</option>
+                <option>Khuyến mãi</option>
+              </select></div>
+              <div class="col-12 col-sm-6 col-lg-auto"><select class="form-select form-select-sm" aria-label="Lọc trạng thái">
+                <option selected>Trạng thái</option>
+                <option>Đã đăng</option>
+                <option>Chờ duyệt</option>
+                <option>Đã ẩn</option>
+              </select></div>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+              <thead class="table-light">
+                <tr class="small text-secondary">
+                  <th scope="col" class="ps-3">Bài viết</th>
+                  <th scope="col">Chuyên mục</th>
+                  <th scope="col" class="text-end">Lượt xem</th>
+                  <th scope="col">Trạng thái</th>
+                  <th scope="col" class="text-end pe-3">Hành động</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="ps-3">
+                    <div class="d-flex align-items-center gap-3">
+                      <img src="../../assets/img/givral/banner/banner-tin-tuc-OK-600x338.jpg" alt="Bánh mì tiệc trà văn phòng: đặt sớm cho tuần mới" width="76" height="48" class="rounded border object-fit-cover flex-shrink-0">
+                      <div>
+                        <a href="news-detail.html" class="d-block fw-semibold small text-decoration-none" style="color: #240B12;">Bánh mì tiệc trà văn phòng: đặt sớm cho tuần mới</a>
+                        <span class="d-block text-secondary small">Lê Thanh Bình • 26/12/2026</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td><span class="badge bg-light text-secondary border">Tin tức</span></td>
+                  <td class="text-end small">1240</td>
+                  <td><span class="badge bg-success-subtle text-success">Đã đăng</span></td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="news-detail.html" class="btn btn-sm btn-light border" title="Sửa" aria-label="Sửa bài Bánh mì tiệc trà văn phòng: đặt sớm cho tuần mới"><i class="bi bi-pencil"></i></a>
+                      <a href="../../pages/tin-tuc/tin-tuc-chi-tiet.html" target="_blank" rel="noopener" class="btn btn-sm btn-light border" title="Xem trên web" aria-label="Xem bài Bánh mì tiệc trà văn phòng: đặt sớm cho tuần mới"><i class="bi bi-box-arrow-up-right"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#deleteModal" title="Xóa" aria-label="Xóa bài Bánh mì tiệc trà văn phòng: đặt sớm cho tuần mới"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3">
+                    <div class="d-flex align-items-center gap-3">
+                      <img src="../../assets/img/givral/banner/BANNER-WEB.jpg" alt="Bộ sưu tập Tết 2027: gói quà tinh tế" width="76" height="48" class="rounded border object-fit-cover flex-shrink-0">
+                      <div>
+                        <a href="news-detail.html" class="d-block fw-semibold small text-decoration-none" style="color: #240B12;">Bộ sưu tập Tết 2027: gói quà tinh tế</a>
+                        <span class="d-block text-secondary small">Lê Thanh Bình • 22/12/2026</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td><span class="badge bg-light text-secondary border">Bộ sưu tập</span></td>
+                  <td class="text-end small">986</td>
+                  <td><span class="badge bg-success-subtle text-success">Đã đăng</span></td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="news-detail.html" class="btn btn-sm btn-light border" title="Sửa" aria-label="Sửa bài Bộ sưu tập Tết 2027: gói quà tinh tế"><i class="bi bi-pencil"></i></a>
+                      <a href="../../pages/tin-tuc/tin-tuc-chi-tiet.html" target="_blank" rel="noopener" class="btn btn-sm btn-light border" title="Xem trên web" aria-label="Xem bài Bộ sưu tập Tết 2027: gói quà tinh tế"><i class="bi bi-box-arrow-up-right"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#deleteModal" title="Xóa" aria-label="Xóa bài Bộ sưu tập Tết 2027: gói quà tinh tế"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3">
+                    <div class="d-flex align-items-center gap-3">
+                      <img src="../../assets/img/givral/banner/banner-trang-chu-03.jpg" alt="Bí quyết chọn bánh cưới cho lễ cưới mùa khô" width="76" height="48" class="rounded border object-fit-cover flex-shrink-0">
+                      <div>
+                        <a href="news-detail.html" class="d-block fw-semibold small text-decoration-none" style="color: #240B12;">Bí quyết chọn bánh cưới cho lễ cưới mùa khô</a>
+                        <span class="d-block text-secondary small">Danh Lê • 18/12/2026</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td><span class="badge bg-light text-secondary border">Tư vấn</span></td>
+                  <td class="text-end small">1532</td>
+                  <td><span class="badge bg-success-subtle text-success">Đã đăng</span></td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="news-detail.html" class="btn btn-sm btn-light border" title="Sửa" aria-label="Sửa bài Bí quyết chọn bánh cưới cho lễ cưới mùa khô"><i class="bi bi-pencil"></i></a>
+                      <a href="../../pages/tin-tuc/tin-tuc-chi-tiet.html" target="_blank" rel="noopener" class="btn btn-sm btn-light border" title="Xem trên web" aria-label="Xem bài Bí quyết chọn bánh cưới cho lễ cưới mùa khô"><i class="bi bi-box-arrow-up-right"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#deleteModal" title="Xóa" aria-label="Xóa bài Bí quyết chọn bánh cưới cho lễ cưới mùa khô"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3">
+                    <div class="d-flex align-items-center gap-3">
+                      <img src="../../assets/img/givral/banner/banner-trang-chu-04.jpg" alt="Một Miếng mở gian hàng tại Chợ đêm Rạch Giá" width="76" height="48" class="rounded border object-fit-cover flex-shrink-0">
+                      <div>
+                        <a href="news-detail.html" class="d-block fw-semibold small text-decoration-none" style="color: #240B12;">Một Miếng mở gian hàng tại Chợ đêm Rạch Giá</a>
+                        <span class="d-block text-secondary small">Lê Thanh Bình • 15/12/2026</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td><span class="badge bg-light text-secondary border">Sự kiện</span></td>
+                  <td class="text-end small">—</td>
+                  <td><span class="badge bg-warning-subtle text-warning">Chờ duyệt</span></td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="news-detail.html" class="btn btn-sm btn-light border" title="Sửa" aria-label="Sửa bài Một Miếng mở gian hàng tại Chợ đêm Rạch Giá"><i class="bi bi-pencil"></i></a>
+                      <a href="../../pages/tin-tuc/tin-tuc-chi-tiet.html" target="_blank" rel="noopener" class="btn btn-sm btn-light border" title="Xem trên web" aria-label="Xem bài Một Miếng mở gian hàng tại Chợ đêm Rạch Giá"><i class="bi bi-box-arrow-up-right"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#deleteModal" title="Xóa" aria-label="Xóa bài Một Miếng mở gian hàng tại Chợ đêm Rạch Giá"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3">
+                    <div class="d-flex align-items-center gap-3">
+                      <img src="../../assets/img/givral/banner/banner-trang-chu-01-1.jpg" alt="Giảm giá Mua 3 Tặng 1 cho bánh nướng" width="76" height="48" class="rounded border object-fit-cover flex-shrink-0">
+                      <div>
+                        <a href="news-detail.html" class="d-block fw-semibold small text-decoration-none" style="color: #240B12;">Giảm giá Mua 3 Tặng 1 cho bánh nướng</a>
+                        <span class="d-block text-secondary small">Danh Lê • 10/12/2026</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td><span class="badge bg-light text-secondary border">Khuyến mãi</span></td>
+                  <td class="text-end small">2104</td>
+                  <td><span class="badge bg-success-subtle text-success">Đã đăng</span></td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="news-detail.html" class="btn btn-sm btn-light border" title="Sửa" aria-label="Sửa bài Giảm giá Mua 3 Tặng 1 cho bánh nướng"><i class="bi bi-pencil"></i></a>
+                      <a href="../../pages/tin-tuc/tin-tuc-chi-tiet.html" target="_blank" rel="noopener" class="btn btn-sm btn-light border" title="Xem trên web" aria-label="Xem bài Giảm giá Mua 3 Tặng 1 cho bánh nướng"><i class="bi bi-box-arrow-up-right"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#deleteModal" title="Xóa" aria-label="Xóa bài Giảm giá Mua 3 Tặng 1 cho bánh nướng"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3">
+                    <div class="d-flex align-items-center gap-3">
+                      <img src="../../assets/img/givral/banner/banner-trang-chu-02.jpg" alt="Cách bảo quản bánh kem tươi trong 2 ngày" width="76" height="48" class="rounded border object-fit-cover flex-shrink-0">
+                      <div>
+                        <a href="news-detail.html" class="d-block fw-semibold small text-decoration-none" style="color: #240B12;">Cách bảo quản bánh kem tươi trong 2 ngày</a>
+                        <span class="d-block text-secondary small">Danh Lê • 05/12/2026</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td><span class="badge bg-light text-secondary border">Tư vấn</span></td>
+                  <td class="text-end small">842</td>
+                  <td><span class="badge bg-secondary-subtle text-secondary">Đã ẩn</span></td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="news-detail.html" class="btn btn-sm btn-light border" title="Sửa" aria-label="Sửa bài Cách bảo quản bánh kem tươi trong 2 ngày"><i class="bi bi-pencil"></i></a>
+                      <a href="../../pages/tin-tuc/tin-tuc-chi-tiet.html" target="_blank" rel="noopener" class="btn btn-sm btn-light border" title="Xem trên web" aria-label="Xem bài Cách bảo quản bánh kem tươi trong 2 ngày"><i class="bi bi-box-arrow-up-right"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#deleteModal" title="Xóa" aria-label="Xóa bài Cách bảo quản bánh kem tươi trong 2 ngày"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="card-footer bg-white d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <span class="small text-secondary">Hiển thị 1–6 trên 48 bài viết</span>
+            <nav aria-label="Phân trang">
+              <ul class="pagination pagination-sm mb-0">
+                <li class="page-item disabled"><span class="page-link"><i class="bi bi-chevron-left"></i></span></li>
+                <li class="page-item active" aria-current="page"><span class="page-link" style="background-color: #C5001D; border-color: #C5001D;">1</span></li>
+                <li class="page-item"><a class="page-link" href="#" style="color: #C5001D;">2</a></li>
+                <li class="page-item"><a class="page-link" href="#" style="color: #C5001D;">3</a></li>
+                <li class="page-item"><a class="page-link" href="#" style="color: #C5001D;"><i class="bi bi-chevron-right"></i></a></li>
+              </ul>
+            </nav>
+          </div>
+        </div>
+
+  <div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow">
+        <div class="modal-header border-0"><h2 class="modal-title h5 fw-bold" id="deleteModalLabel" style="color: #240B12;">Xóa bài viết</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button></div>
+        <div class="modal-body"><p class="mb-0">Bài viết sẽ bị xóa khỏi website. Đây là giao diện mẫu, chưa kết nối cơ sở dữ liệu.</p></div>
+        <div class="modal-footer border-0">
+          <button type="button" class="btn btn-light border" data-bs-dismiss="modal">Hủy</button>
+          <button type="button" class="btn text-white" style="background-color: #C5001D;" data-bs-dismiss="modal">Xóa</button>
+        </div>
+      </div>
+    </div>
+  </div>
+      </main>
+
+      <footer class="mt-auto px-3 px-lg-4 py-3 border-top bg-white small text-secondary d-flex flex-wrap justify-content-between gap-2">
+        <span>© 2026 Một Miếng Bakery — Trang quản trị</span>
+        <span>Phiên bản demo • Dữ liệu hiển thị là dữ liệu mẫu</span>
+      </footer>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.min.js" integrity="sha384-89aa4glufciPv46aKltztWQEmk+Tu9W2RhzXr6VcnUUEub7F8+06RcL2RYLCOHUq" crossorigin="anonymous"></script>
+  <script src="../assets/js/admin.js"></script>
+</body>
+</html>

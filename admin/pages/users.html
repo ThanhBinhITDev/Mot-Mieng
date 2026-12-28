@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Users — Quản trị Một Miếng</title>
+  <link rel="icon" type="image/png" href="../../assets/img/logo/MotMieng-64.png">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/hover.css">
+  <link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+<body class="bg-light">
+
+  <div class="d-lg-flex">
+    <div class="d-none d-lg-block" id="adminSidebar"></div>
+    <div class="offcanvas offcanvas-start text-bg-dark" tabindex="-1" id="adminSidebarOffcanvas" aria-label="Menu quản trị" style="width: 280px;">
+      <div class="offcanvas-body p-0" id="adminMobileSidebar"></div>
+    </div>
+
+    <div class="flex-grow-1 d-flex flex-column min-vh-100" style="min-width: 0;">
+      <div id="adminTopbar"></div>
+      <main class="p-3 p-lg-4">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb mb-2 small">
+            <li class="breadcrumb-item"><a href="../index.html" class="text-decoration-none text-secondary">Quản trị</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Users</li>
+          </ol>
+        </nav>
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-4">
+          <div>
+            <h1 class="h3 fw-bold mb-1" style="font-family: Georgia, serif; color: #240B12;">Users</h1>
+            <p class="text-secondary mb-0">Tài khoản nhân viên có quyền truy cập trang quản trị.</p>
+          </div>
+          <div class="d-flex flex-wrap gap-2"><a href="roles.html" class="btn btn-light border"><i class="bi bi-shield-check me-1"></i> Phân quyền</a><button class="btn text-white" type="button" data-bs-toggle="modal" data-bs-target="#editUserModal"><i class="bi bi-plus-lg me-1"></i> Thêm người dùng</button></div>
+        </div>
+        <div class="card border-0 shadow-sm">
+          <div class="card-header bg-white border-0 d-flex flex-wrap justify-content-between align-items-center gap-2 pt-3 pb-2">
+            <h2 class="h6 fw-bold mb-0" style="color: #240B12;">Danh sách người dùng</h2>
+            <div class="row g-2 col-12 col-lg-auto">
+              <div class="col-12 col-sm-6 col-lg-4"><div class="input-group input-group-sm">
+                <span class="input-group-text bg-white"><i class="bi bi-search text-secondary"></i></span>
+                <input type="search" class="form-control" placeholder="Tên, email…" aria-label="Tìm người dùng">
+              </div></div>
+              <div class="col-12 col-sm-6 col-lg-auto"><select class="form-select form-select-sm" aria-label="Lọc vai trò">
+                <option selected>Tất cả vai trò</option>
+                <option>Quản trị viên</option>
+                <option>Quản lý cửa hàng</option>
+                <option>Biên tập nội dung</option>
+                <option>Nhân viên bán hàng</option>
+              </select></div>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+              <thead class="table-light">
+                <tr class="small text-secondary">
+                  <th scope="col" class="ps-3" style="width: 44px;">#</th>
+                  <th scope="col">Người dùng</th>
+                  <th scope="col">Vai trò</th>
+                  <th scope="col">Đăng nhập gần nhất</th>
+                  <th scope="col">Trạng thái</th>
+                  <th scope="col" class="text-end pe-3">Hành động</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="ps-3 small text-secondary">1</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <span class="rounded-circle bg-danger-subtle text-danger d-inline-flex align-items-center justify-content-center fw-bold small flex-shrink-0" style="width: 40px; height: 40px;">B</span>
+                      <div>
+                        <span class="d-block fw-semibold small">Lê Thanh Bình</span>
+                        <span class="d-block text-secondary small">admin@motmieng.vn</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td><span class="badge bg-danger-subtle text-danger">Quản trị viên</span></td>
+                  <td class="small text-secondary">28/12/2026 09:02</td>
+                  <td><span class="badge bg-success-subtle text-success">Đang hoạt động</span></td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="profile.html" class="btn btn-sm btn-light border" title="Xem hồ sơ" aria-label="Xem hồ sơ Lê Thanh Bình"><i class="bi bi-person"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border" data-bs-toggle="modal" data-bs-target="#editUserModal" title="Sửa" aria-label="Sửa Lê Thanh Bình"><i class="bi bi-pencil"></i></button>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#deleteUserModal" title="Xóa" aria-label="Xóa Lê Thanh Bình"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3 small text-secondary">2</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <span class="rounded-circle bg-danger-subtle text-danger d-inline-flex align-items-center justify-content-center fw-bold small flex-shrink-0" style="width: 40px; height: 40px;">L</span>
+                      <div>
+                        <span class="d-block fw-semibold small">Danh Lê</span>
+                        <span class="d-block text-secondary small">danhle@motmieng.vn</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td><span class="badge bg-warning-subtle text-warning">Quản lý cửa hàng</span></td>
+                  <td class="small text-secondary">28/12/2026 08:30</td>
+                  <td><span class="badge bg-success-subtle text-success">Đang hoạt động</span></td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="profile.html" class="btn btn-sm btn-light border" title="Xem hồ sơ" aria-label="Xem hồ sơ Danh Lê"><i class="bi bi-person"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border" data-bs-toggle="modal" data-bs-target="#editUserModal" title="Sửa" aria-label="Sửa Danh Lê"><i class="bi bi-pencil"></i></button>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#deleteUserModal" title="Xóa" aria-label="Xóa Danh Lê"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3 small text-secondary">3</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <span class="rounded-circle bg-danger-subtle text-danger d-inline-flex align-items-center justify-content-center fw-bold small flex-shrink-0" style="width: 40px; height: 40px;">L</span>
+                      <div>
+                        <span class="d-block fw-semibold small">Nguyễn Thị Lan</span>
+                        <span class="d-block text-secondary small">lan.nguyen@example.com</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td><span class="badge bg-info-subtle text-info">Biên tập nội dung</span></td>
+                  <td class="small text-secondary">27/12/2026 21:14</td>
+                  <td><span class="badge bg-success-subtle text-success">Đang hoạt động</span></td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="profile.html" class="btn btn-sm btn-light border" title="Xem hồ sơ" aria-label="Xem hồ sơ Nguyễn Thị Lan"><i class="bi bi-person"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border" data-bs-toggle="modal" data-bs-target="#editUserModal" title="Sửa" aria-label="Sửa Nguyễn Thị Lan"><i class="bi bi-pencil"></i></button>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#deleteUserModal" title="Xóa" aria-label="Xóa Nguyễn Thị Lan"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3 small text-secondary">4</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <span class="rounded-circle bg-danger-subtle text-danger d-inline-flex align-items-center justify-content-center fw-bold small flex-shrink-0" style="width: 40px; height: 40px;">M</span>
+                      <div>
+                        <span class="d-block fw-semibold small">Trần Văn Minh</span>
+                        <span class="d-block text-secondary small">minh.tran@example.com</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td><span class="badge bg-secondary-subtle text-secondary">Nhân viên bán hàng</span></td>
+                  <td class="small text-secondary">26/12/2026 17:40</td>
+                  <td><span class="badge bg-danger-subtle text-danger">Tạm khóa</span></td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="profile.html" class="btn btn-sm btn-light border" title="Xem hồ sơ" aria-label="Xem hồ sơ Trần Văn Minh"><i class="bi bi-person"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border" data-bs-toggle="modal" data-bs-target="#editUserModal" title="Sửa" aria-label="Sửa Trần Văn Minh"><i class="bi bi-pencil"></i></button>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#deleteUserModal" title="Xóa" aria-label="Xóa Trần Văn Minh"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3 small text-secondary">5</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <span class="rounded-circle bg-danger-subtle text-danger d-inline-flex align-items-center justify-content-center fw-bold small flex-shrink-0" style="width: 40px; height: 40px;">H</span>
+                      <div>
+                        <span class="d-block fw-semibold small">Lê Thu Hà</span>
+                        <span class="d-block text-secondary small">ha.le@example.com</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td><span class="badge bg-info-subtle text-info">Biên tập nội dung</span></td>
+                  <td class="small text-secondary">25/12/2026 14:22</td>
+                  <td><span class="badge bg-success-subtle text-success">Đang hoạt động</span></td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="profile.html" class="btn btn-sm btn-light border" title="Xem hồ sơ" aria-label="Xem hồ sơ Lê Thu Hà"><i class="bi bi-person"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border" data-bs-toggle="modal" data-bs-target="#editUserModal" title="Sửa" aria-label="Sửa Lê Thu Hà"><i class="bi bi-pencil"></i></button>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#deleteUserModal" title="Xóa" aria-label="Xóa Lê Thu Hà"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="ps-3 small text-secondary">6</td>
+                  <td>
+                    <div class="d-flex align-items-center gap-2">
+                      <span class="rounded-circle bg-danger-subtle text-danger d-inline-flex align-items-center justify-content-center fw-bold small flex-shrink-0" style="width: 40px; height: 40px;">B</span>
+                      <div>
+                        <span class="d-block fw-semibold small">Phạm Quốc Bảo</span>
+                        <span class="d-block text-secondary small">bao.pham@example.com</span>
+                      </div>
+                    </div>
+                  </td>
+                  <td><span class="badge bg-secondary-subtle text-secondary">Nhân viên bán hàng</span></td>
+                  <td class="small text-secondary">24/12/2026 10:05</td>
+                  <td><span class="badge bg-success-subtle text-success">Đang hoạt động</span></td>
+                  <td class="text-end pe-3">
+                    <div class="d-inline-flex gap-1">
+                      <a href="profile.html" class="btn btn-sm btn-light border" title="Xem hồ sơ" aria-label="Xem hồ sơ Phạm Quốc Bảo"><i class="bi bi-person"></i></a>
+                      <button type="button" class="btn btn-sm btn-light border" data-bs-toggle="modal" data-bs-target="#editUserModal" title="Sửa" aria-label="Sửa Phạm Quốc Bảo"><i class="bi bi-pencil"></i></button>
+                      <button type="button" class="btn btn-sm btn-light border text-danger" data-bs-toggle="modal" data-bs-target="#deleteUserModal" title="Xóa" aria-label="Xóa Phạm Quốc Bảo"><i class="bi bi-trash"></i></button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="card-footer bg-white small text-secondary">Tổng cộng 6 người dùng</div>
+        </div>
+
+  <div class="modal fade" id="editUserModal" tabindex="-1" aria-labelledby="editUserLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow">
+        <div class="modal-header border-0"><h2 class="modal-title h5 fw-bold" id="editUserLabel" style="color: #240B12;">Thêm / sửa người dùng</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button></div>
+        <div class="modal-body">
+          <div class="mb-3">
+            <label class="form-label small fw-semibold" for="userName">Họ tên</label>
+            <input type="text" class="form-control" id="userName" placeholder="Ví dụ: Nguyễn Văn A">
+          </div>
+          <div class="mb-3">
+            <label class="form-label small fw-semibold" for="userEmail">Email</label>
+            <input type="email" class="form-control" id="userEmail" placeholder="ten@motmieng.vn">
+          </div>
+          <div class="mb-3">
+            <label class="form-label small fw-semibold" for="userRole">Vai trò</label>
+            <select class="form-select" id="userRole">
+              <option>Quản trị viên</option>
+              <option selected>Nhân viên bán hàng</option>
+              <option>Quản lý cửa hàng</option>
+              <option>Biên tập nội dung</option>
+            </select>
+          </div>
+          <div class="mb-0">
+            <label class="form-label small fw-semibold" for="userPass">Mật khẩu tạm thời</label>
+            <input type="password" class="form-control" id="userPass" placeholder="••••••">
+          </div>
+        </div>
+        <div class="modal-footer border-0">
+          <button type="button" class="btn btn-light border" data-bs-dismiss="modal">Hủy</button>
+          <button type="button" class="btn text-white" style="background-color: #C5001D;" data-bs-dismiss="modal">Lưu người dùng</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="deleteUserModal" tabindex="-1" aria-labelledby="deleteUserLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow">
+        <div class="modal-header border-0"><h2 class="modal-title h5 fw-bold" id="deleteUserLabel" style="color: #240B12;">Xóa người dùng</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button></div>
+        <div class="modal-body"><p class="mb-0">Tài khoản sẽ không thể truy cập trang quản trị. Đây là giao diện mẫu.</p></div>
+        <div class="modal-footer border-0">
+          <button type="button" class="btn btn-light border" data-bs-dismiss="modal">Hủy</button>
+          <button type="button" class="btn text-white" style="background-color: #C5001D;" data-bs-dismiss="modal">Xóa</button>
+        </div>
+      </div>
+    </div>
+  </div>
+      </main>
+
+      <footer class="mt-auto px-3 px-lg-4 py-3 border-top bg-white small text-secondary d-flex flex-wrap justify-content-between gap-2">
+        <span>© 2026 Một Miếng Bakery — Trang quản trị</span>
+        <span>Phiên bản demo • Dữ liệu hiển thị là dữ liệu mẫu</span>
+      </footer>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.min.js" integrity="sha384-89aa4glufciPv46aKltztWQEmk+Tu9W2RhzXr6VcnUUEub7F8+06RcL2RYLCOHUq" crossorigin="anonymous"></script>
+  <script src="../assets/js/admin.js"></script>
+</body>
+</html>
