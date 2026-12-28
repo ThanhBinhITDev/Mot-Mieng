@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phân công & Kiến thức — Một Miếng</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #C5001D; --dark: #240B12; --cream: #FFFBF0; --ink: #2B1B20;
+    --line: #F0E2D8; --pink: #FFE9ED; --gold: #FEDA62;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    color: var(--ink); background: var(--cream); line-height: 1.6;
+  }
+  code, .mono { font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: .86em; }
+  a { color: var(--red); }
+
+  /* ---------- hero ---------- */
+  .hero {
+    background: radial-gradient(circle at 15% 20%, #3a1820 0%, var(--dark) 55%);
+    color: #fff; padding: 44px 0 36px; border-bottom: 5px solid var(--red);
+  }
+  .hero .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+  .kicker { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; letter-spacing: .14em;
+    text-transform: uppercase; color: var(--gold); font-weight: 700; }
+  .hero h1 { font-size: clamp(24px, 3.4vw, 38px); font-weight: 800; margin: 10px 0 8px; letter-spacing: -.01em; }
+  .hero p.sub { color: #E9CBD2; font-size: 14px; max-width: 900px; margin: 0; }
+  .hero .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .chip { background: rgba(255,255,255,.09); border: 1px solid rgba(255,255,255,.16); border-radius: 999px;
+    padding: 5px 12px; font-size: 12.5px; color: #fff; }
+  .chip b { color: var(--gold); font-weight: 700; }
+
+  /* ---------- layout ---------- */
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+  .tabs {
+    position: sticky; top: 0; z-index: 20; background: rgba(255,251,240,.92);
+    backdrop-filter: blur(8px); border-bottom: 1px solid var(--line);
+  }
+  .tabs .wrap { display: flex; align-items: center; gap: 6px; height: 56px; }
+  .tab-btn {
+    border: 0; background: transparent; font: inherit; font-size: 14px; font-weight: 600; color: #7a6a6f;
+    padding: 8px 14px; border-radius: 10px; cursor: pointer;
+  }
+  .tab-btn:hover { background: var(--pink); color: var(--ink); }
+  .tab-btn.active { background: var(--dark); color: #fff; }
+  .tabs .search { margin-left: auto; position: relative; }
+  .tabs .search input {
+    font: inherit; font-size: 13px; width: 240px; max-width: 42vw; border: 1px solid var(--line);
+    border-radius: 999px; padding: 8px 14px 8px 34px; background: #fff; color: var(--ink);
+  }
+  .tabs .search i { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: #b3a4a8; font-size: 14px; }
+  main { padding: 28px 0 60px; }
+  section.tab { display: none; }
+  section.tab.active { display: block; }
+
+  /* ---------- filters ---------- */
+  .filter-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 18px; }
+  .filter-row .label { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: #9a8a8f; margin-right: 4px; }
+  .pill {
+    border: 1px solid var(--line); background: #fff; color: #5c4a50; border-radius: 999px;
+    padding: 6px 14px; font: inherit; font-size: 13px; cursor: pointer;
+  }
+  .pill:hover { border-color: #e8c9d1; }
+  .pill.active { background: var(--red); border-color: var(--red); color: #fff; font-weight: 600; }
+
+  /* ---------- task cards ---------- */
+  .tasks { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 14px; }
+  .task {
+    background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow: hidden;
+    border-left: 5px solid var(--c, var(--red)); box-shadow: 0 1px 2px rgba(36,11,18,.04);
+  }
+  .mb-binh { --c: #C5001D; }
+  .mb-oanh { --c: #B8860B; }
+  .mb-thu  { --c: #2F6B8A; }
+  .mb-uyen { --c: #5B4B8A; }
+  .mb-plan { --c: #6B7280; }
+  .task-head { display: flex; align-items: flex-start; gap: 10px; padding: 14px 16px 10px; }
+  .num {
+    flex: 0 0 28px; height: 28px; border-radius: 8px; background: var(--c); color: #fff;
+    display: grid; place-items: center; font-weight: 700; font-size: 13px;
+  }
+  .task-title h3 { font-size: 15px; font-weight: 700; margin: 0 0 3px; line-height: 1.35; }
+  .task-meta { margin: 0; font-size: 12.5px; color: #8a7780; }
+  .task-body { margin: 0; padding: 0 16px 14px 16px; font-size: 13.5px; }
+  .task-body dt { font-size: 10.5px; text-transform: uppercase; letter-spacing: .09em; color: #a39298; font-weight: 700; margin-top: 10px; }
+  .task-body dd { margin: 2px 0 0; color: #3d2c32; }
+  .task-body dd.mono { background: #FBF4EC; border-radius: 8px; padding: 6px 8px; color: #6b3a44; word-break: break-word; }
+  .task-body dd.note { color: #7a6a6f; font-size: 13px; }
+  .badge { flex: 0 0 auto; align-self: flex-start; font-size: 11px; font-weight: 700; border-radius: 999px; padding: 4px 10px; white-space: nowrap; }
+  .badge-done { background: #E6F4EA; color: #1E6B34; }
+  .badge-doing { background: #FFF4D6; color: #8A6100; }
+  .badge-todo { background: #F1ECEE; color: #6B5560; }
+
+  /* ---------- summary table ---------- */
+  .summary-card { background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; margin-top: 24px; }
+  .summary-card h3 { font-size: 14px; margin: 0; padding: 14px 16px; background: #FFF4E8; border-bottom: 1px solid var(--line); }
+  .summary-card table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  .summary-card td { padding: 11px 16px; border-bottom: 1px solid #F7EEE8; vertical-align: top; }
+  .summary-card tr:last-child td { border-bottom: 0; }
+  .who-cell { font-weight: 700; white-space: nowrap; border-left: 5px solid var(--c); }
+
+  /* ---------- knowledge ---------- */
+  .know-group { margin-bottom: 22px; }
+  .know-title { font-size: 15px; font-weight: 800; color: var(--dark); margin: 0 0 8px; display: flex; align-items: center; gap: 8px; }
+  .know-title .count { font-size: 11px; font-weight: 700; color: var(--red); background: var(--pink); border-radius: 999px; padding: 2px 9px; }
+  .qa-list { display: flex; flex-direction: column; gap: 7px; }
+  .qa { background: #fff; border: 1px solid var(--line); border-radius: 11px; padding: 0 14px; }
+  .qa summary { cursor: pointer; padding: 11px 0; font-size: 13.5px; font-weight: 600; color: #33232a; list-style: none; display: flex; gap: 8px; align-items: baseline; }
+  .qa summary::-webkit-details-marker { display: none; }
+  .qa summary::before { content: '?'; flex: 0 0 20px; height: 20px; border-radius: 50%; background: var(--pink); color: var(--red); font-size: 12px; font-weight: 800; display: inline-grid; place-items: center; }
+  .qa[open] { border-color: #e9c9d2; box-shadow: 0 2px 10px rgba(197,0,29,.06); }
+  .qa[open] summary::before { content: '!'; background: var(--red); color: #fff; }
+  .qa-body { padding: 2px 0 13px 28px; font-size: 13.3px; color: #3d2c32; }
+  .qa-body p { margin: 0 0 8px; }
+  .qa-body p:last-child { margin-bottom: 0; }
+  .qa-body strong { color: var(--dark); }
+  .qa-answer { background: #FBF6EE; border-left: 3px solid var(--red); border-radius: 0 8px 8px 0; padding: 9px 11px; }
+  .qa-example code { background: #F4EDE5; padding: 2px 6px; border-radius: 6px; color: #6b3a44; }
+  .empty { color: #9a8a8f; font-size: 14px; padding: 12px 0; }
+
+  /* ---------- footer ---------- */
+  footer.foot { border-top: 1px solid var(--line); padding: 18px 0 30px; color: #9a8a8f; font-size: 12px; }
+  footer.foot .wrap { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; }
+
+  @media (max-width: 640px) {
+    .tasks { grid-template-columns: 1fr; }
+    .tabs .wrap { height: auto; flex-wrap: wrap; padding: 10px 20px; }
+    .tabs .search { margin-left: 0; width: 100%; margin-top: 6px; }
+    .tabs .search input { width: 100%; max-width: none; }
+    .hero { padding: 30px 0 24px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="wrap">
+    <span class="kicker"><i class="bi bi-clipboard2-check"></i> Đồ án website Một Miếng</span>
+    <h1 id="heroTitle">PHÂN CÔNG CÔNG VIỆC — ĐỒ ÁN WEBSITE MỘT MIẾNG</h1>
+    <p class="sub" id="heroSub">Nhóm 4 thành viên: Lê Thanh Bình (code chính — khung dùng chung, trang chính web khách, toàn bộ trang quản trị) • Lê Thị Kiều Oanh (trưởng nhóm trang phụ) • Trần Ngọc Anh Thư &amp; Lê Uyên (báo cáo nhiều, code ít, phụ chị Oanh). Website: HTML tĩnh + Bootstrap 5.3.9 — 65 file HTML (28 web khách + 37 admin), 596 ảnh (125MB), 26 commit.</p>
+    <div class="chips">
+      <span class="chip">4 thành viên</span>
+      <span class="chip"><b>15</b> đầu việc</span>
+      <span class="chip"><b>66</b> câu hỏi bảo vệ</span>
+      <span class="chip">65 file HTML · 596 ảnh</span>
+    </div>
+  </div>
+</div>
+
+<nav class="tabs">
+  <div class="wrap">
+    <button class="tab-btn active" data-tab="tasks"><i class="bi bi-kanban"></i> Phân công</button>
+    <button class="tab-btn" data-tab="knowledge"><i class="bi bi-book"></i> Tổng hợp kiến thức</button>
+    <div class="search">
+      <i class="bi bi-search"></i>
+      <input id="searchInput" type="search" placeholder="Tìm kiếm...">
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+  <!-- ===== TAB 1: PHÂN CÔNG ===== -->
+  <section class="tab active" id="tab-tasks">
+    <div class="filter-row" id="memberFilter">
+      <span class="label">Thành viên</span>
+      <button class="pill active" data-member="all">Tất cả</button>
+      <button class="pill" data-member="Lê Thanh Bình">Bình</button>
+      <button class="pill" data-member="Lê Thị Kiều Oanh">Oanh</button>
+      <button class="pill" data-member="Trần Ngọc Anh Thư">Thư</button>
+      <button class="pill" data-member="Lê Uyên">Uyên</button>
+    </div>
+    <div class="tasks" id="taskList">
+      <article class="task mb-binh" data-member="Lê Thanh Bình" data-status="Hoàn thành">
+        <header class="task-head">
+          <span class="num">1</span>
+          <div class="task-title">
+            <h3>Code chính — khung &amp; hệ thống dùng chung (web khách)</h3>
+            <p class="task-meta"><i class="who"></i>Lê Thanh Bình</p>
+          </div>
+          <span class="badge badge-done">Hoàn thành</span>
+        </header>
+        <dl class="task-body">
+          <dt>Trang / Mảng phụ trách</dt><dd class="mono">include/header.html, include/footer.html, assets/js/main.js, assets/css/hover.css</dd>
+          <dt>Nhiệm vụ cụ thể</dt><dd>Viết và bảo trì hệ thống include (header/footer nạp bằng fetch trong main.js); chuẩn hóa đường dẫn theo độ sâu trang (BASE_PATH, normalizePartialPaths, isRelativePath, resolveFromRoot); viết main.js (loadPartial, initCategoryMenuScroll) và hover.css cho toàn site.</dd>
+          <dt>Ghi chú</dt><dd class="note">header 168 dòng, footer 101 dòng, main.js 123 dòng, hover.css 171 dòng. Repo 65 file HTML, 26 commit, commit mới nhất 2dd4b23.</dd>
+        </dl>
+      </article>
+      <article class="task mb-binh" data-member="Lê Thanh Bình" data-status="Hoàn thành">
+        <header class="task-head">
+          <span class="num">2</span>
+          <div class="task-title">
+            <h3>Code chính — trang chủ &amp; các trang chính web khách</h3>
+            <p class="task-meta"><i class="who"></i>Lê Thanh Bình</p>
+          </div>
+          <span class="badge badge-done">Hoàn thành</span>
+        </header>
+        <dl class="task-body">
+          <dt>Trang / Mảng phụ trách</dt><dd class="mono">index.html; pages/san-pham/ (14 trang); pages/tai-khoan/gio-hang.html, dang-nhap.html</dd>
+          <dt>Nhiệm vụ cụ thể</dt><dd>Dựng trang chủ 775 dòng (7 section: #homeSlider 10 slide, dải cam kết, #categorySlider, 4 tab sản phẩm nổi bật, #promoBanner, khối tin tức); 14 trang sản phẩm (danh sách + 12 danh mục + chi tiết B-002N kèm modal báo giá #quoteModal); giỏ hàng và đăng nhập.</dd>
+          <dt>Ghi chú</dt><dd class="note">Nhóm sản phẩm 3.920 dòng; 2 trang tài khoản 321 dòng (gio-hang 212, dang-nhap 109).</dd>
+        </dl>
+      </article>
+      <article class="task mb-binh" data-member="Lê Thanh Bình" data-status="Hoàn thành">
+        <header class="task-head">
+          <span class="num">3</span>
+          <div class="task-title">
+            <h3>Code chính — khung &amp; toàn bộ trang quản trị (admin)</h3>
+            <p class="task-meta"><i class="who"></i>Lê Thanh Bình</p>
+          </div>
+          <span class="badge badge-done">Hoàn thành</span>
+        </header>
+        <dl class="task-body">
+          <dt>Trang / Mảng phụ trách</dt><dd class="mono">admin/ — 37 file HTML / 14.379 dòng: index.html, dang-nhap.html, include/sidebar.html, include/topbar.html, 33 trang pages/*.html; admin.js 120 dòng, login.js 41 dòng, admin.css 81 dòng</dd>
+          <dt>Nhiệm vụ cụ thể</dt><dd>Dựng giao diện quản trị: sidebar tối #240B12 + offcanvas mobile, topbar (tìm kiếm, chuông thông báo, menu tài khoản), dashboard 4 thẻ số liệu + biểu đồ progress + bảng; 12 trang danh mục bánh (catalog ảnh thật, 237 sản phẩm), nhóm sản phẩm/đơn/khách/cài đặt, nội dung/cửa hàng, hệ thống + tìm kiếm; partial nạp bằng admin.js (ADMIN_BASE, SITE_ROOT, normalizeAdminPaths, prefixSidebarIds, highlightActiveNav).</dd>
+          <dt>Ghi chú</dt><dd class="note">Là giao diện mẫu có số liệu demo, không CSDL; form đăng nhập giữ lại nhưng không ràng buộc tài khoản.</dd>
+        </dl>
+      </article>
+      <article class="task mb-binh" data-member="Lê Thanh Bình" data-status="Hoàn thành">
+        <header class="task-head">
+          <span class="num">4</span>
+          <div class="task-title">
+            <h3>Chốt kỹ thuật — rà soát &amp; kiểm thử</h3>
+            <p class="task-meta"><i class="who"></i>Lê Thanh Bình</p>
+          </div>
+          <span class="badge badge-done">Hoàn thành</span>
+        </header>
+        <dl class="task-body">
+          <dt>Trang / Mảng phụ trách</dt><dd class="mono">Toàn bộ 65 file HTML + Sheet &#x27;Tổng hợp kiến thức&#x27;</dd>
+          <dt>Nhiệm vụ cụ thể</dt><dd>Rà soát code, sửa 2 lỗi UI (sidebar active trắng, badge chuông bị menu tài khoản che), responsive 100% Bootstrap; kiểm thử 35 trang admin × 5 kích thước bằng Chrome DevTools Protocol (0 tràn ngang); chốt nội dung sheet kiến thức để nhóm trả lời bảo vệ.</dd>
+          <dt>Ghi chú</dt><dd class="note">Có thể dựng thêm slide hoặc trang báo cáo HTML nếu giáo viên yêu cầu.</dd>
+        </dl>
+      </article>
+      <article class="task mb-oanh" data-member="Lê Thị Kiều Oanh" data-status="Hoàn thành">
+        <header class="task-head">
+          <span class="num">5</span>
+          <div class="task-title">
+            <h3>Trưởng nhóm trang phụ — code chính 5 trang phụ</h3>
+            <p class="task-meta"><i class="who"></i>Lê Thị Kiều Oanh</p>
+          </div>
+          <span class="badge badge-done">Hoàn thành</span>
+        </header>
+        <dl class="task-body">
+          <dt>Trang / Mảng phụ trách</dt><dd class="mono">pages/thong-tin/he-thong-cua-hang.html (1.007), gioi-thieu.html (285), lien-he.html (188); pages/tin-tuc/tin-tuc.html (447), tin-tuc-chi-tiet.html (213)</dd>
+          <dt>Nhiệm vụ cụ thể</dt><dd>Dựng 5 trang phụ nặng nhất: hệ thống cửa hàng (bộ lọc khu vực/quận huyện + ô tìm tên, 37 thẻ cửa hàng), giới thiệu, liên hệ (form validate HTML5), tin tức (lưới bài + pagination), tin tức chi tiết (tác giả, ngày đăng, tin liên quan). Giữ header/footer chung và đúng chuẩn Bootstrap.</dd>
+          <dt>Ghi chú</dt><dd class="note">5 trang ~2.140 dòng — chiếm 75% khối trang phụ (9 trang, 2.842 dòng).</dd>
+        </dl>
+      </article>
+      <article class="task mb-oanh" data-member="Lê Thị Kiều Oanh" data-status="Đang làm">
+        <header class="task-head">
+          <span class="num">6</span>
+          <div class="task-title">
+            <h3>Trưởng nhóm trang phụ — điều phối &amp; rà soát</h3>
+            <p class="task-meta"><i class="who"></i>Lê Thị Kiều Oanh</p>
+          </div>
+          <span class="badge badge-doing">Đang làm</span>
+        </header>
+        <dl class="task-body">
+          <dt>Trang / Mảng phụ trách</dt><dd class="mono">9 trang phụ (thong-tin, tin-tuc, chinh-sach)</dd>
+          <dt>Nhiệm vụ cụ thể</dt><dd>Nhận việc từ Bình, giao 2 trang chính sách cho Thư và 2 trang nhỏ cho Uyên; thống nhất bố cục, breadcrumb, tiêu đề Georgia; rà soát bài của Thư/Uyên trước khi gửi Bình chốt; theo dõi tiến độ báo cáo của 2 bạn.</dd>
+          <dt>Ghi chú</dt><dd class="note">Thư: chinh-sach-giao-hang.html, bao-mat-thong-tin.html. Uyên: tuyen-dung.html, dieu-khoan-su-dung.html.</dd>
+        </dl>
+      </article>
+      <article class="task mb-oanh" data-member="Lê Thị Kiều Oanh" data-status="Chưa bắt đầu">
+        <header class="task-head">
+          <span class="num">7</span>
+          <div class="task-title">
+            <h3>Báo cáo — chương kỹ thuật &amp; giao diện</h3>
+            <p class="task-meta"><i class="who"></i>Lê Thị Kiều Oanh</p>
+          </div>
+          <span class="badge badge-todo">Chưa bắt đầu</span>
+        </header>
+        <dl class="task-body">
+          <dt>Trang / Mảng phụ trách</dt><dd class="mono">Tài liệu báo cáo đồ án (Word / PDF)</dd>
+          <dt>Nhiệm vụ cụ thể</dt><dd>Chương 3 — Kỹ thuật nền tảng: include web khách, partial admin, main.js, admin.js, hover.css, admin.css, Bootstrap 5.3.9 grid/component, breakpoint. Chương 4 — Thiết kế &amp; thương hiệu: màu #C5001D/#240B12/#FFFBF0, Georgia, card/bảng/form/modal/offcanvas, quy ước không viết CSS ngoài file được phép.</dd>
+          <dt>Ghi chú</dt><dd class="note">2 chương — ít hơn Thư/Uyên vì Oanh phụ trách chính phần code trang phụ.</dd>
+        </dl>
+      </article>
+      <article class="task mb-thu" data-member="Trần Ngọc Anh Thư" data-status="Hoàn thành">
+        <header class="task-head">
+          <span class="num">8</span>
+          <div class="task-title">
+            <h3>Phụ chị Oanh — code trang phụ (2 trang ngắn)</h3>
+            <p class="task-meta"><i class="who"></i>Trần Ngọc Anh Thư</p>
+          </div>
+          <span class="badge badge-done">Hoàn thành</span>
+        </header>
+        <dl class="task-body">
+          <dt>Trang / Mảng phụ trách</dt><dd class="mono">pages/chinh-sach/chinh-sach-giao-hang.html (142 dòng), pages/chinh-sach/bao-mat-thong-tin.html (205 dòng)</dd>
+          <dt>Nhiệm vụ cụ thể</dt><dd>Dựng 2 trang chính sách theo khung có sẵn: breadcrumb, tiêu đề Georgia, nội dung văn bản; giữ đúng header/footer chung; nhận việc từ chị Oanh và báo cáo lại cho Oanh.</dd>
+          <dt>Ghi chú</dt><dd class="note">Code ít (2 trang nhẹ, ~347 dòng) — phần lớn thời gian dành cho báo cáo.</dd>
+        </dl>
+      </article>
+      <article class="task mb-thu" data-member="Trần Ngọc Anh Thư" data-status="Chưa bắt đầu">
+        <header class="task-head">
+          <span class="num">9</span>
+          <div class="task-title">
+            <h3>Báo cáo — Chương 1: Mở đầu</h3>
+            <p class="task-meta"><i class="who"></i>Trần Ngọc Anh Thư</p>
+          </div>
+          <span class="badge badge-todo">Chưa bắt đầu</span>
+        </header>
+        <dl class="task-body">
+          <dt>Trang / Mảng phụ trách</dt><dd class="mono">Tài liệu báo cáo đồ án (Word / PDF) — 12-15 trang</dd>
+          <dt>Nhiệm vụ cụ thể</dt><dd>Giới thiệu đề tài, mục tiêu, phạm vi, khảo sát giao diện givralbakery, lý do chọn HTML tĩnh + Bootstrap, công nghệ sử dụng, bố cục báo cáo; mở đầu và tổng quan kết quả.</dd>
+          <dt>Ghi chú</dt><dd class="note">Lấy tóm tắt từ Sheet &#x27;Tổng hợp kiến thức&#x27; mục 1.</dd>
+        </dl>
+      </article>
+      <article class="task mb-thu" data-member="Trần Ngọc Anh Thư" data-status="Chưa bắt đầu">
+        <header class="task-head">
+          <span class="num">10</span>
+          <div class="task-title">
+            <h3>Báo cáo — Chương 2: Phân tích hệ thống</h3>
+            <p class="task-meta"><i class="who"></i>Trần Ngọc Anh Thư</p>
+          </div>
+          <span class="badge badge-todo">Chưa bắt đầu</span>
+        </header>
+        <dl class="task-body">
+          <dt>Trang / Mảng phụ trách</dt><dd class="mono">Tài liệu báo cáo đồ án (Word / PDF) — 15-20 trang</dd>
+          <dt>Nhiệm vụ cụ thể</dt><dd>Sơ đồ thư mục 65 file HTML; phân tích 2 khối web khách (28 file) + admin (37 file); danh sách 35 trang admin, 25 trang pages/; chức năng từng nhóm trang; sơ đồ luồng điều hướng; phân vai trong nhóm.</dd>
+          <dt>Ghi chú</dt><dd class="note">Có thể dùng bảng phân công trong file này để vẽ sơ đồ phân công.</dd>
+        </dl>
+      </article>
+      <article class="task mb-thu" data-member="Trần Ngọc Anh Thư" data-status="Chưa bắt đầu">
+        <header class="task-head">
+          <span class="num">11</span>
+          <div class="task-title">
+            <h3>Báo cáo — Chương 6: Kiểm thử &amp; đánh giá</h3>
+            <p class="task-meta"><i class="who"></i>Trần Ngọc Anh Thư</p>
+          </div>
+          <span class="badge badge-todo">Chưa bắt đầu</span>
+        </header>
+        <dl class="task-body">
+          <dt>Trang / Mảng phụ trách</dt><dd class="mono">Tài liệu báo cáo đồ án (Word / PDF) — 8-10 trang</dd>
+          <dt>Nhiệm vụ cụ thể</dt><dd>Quy trình kiểm thử thủ công theo checklist, bảng kiểm 35 trang admin × 5 kích thước (CDP, 0 tràn ngang), kiểm link chết, ảnh lỗi, thứ tự script; ưu/nhược điểm của cách làm.</dd>
+          <dt>Ghi chú</dt><dd class="note">Số liệu kiểm thử lấy từ phần rà soát của Bình.</dd>
+        </dl>
+      </article>
+      <article class="task mb-uyen" data-member="Lê Uyên" data-status="Hoàn thành">
+        <header class="task-head">
+          <span class="num">12</span>
+          <div class="task-title">
+            <h3>Phụ chị Oanh — code trang phụ (2 trang ngắn) &amp; dữ liệu ảnh</h3>
+            <p class="task-meta"><i class="who"></i>Lê Uyên</p>
+          </div>
+          <span class="badge badge-done">Hoàn thành</span>
+        </header>
+        <dl class="task-body">
+          <dt>Trang / Mảng phụ trách</dt><dd class="mono">pages/thong-tin/tuyen-dung.html (166 dòng), pages/chinh-sach/dieu-khoan-su-dung.html (189 dòng); assets/img/ (596 file ảnh, 125MB)</dd>
+          <dt>Nhiệm vụ cụ thể</dt><dd>Dựng 2 trang nhỏ (tuyển dụng, điều khoản sử dụng) theo khung có sẵn; rà soát ảnh toàn site, tên file, thương hiệu &#x27;Một Miếng&#x27;, ảnh lỗi; nhận việc từ chị Oanh và báo cáo lại cho Oanh.</dd>
+          <dt>Ghi chú</dt><dd class="note">Code ít (2 trang nhẹ, ~355 dòng) — phần lớn thời gian dành cho báo cáo, slide, demo.</dd>
+        </dl>
+      </article>
+      <article class="task mb-uyen" data-member="Lê Uyên" data-status="Chưa bắt đầu">
+        <header class="task-head">
+          <span class="num">13</span>
+          <div class="task-title">
+            <h3>Báo cáo — Chương 5: Trang quản trị</h3>
+            <p class="task-meta"><i class="who"></i>Lê Uyên</p>
+          </div>
+          <span class="badge badge-todo">Chưa bắt đầu</span>
+        </header>
+        <dl class="task-body">
+          <dt>Trang / Mảng phụ trách</dt><dd class="mono">Tài liệu báo cáo đồ án (Word / PDF) — 15-20 trang</dd>
+          <dt>Nhiệm vụ cụ thể</dt><dd>Kiến trúc admin 2 cột, partial sidebar/topbar, offcanvas mobile, 7 nhóm trang (Dashboard, bán hàng, sản phẩm, 12 danh mục bánh, nội dung, cửa hàng, hệ thống), dashboard &amp; biểu đồ, CRUD giả + modal #deleteModal, đăng nhập demo; giải thích vì sao chỉ là giao diện.</dd>
+          <dt>Ghi chú</dt><dd class="note">Đọc code admin/ và Sheet &#x27;Tổng hợp kiến thức&#x27; mục 11.</dd>
+        </dl>
+      </article>
+      <article class="task mb-uyen" data-member="Lê Uyên" data-status="Chưa bắt đầu">
+        <header class="task-head">
+          <span class="num">14</span>
+          <div class="task-title">
+            <h3>Báo cáo — Chương 7: Hạn chế &amp; hướng phát triển</h3>
+            <p class="task-meta"><i class="who"></i>Lê Uyên</p>
+          </div>
+          <span class="badge badge-todo">Chưa bắt đầu</span>
+        </header>
+        <dl class="task-body">
+          <dt>Trang / Mảng phụ trách</dt><dd class="mono">Tài liệu báo cáo đồ án (Word / PDF) — 5-7 trang</dd>
+          <dt>Nhiệm vụ cụ thể</dt><dd>Hạn chế: chưa có backend/CSDL, giỏ hàng chưa lưu, tìm kiếm/lọc chưa chạy, admin chỉ là giao diện mẫu, ảnh 125MB; hướng phát triển: PHP/Node + CSDL, localStorage, WebP, tách CSS, SEO. Kết luận chung của đồ án.</dd>
+          <dt>Ghi chú</dt><dd class="note">Kèm bảng so sánh ngắn gọn và lời cảm ơn.</dd>
+        </dl>
+      </article>
+      <article class="task mb-uyen" data-member="Lê Uyên" data-status="Chưa bắt đầu">
+        <header class="task-head">
+          <span class="num">15</span>
+          <div class="task-title">
+            <h3>Báo cáo — tổng hợp, thuyết trình &amp; demo</h3>
+            <p class="task-meta"><i class="who"></i>Lê Uyên</p>
+          </div>
+          <span class="badge badge-todo">Chưa bắt đầu</span>
+        </header>
+        <dl class="task-body">
+          <dt>Trang / Mảng phụ trách</dt><dd class="mono">Báo cáo hoàn chỉnh + slide + máy demo</dd>
+          <dt>Nhiệm vụ cụ thể</dt><dd>Ghép các chương, đánh số mục, mục lục, danh mục hình; làm slide 10-15 phút; kịch bản demo 65 trang (ưu tiên web khách + 10 trang admin tiêu biểu); phân vai trả lời câu hỏi bảo vệ; chạy thử local server.</dd>
+          <dt>Ghi chú</dt><dd class="note">Đề xuất chốt báo cáo và slide trước bảo vệ ít nhất 2 ngày.</dd>
+        </dl>
+      </article>
+    </div>
+    <div class="summary-card">
+      <h3><i class="bi bi-list-check"></i> Tóm tắt tiến độ & kế hoạch</h3>
+      <table><tbody><tr><td class="who-cell mb-plan">TỔNG HỢP TIẾN ĐỘ</td><td></td></tr><tr><td class="who-cell mb-binh">Lê Thanh Bình</td><td>4/4 hạng mục hoàn thành: khung dùng chung, trang chính web khách, toàn bộ 35 trang admin, rà soát &amp; kiểm thử 65 file HTML.</td></tr><tr><td class="who-cell mb-oanh">Lê Thị Kiều Oanh</td><td>3/3 hạng mục: 5 trang phụ (~2.140 dòng) hoàn thành — đang điều phối Thư/Uyên và làm 2 chương báo cáo.</td></tr><tr><td class="who-cell mb-thu">Trần Ngọc Anh Thư</td><td>Code đã xong 2 trang chính sách; còn 3 chương báo cáo (Mở đầu, Phân tích hệ thống, Kiểm thử).</td></tr><tr><td class="who-cell mb-uyen">Lê Uyên</td><td>Code đã xong 2 trang nhỏ + ảnh; còn 3 chương báo cáo (Trang quản trị, Hạn chế, tổng hợp/slide/demo).</td></tr><tr><td class="who-cell mb-plan">Kế hoạch đề xuất</td><td>Bình chốt khung + kiến thức; Oanh điều phối trang phụ; Thư &amp; Uyên mỗi người 3 chương báo cáo, nộp theo tuần. Trước bảo vệ 2 ngày: chốt báo cáo, slide, tập dượt.</td></tr></tbody></table>
+    </div>
+  </section>
+
+  <!-- ===== TAB 2: KIẾN THỨC ===== -->
+  <section class="tab" id="tab-knowledge">
+    
+    <section class="know-group">
+      <h3 class="know-title">1. Giới thiệu đồ án <span class="count">4 câu</span></h3>
+      <div class="qa-list">
+        <details class="qa">
+          <summary><span class="q">Đồ án này làm gì? Dùng công nghệ gì?</span></summary>
+          <div class="qa-body">
+            <p class="qa-answer"><strong>Trả lời ngắn:</strong> Website giới thiệu và bán bánh Một Miếng gồm 65 file HTML tĩnh (trang chủ, 25 trang trong pages/, 2 include, 37 file trang quản trị admin/), dùng HTML + Bootstrap 5.3.9 CDN, JavaScript thuần, chưa có backend/CSDL.</p>
+            <p class="qa-content"><strong>Kiến thức:</strong> Website bánh/kem thương hiệu &#x27;Một Miếng&#x27;, mô phỏng giao diện givralbakery.com.vn, viết bằng HTML tĩnh + Bootstrap 5.3.9; gồm 2 khối: website khách (28 file HTML) và trang quản trị admin/ (37 file HTML, giao diện mẫu có số liệu demo); không có build step, không package.json, không test/lint; nội dung tiếng Việt.</p>
+            <p class="qa-example"><strong>Ví dụ trong code:</strong> <code>README.md, CLAUDE.md</code></p>
+          </div>
+        </details>
+        <details class="qa">
+          <summary><span class="q">Website có bao nhiêu trang? Bao nhiêu ảnh?</span></summary>
+          <div class="qa-body">
+            <p class="qa-answer"><strong>Trả lời ngắn:</strong> 65 file HTML: 1 trang chủ + 25 trang pages/ (14 sản phẩm, 4 thông tin, 3 chính sách, 2 tài khoản, 2 tin tức) + 2 include + 37 file admin/ (index, dang-nhap, 33 pages, 2 include); 596 ảnh trong assets/img; JS/CSS: main.js, admin.js, login.js, hover.css, admin.css.</p>
+            <p class="qa-content"><strong>Kiến thức:</strong> Quy mô: 65 file HTML (28 file web khách + 37 file admin), ~22.500 dòng HTML, 596 file ảnh (125MB), 5 file JS/CSS tự viết (main.js 123, admin.js 120, login.js 41, hover.css 171, admin.css 81 dòng), 26 commit.</p>
+            <p class="qa-example"><strong>Ví dụ trong code:</strong> <code>index.html, pages/*, include/*, assets/*</code></p>
+          </div>
+        </details>
+        <details class="qa">
+          <summary><span class="q">Vì sao chọn HTML tĩnh mà không dùng WordPress/framework?</span></summary>
+          <div class="qa-body">
+            <p class="qa-answer"><strong>Trả lời ngắn:</strong> Đồ án ưu tiên học kiến thức nền tảng và hoàn thiện giao diện trong thời gian ngắn; HTML tĩnh giúp cả nhóm hiểu rõ cấu trúc, không phụ thuộc backend; nếu làm thật có thể nâng cấp lên WordPress/PHP và giữ nguyên giao diện.</p>
+            <p class="qa-content"><strong>Kiến thức:</strong> Lý do chọn HTML tĩnh + Bootstrap: dễ triển khai, không cần server backend, cả nhóm 4 người làm được nhanh, phù hợp môn học; tận dụng được hệ thống component sẵn của Bootstrap.</p>
+            <p class="qa-example"><strong>Ví dụ trong code:</strong> <code>index.html, README.md</code></p>
+          </div>
+        </details>
+        <details class="qa">
+          <summary><span class="q">Chức năng nào đã làm thật, chức năng nào chỉ dựng giao diện?</span></summary>
+          <div class="qa-body">
+            <p class="qa-answer"><strong>Trả lời ngắn:</strong> Đã chạy thật: điều hướng 65 trang, header/footer dùng chung, carousel, tabs, collapse mega menu, modal, form HTML5 validate, offcanvas menu admin. Chỉ dựng giao diện: đăng nhập, giỏ hàng, thanh toán, báo giá, liên hệ, tìm kiếm, lọc cửa hàng và toàn bộ trang quản trị (dữ liệu mẫu, không CSDL).</p>
+            <p class="qa-content"><strong>Kiến thức:</strong> Phạm vi: 5 nhóm chức năng chính — giới thiệu thương hiệu, danh mục &amp; chi tiết sản phẩm, tin tức, tài khoản/giỏ hàng và trang quản trị (giao diện mẫu); các form chưa gửi dữ liệu đi đâu.</p>
+            <p class="qa-example"><strong>Ví dụ trong code:</strong> <code>pages/**, include/header.html, include/footer.html</code></p>
+          </div>
+        </details></div></section>
+    <section class="know-group">
+      <h3 class="know-title">2. Cấu trúc &amp; tổ chức mã nguồn <span class="count">4 câu</span></h3>
+      <div class="qa-list">
+        <details class="qa">
+          <summary><span class="q">Trình bày cấu trúc thư mục dự án?</span></summary>
+          <div class="qa-body">
+            <p class="qa-answer"><strong>Trả lời ngắn:</strong> Gốc có index.html và README.md; pages/ có 5 nhóm thư mục con tổng 25 trang; include/ có header/footer dùng chung; assets/ có js/main.js, css/hover.css và img/ (logo, san-pham, givral, icons); admin/ có 35 trang (index + dang-nhap + 33 pages trong 7 nhóm), include/sidebar.html + topbar.html, assets/js/admin.js, login.js, assets/css/admin.css.</p>
+            <p class="qa-content"><strong>Kiến thức:</strong> Sơ đồ thư mục: index.html ở gốc; pages/ chia nhóm (san-pham, thong-tin, chinh-sach, tai-khoan, tin-tuc); include/ chứa partial header.html, footer.html; assets/ chứa css, js, img, vendor; admin/ là khối quản trị riêng (index.html, dang-nhap.html, pages/, include/, assets/).</p>
+            <p class="qa-example"><strong>Ví dụ trong code:</strong> <code>Cây thư mục trong README.md</code></p>
+          </div>
+        </details>
+        <details class="qa">
+          <summary><span class="q">Một trang HTML chuẩn gồm những phần nào?</span></summary>
+          <div class="qa-body">
+            <p class="qa-answer"><strong>Trả lời ngắn:</strong> Gồm DOCTYPE html, html lang=&#x27;vi&#x27;, head (charset utf-8, viewport, title, link Bootstrap CSS, Bootstrap Icons), body chứa 2 div #site-header/#site-footer (admin thì #adminSidebar/#adminMobileSidebar/#adminTopbar), main, rồi 3 thẻ script: Popper, Bootstrap JS, main.js (admin: admin.js).</p>
+            <p class="qa-content"><strong>Kiến thức:</strong> HTML5: tài liệu gồm DOCTYPE, thẻ html/head/body, main, section, nav, header, footer; mỗi trang có title riêng (&#x27;... - Một Miếng&#x27;), meta charset UTF-8, meta viewport cho responsive. Trang admin dùng cùng cấu trúc nhưng thay main.js bằng admin.js và 3 div #adminSidebar/#adminMobileSidebar/#adminTopbar.</p>
+            <p class="qa-example"><strong>Ví dụ trong code:</strong> <code>index.html, pages/*/*.html</code></p>
+          </div>
+        </details>
+        <details class="qa">
+          <summary><span class="q">Vì sao đặt tên file không dấu, viết thường, gạch nối?</span></summary>
+          <div class="qa-body">
+            <p class="qa-answer"><strong>Trả lời ngắn:</strong> Để URL thân thiện, tránh lỗi mã hóa ký tự có dấu, dễ gõ và dễ quản lý; cũng tốt cho SEO khi triển khai thật.</p>
+            <p class="qa-content"><strong>Kiến thức:</strong> Tên file/thư mục dùng tiếng Việt không dấu, gạch nối: san-pham-chi-tiet.html, he-thong-cua-hang.html, chinh-sach-giao-hang.html.</p>
+            <p class="qa-example"><strong>Ví dụ trong code:</strong> <code>pages/san-pham/, pages/thong-tin/</code></p>
+          </div>
+        </details>
+        <details class="qa">
+          <summary><span class="q">Vì sao có trang dùng ../../ còn trang chủ không?</span></summary>
+          <div class="qa-body">
+            <p class="qa-answer"><strong>Trả lời ngắn:</strong> Vì trang nằm sâu 2 cấp trong pages/&lt;nhóm&gt;/ nên phải lùi 2 cấp (../../) để về gốc repo; main.js tính BASE_PATH từ đường dẫn script nên tự chuẩn hóa cho từng trang.</p>
+            <p class="qa-content"><strong>Kiến thức:</strong> Đường dẫn tương đối nhiều cấp: trang ở gốc dùng &#x27;assets/...&#x27;, trang trong pages/&lt;nhóm&gt;/ dùng &#x27;../../assets/...&#x27;.</p>
+            <p class="qa-example"><strong>Ví dụ trong code:</strong> <code>index.html vs pages/san-pham/san-pham.html</code></p>
+          </div>
+        </details></div></section>
+    <section class="know-group">
+      <h3 class="know-title">3. Hệ thống include (trọng tâm) <span class="count">8 câu</span></h3>
+      <div class="qa-list">
+        <details class="qa">
+          <summary><span class="q">Vì sao phải tách header/footer thành file dùng chung?</span></summary>
+          <div class="qa-body">
+            <p class="qa-answer"><strong>Trả lời ngắn:</strong> Để sửa một chỗ áp dụng cho cả 28 trang web khách và 37 trang admin, tránh lặp code và lệch giao diện; giảm dung lượng mã nguồn, dễ bảo trì.</p>
+            <p class="qa-content"><strong>Kiến thức:</strong> Header và footer dùng chung nằm ở include/header.html và include/footer.html; mỗi trang chỉ có 2 thẻ chứa &lt;div id=&#x27;site-header&#x27;&gt;&lt;/div&gt; và &lt;div id=&#x27;site-footer&#x27;&gt;&lt;/div&gt;. Khối admin cũng có partial riêng: admin/include/sidebar.html và admin/include/topbar.html.</p>
+            <p class="qa-example"><strong>Ví dụ trong code:</strong> <code>include/header.html, include/footer.html, các trang</code></p>
+          </div>
+        </details>
+        <details class="qa">
+          <summary><span class="q">Header/footer được nạp lên trang như thế nào?</span></summary>
+          <div class="qa-body">
+            <p class="qa-answer"><strong>Trả lời ngắn:</strong> main.js đợi DOM sẵn sàng, dùng fetch() đọc file HTML partial, gán vào innerHTML của #site-header/#site-footer, sau đó chuẩn hóa đường dẫn và gắn xử lý cho nút cuộn danh mục. Không có framework, chỉ JS thuần (DOM API + fetch). Admin dùng cùng cách nhưng với admin.js: loadAdminPartial(&#x27;#adminSidebar&#x27;, &#x27;include/sidebar.html&#x27;), topbar và bản mobile.</p>
+            <p class="qa-content"><strong>Kiến thức:</strong> Cơ chế nạp: sự kiện DOMContentLoaded → loadPartial(&#x27;#site-header&#x27;, &#x27;include/header.html&#x27;) → fetch() lấy text → target.innerHTML = text → normalizePartialPaths() chuẩn hóa href/src/action/url() → initCategoryMenuScroll() gắn sự kiện cuộn.</p>
+            <p class="qa-example"><strong>Ví dụ trong code:</strong> <code>assets/js/main.js — loadPartial()</code></p>
+          </div>
+        </details>
+        <details class="qa">
+          <summary><span class="q">Làm sao header/footer dùng được ở cả trang gốc lẫn trang trong thư mục con?</span></summary>
+          <div class="qa-body">
+            <p class="qa-answer"><strong>Trả lời ngắn:</strong> main.js xác định độ sâu trang từ URL của chính thẻ script, tạo biến BASE_PATH; mọi đường dẫn tương đối trong partial (href, src, action, url() trong style) được ghép BASE_PATH nên luôn trỏ đúng ảnh/link.</p>
+            <p class="qa-content"><strong>Kiến thức:</strong> BASE_PATH: lấy từ currentScript.src, cắt phần &#x27;assets/js/main.js&#x27; để được tiền tố &#x27;assets/&#x27; hoặc &#x27;../../assets/&#x27;; mọi đường dẫn trong partial được ghép tiền tố này.</p>
+            <p class="qa-example"><strong>Ví dụ trong code:</strong> <code>assets/js/main.js — currentScript, BASE_PATH</code></p>
+          </div>
+        </details>
+        <details class="qa">
+          <summary><span class="q">Vì sao phải kiểm tra đường dẫn trước khi ghép BASE_PATH?</span></summary>
+          <div class="qa-body">
+            <p class="qa-answer"><strong>Trả lời ngắn:</strong> Để không làm hỏng link ngoài (https://..., mailto:...), anchor (#) hoặc đường dẫn tuyệt đối; chỉ áp dụng cho link nội bộ tương đối như assets/..., pages/....</p>
+            <p class="qa-content"><strong>Kiến thức:</strong> Hàm isRelativePath(): bỏ qua rỗng, #, đường dẫn tuyệt đối &#x27;/&#x27;, URL ngoài (http, https, mailto, tel, data, javascript) và &#x27;//&#x27;; chỉ chuẩn hóa đường dẫn nội bộ. resolveFromRoot() ghép BASE_PATH + path.</p>
+            <p class="qa-example"><strong>Ví dụ trong code:</strong> <code>assets/js/main.js — isRelativePath(), resolveFromRoot()</code></p>
+          </div>
+        </details>
+        <details class="qa">
+          <summary><span class="q">Vì sao phải xử lý cả style=&quot;background-image: url(...)&quot;?</span></summary>
+          <div class="qa-body">
+            <p class="qa-answer"><strong>Trả lời ngắn:</strong> Vì header/footer có ảnh nền khai báo bằng inline style (bg-noti.svg, bg-ft.png); URL trong CSS inline cũng là đường dẫn tương đối nên phải ghép BASE_PATH giống href/src.</p>
+            <p class="qa-content"><strong>Kiến thức:</strong> normalizePartialPaths(): dùng querySelectorAll cho các thuộc tính href/src/action; ngoài ra dùng regex thay url(...) trong style attribute (ảnh nền bg-ft.png, bg-noti.svg...).</p>
+            <p class="qa-example"><strong>Ví dụ trong code:</strong> <code>assets/js/main.js — normalizePartialPaths()</code></p>
+          </div>
+        </details>
+        <details class="qa">
+          <summary><span class="q">Vì sao mở file index.html trực tiếp thì mất header/footer?</span></summary>
+          <div class="qa-body">
+            <p class="qa-answer"><strong>Trả lời ngắn:</strong> Vì main.js dùng fetch() để đọc file include; trình duyệt chặn fetch với giao thức file:// (CORS/origin null). Mở bằng http://localhost:8000 từ python3 -m http.server thì fetch chạy bình thường; admin cũng cần chạy cùng local server.</p>
+            <p class="qa-content"><strong>Kiến thức:</strong> Bắt buộc chạy qua local server (python3 -m http.server): fetch() file local qua giao thức file:// bị trình duyệt chặn CORS, khi đó header/footer (và sidebar/topbar admin) sẽ không hiện.</p>
+            <p class="qa-example"><strong>Ví dụ trong code:</strong> <code>README.md, CLAUDE.md</code></p>
+          </div>
+        </details>
+        <details class="qa">
+          <summary><span class="q">Vì sao Bootstrap JS phải nạp trước main.js?</span></summary>
+          <div class="qa-body">
+            <p class="qa-answer"><strong>Trả lời ngắn:</strong> Vì header/footer có component Bootstrap (collapse mega menu, modal, carousel); Bootstrap cần Popper cho dropdown/tooltip. Nạp đúng thứ tự Popper → Bootstrap → main.js (hoặc admin.js) để khi partial được chèn vào thì component đã khởi tạo được. Trang admin có thêm dropdown tài khoản, offcanvas và modal nên càng phải giữ thứ tự này.</p>
+            <p class="qa-content"><strong>Kiến thức:</strong> Thứ tự nạp script bắt buộc: 1) Popper.js, 2) Bootstrap bundle JS 5.3.9, 3) assets/js/main.js (admin: admin/assets/js/admin.js, login.js ở trang đăng nhập); phải đặt cuối &lt;/body&gt;.</p>
+            <p class="qa-example"><strong>Ví dụ trong code:</strong> <code>index.html, pages/*/*.html — 3 thẻ script cuối trang</code></p>
+          </div>
+        </details>
+        <details class="qa">
+          <summary><span class="q">Header chèn vào trang có bị cách ly không? Có xung đột CSS không?</span></summary>
+          <div class="qa-body">
+            <p class="qa-answer"><strong>Trả lời ngắn:</strong> Không cách ly — innerHTML đưa HTML vào thẳng DOM trang, nên dùng chung CSS Bootstrap; cần đặt tên id/class riêng (megaMenuPanel, categoryMenu, site-header...) để tránh trùng.</p>
+            <p class="qa-content"><strong>Kiến thức:</strong> Partial chạy trong cùng context trang, không shadow DOM/iframe → dùng chung CSS Bootstrap đã nạp ở trang; class/id trong partial phải tránh trùng với nội dung trang.</p>
+            <p class="qa-example"><strong>Ví dụ trong code:</strong> <code>include/header.html, assets/css/hover.css</code></p>
+          </div>
+        </details></div></section>
+    <section class="know-group">
+      <h3 class="know-title">4. Bootstrap 5.3.9 &amp; giao diện <span class="count">10 câu</span></h3>
+      <div class="qa-list">
+        <details class="qa">
+          <summary><span class="q">Vì sao dùng CDN thay vì tải Bootstrap về máy?</span></summary>
+          <div class="qa-body">
+            <p class="qa-answer"><strong>Trả lời ngắn:</strong> CDN giúp nhúng nhanh, có sẵn bản vá và cache sẵn ở trình duyệt; nhược điểm là cần Internet. Có thể tải về assets/vendor/ để chạy offline nếu cần (thư mục vendor đã có sẵn nhưng đang trống).</p>
+            <p class="qa-content"><strong>Kiến thức:</strong> Bootstrap nạp qua CDN jsdelivr: bootstrap@5.3.9 (CSS + JS) và Bootstrap Icons 1.11.3; không có file CSS riêng ngoài hover.css (web khách) và admin/assets/css/admin.css (chỉ hover + scrollbar); không dùng kênh/phiên bản khác theo quy ước dự án.</p>
+            <p class="qa-example"><strong>Ví dụ trong code:</strong> <code>index.html — link CSS, script cuối trang</code></p>
+          </div>
+        </details>
+        <details class="qa">
+          <summary><span class="q">Giải thích hệ thống grid của Bootstrap?</span></summary>
+          <div class="qa-body">
+            <p class="qa-answer"><strong>Trả lời ngắn:</strong> Bootstrap chia hàng thành 12 cột; col-* quy định chiếm bao nhiêu cột ở mỗi breakpoint (sm&gt;=576px, md&gt;=768px, lg&gt;=992px, xl&gt;=1200px). Ví dụ col-6 col-md-4 col-lg-3: 2 cột trên điện thoại, 3 cột tablet, 4 cột desktop.</p>
+            <p class="qa-content"><strong>Kiến thức:</strong> Grid system: container &gt; row &gt; col-*; dùng col-6 col-md-4 col-lg-3 cho lưới sản phẩm (2 cột điện thoại, 3 cột tablet, 4 cột desktop); col-md-6, col-lg-8/4 cho bố cục 2 cột.</p>
+            <p class="qa-example"><strong>Ví dụ trong code:</strong> <code>index.html, pages/san-pham/*.html</code></p>
+          </div>
+        </details>
+        <details class="qa">
+          <summary><span class="q">Carousel hoạt động nhờ đâu? Làm sao thêm slide mới?</span></summary>
+          <div class="qa-body">
+            <p class="qa-answer"><strong>Trả lời ngắn:</strong> Nhờ Bootstrap JS và các thuộc tính data-bs-ride/interval/slide. Muốn thêm slide: thêm 1 .carousel-item trong .carousel-inner, cập nhật số nút .carousel-indicators cho khớp và thêm data-bs-target đúng id.</p>
+            <p class="qa-content"><strong>Kiến thức:</strong> Carousel: #homeSlider (10 slide, carousel-fade, data-bs-ride=&#x27;carousel&#x27;, data-bs-interval=&#x27;5000&#x27;), #categorySlider, #promoBanner (interval 4000), #newsHero; nút prev/next dùng data-bs-slide; số indicator phải khớp số slide.</p>
+            <p class="qa-example"><strong>Ví dụ trong code:</strong> <code>index.html, pages/tin-tuc/tin-tuc.html</code></p>
+          </div>
+        </details>
+        <details class="qa">
+          <summary><span class="q">Tab sản phẩm nổi bật hoạt động thế nào?</span></summary>
+          <div class="qa-body">
+            <p class="qa-answer"><strong>Trả lời ngắn:</strong> Bootstrap JS lắng nghe click vào nút data-bs-toggle=&#x27;tab&#x27;, ẩn .tab-pane cũ và hiện pane có id khớp data-bs-target; tab đầu có .show.active để hiện sẵn khi vào trang.</p>
+            <p class="qa-content"><strong>Kiến thức:</strong> Tabs sản phẩm nổi bật: nav/button data-bs-toggle=&#x27;tab&#x27; data-bs-target=&#x27;#tab-...&#x27;; 4 tab — tab-banh-bap (active), tab-jelly, tab-banh-nuong, tab-gelato; mỗi tab là .tab-pane (.fade, .show.active).</p>
+            <p class="qa-example"><strong>Ví dụ trong code:</strong> <code>index.html dòng 292-520</code></p>
+          </div>
+        </details>
+        <details class="qa">
+          <summary><span class="q">Mega menu mở bằng gì? Có phải JavaScript tự viết không?</span></summary>
+          <div class="qa-body">
+            <p class="qa-answer"><strong>Trả lời ngắn:</strong> Mở bằng component Collapse của Bootstrap qua data-bs-toggle/data-bs-target, không tự viết JS; nội dung mega menu viết sẵn trong header.html, mặc định ẩn.</p>
+            <p class="qa-content"><strong>Kiến thức:</strong> Collapse mega menu: nút &#x27;Menu&#x27; có data-bs-toggle=&#x27;collapse&#x27; data-bs-target=&#x27;#megaMenuPanel&#x27;; bảng xổ xuống 3 cột (menu chính, sản phẩm nổi bật, mạng xã hội), nền ảnh bg-noti.svg.</p>
+            <p class="qa-example"><strong>Ví dụ trong code:</strong> <code>include/header.html</code></p>
+          </div>
+        </details>
+        <details class="qa">
+          <summary><span class="q">Modal báo giá hoạt động thế nào?</span></summary>
+          <div class="qa-body">
+            <p class="qa-answer"><strong>Trả lời ngắn:</strong> Bấm nút &#x27;Gửi yêu cầu báo giá&#x27; → Bootstrap mở modal (phủ tối nền, chặn cuộn). Modal chứa form Họ tên, SĐT, Email, Yêu cầu, ghi chú, sản phẩm ẩn (input hidden tên sản phẩm); đóng bằng nút X hoặc data-bs-dismiss.</p>
+            <p class="qa-content"><strong>Kiến thức:</strong> Modal #quoteModal trên trang chi tiết: .modal.fade, .modal-dialog.modal-lg.modal-dialog-centered.modal-dialog-scrollable, nút mở data-bs-toggle=&#x27;modal&#x27; data-bs-target=&#x27;#quoteModal&#x27;, nút đóng data-bs-dismiss=&#x27;modal&#x27;.</p>
+            <p class="qa-example"><strong>Ví dụ trong code:</strong> <code>pages/san-pham/san-pham-chi-tiet.html dòng 203+</code></p>
+          </div>
+        </details>
+        <details class="qa">
+          <summary><span class="q">Breadcrumb để làm gì?</span></summary>
+          <div class="qa-body">
+            <p class="qa-answer"><strong>Trả lời ngắn:</strong> Là thanh đường dẫn cho người dùng biết mình đang ở đâu (Trang chủ &gt; Sản phẩm &gt; Bánh Kem) và bấm quay lại nhanh; cũng giúp SEO hiểu cấu trúc trang.</p>
+            <p class="qa-content"><strong>Kiến thức:</strong> Breadcrumb: &lt;nav aria-label=&#x27;breadcrumb&#x27;&gt;&lt;ol class=&#x27;breadcrumb&#x27;&gt;... dùng ở hầu hết trang con để chỉ đường quay lại; aria-current=&#x27;page&#x27; đánh dấu trang hiện tại.</p>
+            <p class="qa-example"><strong>Ví dụ trong code:</strong> <code>pages/san-pham/*.html, pages/tin-tuc/*.html</code></p>
+          </div>
+        </details>
+        <details class="qa">
+          <summary><span class="q">Kể tên các component Bootstrap đang dùng trong bài?</span></summary>
+          <div class="qa-body">
+            <p class="qa-answer"><strong>Trả lời ngắn:</strong> Carousel, tabs, collapse, modal, breadcrumb, badge, pagination, alert, table-responsive, input-group, form, grid, button, card, navbar; cùng nhiều utility (d-flex, gap-*, rounded-*, shadow-*, fw-*, text-uppercase, mb-*, py-*).</p>
+            <p class="qa-content"><strong>Kiến thức:</strong> Badge (số lượng giỏ hàng trên header), pagination (trang tin tức), alert (thông báo), table-responsive (bảng giỏ hàng, bảng so sánh), input-group (ô tìm kiếm, nút +/-, mật khẩu), form-control/form-select/form-check.</p>
+            <p class="qa-example"><strong>Ví dụ trong code:</strong> <code>include/header.html, pages/tai-khoan/gio-hang.html, pages/tin-tuc/tin-tuc.html</code></p>
+          </div>
+        </details>
+        <details class="qa">
+          <summary><span class="q">Website có responsive không? Làm sao?</span></summary>
+          <div class="qa-body">
+            <p class="qa-answer"><strong>Trả lời ngắn:</strong> Có. Nhờ meta viewport + grid responsive + class hiển thị theo breakpoint (d-none d-md-block), ảnh img-fluid; ẩn/hiện khối phù hợp điện thoại và máy tính mà không viết media query riêng. Admin: sidebar d-none d-lg-block, menu mobile bằng offcanvas d-lg-none.</p>
+            <p class="qa-content"><strong>Kiến thức:</strong> Responsive: dùng breakpoint md/lg trong grid và tiện ích (d-none d-md-block, flex-sm-row, flex-md-row); meta viewport có ở cả 65 trang; ảnh dùng img-fluid/ratio, object-fit; admin thêm sidebar desktop/offcanvas mobile theo breakpoint lg.</p>
+            <p class="qa-example"><strong>Ví dụ trong code:</strong> <code>include/header.html, pages/**</code></p>
+          </div>
+        </details>
+        <details class="qa">
+          <summary><span class="q">Class d-flex, gap-3, rounded-pill có tác dụng gì?</span></summary>
+          <div class="qa-body">
+            <p class="qa-answer"><strong>Trả lời ngắn:</strong> d-flex biến khối thành Flexbox; gap-3 tạo khoảng cách 1rem giữa con; rounded-pill bo tròn dạng viên thuốc; đây là utility class của Bootstrap giúp dựng giao diện không cần CSS riêng.</p>
+            <p class="qa-content"><strong>Kiến thức:</strong> Tiện ích hay dùng: d-flex/gap-*/justify-content-*/align-items-* (Flexbox), position-absolute/relative, rounded-pill/rounded-4, shadow-sm, fw-bold, text-secondary, text-uppercase, text-nowrap, overflow-hidden, bg-danger.</p>
+            <p class="qa-example"><strong>Ví dụ trong code:</strong> <code>include/header.html, include/footer.html</code></p>
+          </div>
+        </details></div></section>
+    <section class="know-group">
+      <h3 class="know-title">5. CSS tùy chỉnh &amp; thương hiệu <span class="count">5 câu</span></h3>
+      <div class="qa-list">
+        <details class="qa">
+          <summary><span class="q">Vì sao không viết CSS riêng? Bài có dùng CSS tùy chỉnh không?</span></summary>
+          <div class="qa-body">
+            <p class="qa-answer"><strong>Trả lời ngắn:</strong> Cả nhóm dựng 100% bằng Bootstrap utilities + inline style cho màu thương hiệu; chỉ 2 file CSS được phép: hover.css (web khách) và admin.css (admin) cho hiệu ứng hover + thanh cuộn. Không có &lt;style&gt;, không class tự đặt.</p>
+            <p class="qa-content"><strong>Kiến thức:</strong> Quy ước dự án: KHÔNG viết CSS mới ngoài file được phép — web khách chỉ hover.css, admin chỉ admin.css (đều chỉ chứa hiệu ứng hover + thanh cuộn, dùng selector class Bootstrap có sẵn); không &lt;style&gt;, không class tự đặt.</p>
+            <p class="qa-example"><strong>Ví dụ trong code:</strong> <code>CLAUDE.md, assets/css/hover.css</code></p>
+          </div>
+        </details>
+        <details class="qa">
+          <summary><span class="q">Trong hover.css có những hiệu ứng gì? Làm sao chạy được?</span></summary>
+          <div class="qa-body">
+            <p class="qa-answer"><strong>Trả lời ngắn:</strong> Là CSS thuần dùng selector Bootstrap: transition khi hover card, logo, nút, link, ảnh bảng giỏ hàng và định dạng thanh cuộn; được nhúng bằng link rel=&#x27;stylesheet&#x27; sau Bootstrap CSS ở các trang.</p>
+            <p class="qa-content"><strong>Kiến thức:</strong> hover.css: .card.h-100:hover nhấc lên translateY(-4px), đổ bóng, ảnh .card-img-top scale(1.05), tiêu đề đổi màu #C5001D; .btn:hover nhấc nhẹ; .btn.border-0:hover giữ nguyên; đảo màu nút đỏ/viền; ::-webkit-scrollbar + scrollbar-color.</p>
+            <p class="qa-example"><strong>Ví dụ trong code:</strong> <code>assets/css/hover.css</code></p>
+          </div>
+        </details>
+        <details class="qa">
+          <summary><span class="q">Màu chủ đạo của website? Lấy ở đâu?</span></summary>
+          <div class="qa-body">
+            <p class="qa-answer"><strong>Trả lời ngắn:</strong> Đỏ #C5001D là màu nhận diện &#x27;Một Miếng&#x27;, kết hợp nền kem sáng #FFFBF0/#FDF5E9 và hồng nhạt #FFE9ED; màu khai báo inline style vì Bootstrap không có sẵn màu thương hiệu.</p>
+            <p class="qa-content"><strong>Kiến thức:</strong> Màu thương hiệu: đỏ #C5001D (nền footer, nút, tiêu đề, viền trái, mục sidebar active); nền kem #FFFBF0, #FDF5E9 (header, section); hồng nhạt #FFE9ED; chữ tối #240B12 (cũng là nền sidebar admin); admin dùng thêm bg-light cho nền trang và bảng/form trắng; nền ảnh slc-grid.svg ở đầu trang, bg-noti.svg mega menu, bg-ft.png footer.</p>
+            <p class="qa-example"><strong>Ví dụ trong code:</strong> <code>include/header.html, include/footer.html, index.html</code></p>
+          </div>
+        </details>
+        <details class="qa">
+          <summary><span class="q">Vì sao tiêu đề dùng font Georgia?</span></summary>
+          <div class="qa-body">
+            <p class="qa-answer"><strong>Trả lời ngắn:</strong> Tạo nét sang trọng, cổ điển giống thương hiệu bánh cao cấp; Bootstrap không có class riêng nên nhóm khai báo inline font-family: Georgia, serif cho các tiêu đề.</p>
+            <p class="qa-content"><strong>Kiến thức:</strong> Typography: tiêu đề lớn dùng font-family Georgia, serif (148 chỗ, inline style); nội dung dùng font hệ thống Bootstrap; icon dùng Bootstrap Icons (bi bi-*).</p>
+            <p class="qa-example"><strong>Ví dụ trong code:</strong> <code>index.html, include/header.html</code></p>
+          </div>
+        </details>
+        <details class="qa">
+          <summary><span class="q">Sao không tách màu ra biến CSS? Đánh giá giải pháp?</span></summary>
+          <div class="qa-body">
+            <p class="qa-answer"><strong>Trả lời ngắn:</strong> Do quy ước dự án không tạo CSS riêng nên nhóm dùng inline style cho vài giá trị thương hiệu. Đây là điểm yếu cần cải thiện: nên thêm file CSS/biến (--bs-primary) hoặc class riêng để đổi màu đồng bộ, giảm lặp.</p>
+            <p class="qa-content"><strong>Kiến thức:</strong> Inline style khá nhiều (~1.531 chỗ) cho màu, kích thước ảnh, font tiêu đề; đây là chủ trương &#x27;không thêm file CSS&#x27; — đánh đổi: nhanh nhưng khó bảo trì khi đổi hàng loạt.</p>
+            <p class="qa-example"><strong>Ví dụ trong code:</strong> <code>các trang HTML</code></p>
+          </div>
+        </details></div></section>
+    <section class="know-group">
+      <h3 class="know-title">6. JavaScript &amp; tương tác <span class="count">6 câu</span></h3>
+      <div class="qa-list">
+        <details class="qa">
+          <summary><span class="q">Đồ án dùng JavaScript gì? Có dùng React/jQuery không?</span></summary>
+          <div class="qa-body">
+            <p class="qa-answer"><strong>Trả lời ngắn:</strong> Không. Chỉ JavaScript thuần + Bootstrap JS. JS tự viết nằm trong main.js (fetch partial, chuẩn hóa đường dẫn, cuộn danh mục) và admin.js (partial sidebar/topbar, active menu) + login.js (form đăng nhập admin); ngoài ra 1 đoạn onclick đổi type password/text ở trang đăng nhập web khách.</p>
+            <p class="qa-content"><strong>Kiến thức:</strong> JavaScript thuần (vanilla), không dùng thư viện/framework ngoài Bootstrap: 3 file JS tự viết — assets/js/main.js (123 dòng), admin/assets/js/admin.js (120 dòng), admin/assets/js/login.js (41 dòng); các đoạn inline duy nhất là nút hiện/ẩn mật khẩu ở trang đăng nhập web khách.</p>
+            <p class="qa-example"><strong>Ví dụ trong code:</strong> <code>assets/js/main.js, pages/tai-khoan/dang-nhap.html</code></p>
+          </div>
+        </details>
+        <details class="qa">
+          <summary><span class="q">Nút mũi tên cuộn danh mục hoạt động ra sao?</span></summary>
+          <div class="qa-body">
+            <p class="qa-answer"><strong>Trả lời ngắn:</strong> Khi bấm, JS đọc data-category-scroll (hướng), cuộn ngang 240px mượt; lắng nghe sự kiện scroll và resize để kiểm tra scrollLeft ở đầu/cuối, khi đó disable nút và giảm opacity; dùng scrollWidth/clientWidth để tính giới hạn.</p>
+            <p class="qa-content"><strong>Kiến thức:</strong> initCategoryMenuScroll(): thanh danh mục ngang #categoryMenu cuộn bằng 2 nút data-category-scroll=&#x27;-1&#x27;/&#x27;1&#x27;; scrollBy({left: direction*240, behavior:&#x27;smooth&#x27;}); nút tự disable + opacity-25 khi chạm đầu/cuối; cập nhật lại khi scroll/resize.</p>
+            <p class="qa-example"><strong>Ví dụ trong code:</strong> <code>assets/js/main.js — initCategoryMenuScroll()</code></p>
+          </div>
+        </details>
+        <details class="qa">
+          <summary><span class="q">Chức năng hiện mật khẩu làm thế nào?</span></summary>
+          <div class="qa-body">
+            <p class="qa-answer"><strong>Trả lời ngắn:</strong> Đoạn onclick lấy phần tử input, đảo type giữa &#x27;password&#x27; và &#x27;text&#x27;, đổi luôn class icon của nút giữa bi-eye và bi-eye-slash; đây là tương tác mã hóa đơn giản ngay trong HTML.</p>
+            <p class="qa-content"><strong>Kiến thức:</strong> Nút hiện/ẩn mật khẩu: onclick đổi input#loginPassword type password ↔ text và đổi icon bi-eye ↔ bi-eye-slash.</p>
+            <p class="qa-example"><strong>Ví dụ trong code:</strong> <code>pages/tai-khoan/dang-nhap.html dòng 53</code></p>
+          </div>
+        </details>
+        <details class="qa">
+          <summary><span class="q">Ô tìm kiếm đã hoạt động chưa? Muốn lọc sản phẩm thì làm sao?</span></summary>
+          <div class="qa-body">
+            <p class="qa-answer"><strong>Trả lời ngắn:</strong> Form gửi đúng tham số ?q= lên trang danh sách sản phẩm, nhưng hiện chưa có code JS đọc URLSearchParams để lọc. Cách làm tiếp: đọc ?q= rồi ẩn các .card không khớp tên sản phẩm.</p>
+            <p class="qa-content"><strong>Kiến thức:</strong> Tìm kiếm: form GET ở header action=&#x27;pages/san-pham/san-pham.html&#x27; với name=&#x27;q&#x27; → trình duyệt tạo URL ?q=...; hiện tại trang sản phẩm chưa đọc tham số q để lọc.</p>
+            <p class="qa-example"><strong>Ví dụ trong code:</strong> <code>include/header.html — form role=&#x27;search&#x27;</code></p>
+          </div>
+        </details>
+        <details class="qa">
+          <summary><span class="q">Form liên hệ/đăng nhập đã gửi đi chưa?</span></summary>
+          <div class="qa-body">
+            <p class="qa-answer"><strong>Trả lời ngắn:</strong> Chưa. Các form chỉ có giao diện và kiểm tra phía trình duyệt (HTML5 validation). Muốn hoạt động cần backend (PHP/Node) hoặc dịch vụ như Formspree; nhóm ghi rõ đây là phần thiết kế giao diện.</p>
+            <p class="qa-content"><strong>Kiến thức:</strong> Form khác: đăng nhập, liên hệ, báo giá, giỏ hàng, hệ thống cửa hàng — mới dựng HTML + thuộc tính validate (required, maxlength, minlength, pattern, type=&#x27;tel&#x27;/&#x27;email&#x27;, novalidate); chưa có JS gửi dữ liệu.</p>
+            <p class="qa-example"><strong>Ví dụ trong code:</strong> <code>pages/tai-khoan/dang-nhap.html, pages/thong-tin/lien-he.html, pages/thong-tin/he-thong-cua-hang.html</code></p>
+          </div>
+        </details>
+        <details class="qa">
+          <summary><span class="q">Bộ lọc cửa hàng hoạt động thế nào?</span></summary>
+          <div class="qa-body">
+            <p class="qa-answer"><strong>Trả lời ngắn:</strong> Hiện mới hiển thị đẹp, chưa lọc. Nếu làm tiếp: mỗi thẻ cửa hàng gắn data-region/data-ward, NGHE sự kiện change/input để ẩn các thẻ không khớp; đơn giản và không cần backend.</p>
+            <p class="qa-content"><strong>Kiến thức:</strong> Trang hệ thống cửa hàng có bộ lọc giao diện (select #storeRegion, #storeWard, input #storeKeyword name=&#x27;mona_search&#x27;) nhưng chưa có JS lọc danh sách cửa hàng theo điều kiện.</p>
+            <p class="qa-example"><strong>Ví dụ trong code:</strong> <code>pages/thong-tin/he-thong-cua-hang.html dòng 64-120</code></p>
+          </div>
+        </details></div></section>
+    <section class="know-group">
+      <h3 class="know-title">7. Chức năng từng trang <span class="count">9 câu</span></h3>
+      <div class="qa-list">
+        <details class="qa">
+          <summary><span class="q">Trang chủ gồm những khối nào?</span></summary>
+          <div class="qa-body">
+            <p class="qa-answer"><strong>Trả lời ngắn:</strong> Từ trên xuống: slider chính, dải cam kết, slider giới thiệu danh mục, tab sản phẩm nổi bật, banner ưu đãi, khu vực tin tức; ngoài ra header/footer nạp từ include.</p>
+            <p class="qa-content"><strong>Kiến thức:</strong> Trang chủ (index.html, 775 dòng, 7 section): carousel #homeSlider 10 slide → dải cam kết đỏ → carousel danh mục #categorySlider → tabs &#x27;Sản Phẩm Nổi Bật&#x27; (4 tab) → banner ưu đãi #promoBanner → khối tin tức/ưu đãi → footer.</p>
+            <p class="qa-example"><strong>Ví dụ trong code:</strong> <code>index.html</code></p>
+          </div>
+        </details>
+        <details class="qa">
+          <summary><span class="q">Nhóm trang sản phẩm gồm những trang nào? Khác nhau ra sao?</span></summary>
+          <div class="qa-body">
+            <p class="qa-answer"><strong>Trả lời ngắn:</strong> Trang danh sách hiển thị toàn bộ/lưới sản phẩm; 12 trang danh mục mỗi trang 1 loại bánh (dùng chung 1 bố cục lưới thẻ); trang chi tiết cho 1 sản phẩm B-002N kèm ảnh lớn, thông tin, nút báo giá, sản phẩm liên quan.</p>
+            <p class="qa-content"><strong>Kiến thức:</strong> 14 trang sản phẩm: san-pham.html là trang danh sách tổng; 12 trang danh mục (new-collection, banh-kem, banh-bap, cheese-cake, rau-cau, banh-cuoi, tea-break, banh-nuong, gateaux, muffin, cookies, kem); san-pham-chi-tiet.html là trang chi tiết.</p>
+            <p class="qa-example"><strong>Ví dụ trong code:</strong> <code>pages/san-pham/</code></p>
+          </div>
+        </details>
+        <details class="qa">
+          <summary><span class="q">Một thẻ sản phẩm gồm những gì?</span></summary>
+          <div class="qa-body">
+            <p class="qa-answer"><strong>Trả lời ngắn:</strong> Gồm ảnh, tên sản phẩm, mã, giá, nhãn/button; bọc trong .card.h-100 trong cột responsive; hiệu ứng hover do hover.css.</p>
+            <p class="qa-content"><strong>Kiến thức:</strong> Thẻ sản phẩm (.card.h-100): ảnh .card-img-top, tên .card-title, mã/giá, nút; wrapper col-6 col-md-4 col-lg-3; hover nhấc + zoom + đổi màu tên.</p>
+            <p class="qa-example"><strong>Ví dụ trong code:</strong> <code>pages/san-pham/*.html, assets/css/hover.css</code></p>
+          </div>
+        </details>
+        <details class="qa">
+          <summary><span class="q">Trang chi tiết sản phẩm có chức năng gì?</span></summary>
+          <div class="qa-body">
+            <p class="qa-answer"><strong>Trả lời ngắn:</strong> Hiển thị thông tin 1 sản phẩm mẫu, cho khách gửi yêu cầu báo giá/đặt hàng qua modal (form Họ tên, SĐT 10 số, email, yêu cầu), xem sản phẩm liên quan và chia sẻ bài viết.</p>
+            <p class="qa-content"><strong>Kiến thức:</strong> Chi tiết sản phẩm B-002N (Số 1): ảnh lớn, tên, mã SKU, giá, mô tả, nút mở modal báo giá #quoteModal, nút chia sẻ, 4 sản phẩm liên quan (B-013, B-009, B-008, B-007).</p>
+            <p class="qa-example"><strong>Ví dụ trong code:</strong> <code>pages/san-pham/san-pham-chi-tiet.html</code></p>
+          </div>
+        </details>
+        <details class="qa">
+          <summary><span class="q">Trang giỏ hàng có những gì? Đã tính tiền thật chưa?</span></summary>
+          <div class="qa-body">
+            <p class="qa-answer"><strong>Trả lời ngắn:</strong> Có bảng sản phẩm, nút +/- số lượng, mã giảm giá, tóm tắt đơn và nút thanh toán; các con số đang là tĩnh, chưa tính toán động vì chưa có JS/backend.</p>
+            <p class="qa-content"><strong>Kiến thức:</strong> Giỏ hàng (gio-hang.html): bảng sản phẩm trong .table-responsive (ảnh, tên, đơn giá, số lượng với input-group +/-, thành tiền, nút xóa), ô mã giảm giá, tóm tắt đơn (tạm tính, giảm giá, phí giao, tổng), ghi chú đặt bánh trước.</p>
+            <p class="qa-example"><strong>Ví dụ trong code:</strong> <code>pages/tai-khoan/gio-hang.html</code></p>
+          </div>
+        </details>
+        <details class="qa">
+          <summary><span class="q">Chức năng đăng nhập đã thật chưa? Bảo mật thế nào?</span></summary>
+          <div class="qa-body">
+            <p class="qa-answer"><strong>Trả lời ngắn:</strong> Mới là giao diện, chưa xác thực thật. Trong đồ án chỉ cần trình bày; khi triển khai thật phải có backend, băm mật khẩu, HTTPS, không lưu mật khẩu dạng văn bản.</p>
+            <p class="qa-content"><strong>Kiến thức:</strong> Đăng nhập (dang-nhap.html): form Email + Mật khẩu (có nút hiện/ẩn mật khẩu bằng inline onclick), checkbox &#x27;Lưu thông tin&#x27;, link quên mật khẩu/đăng ký, nút đăng nhập bằng Facebook/Google (giao diện).</p>
+            <p class="qa-example"><strong>Ví dụ trong code:</strong> <code>pages/tai-khoan/dang-nhap.html</code></p>
+          </div>
+        </details>
+        <details class="qa">
+          <summary><span class="q">Trang hệ thống cửa hàng có gì đặc biệt?</span></summary>
+          <div class="qa-body">
+            <p class="qa-answer"><strong>Trả lời ngắn:</strong> Là trang dài nhất (1.007 dòng, 37 thẻ cửa hàng): có select khu vực, select quận/huyện (36 phường), ô tìm tên cửa hàng (name=&#x27;mona_search&#x27;), danh sách cửa hàng; bộ lọc hiện chỉ để hiển thị, chưa có JS lọc.</p>
+            <p class="qa-content"><strong>Kiến thức:</strong> Thông tin (4 trang): giới thiệu (câu chuyện thương hiệu), hệ thống cửa hàng (bộ lọc khu vực/quận huyện + ô tìm tên, danh sách ~14 cửa hàng HCM: 96 Hàm Nghi, 282 Hai Bà Trưng, 40 Trần Hưng Đạo, 39C Cao Thắng, 316 Lê Văn Sỹ, 11 Võ Văn Ngân, 121 Lê Văn Việt, 79 Tân Sơn Nhì, 627 Nguyễn Duy Trinh, 218 Hòa Bình, 112A Tân Hương, 154 Cộng Hòa, 30 Nguyễn Gia Trí...), liên hệ (form + thông tin), tuyển dụng (tin tuyển dụng).</p>
+            <p class="qa-example"><strong>Ví dụ trong code:</strong> <code>pages/thong-tin/</code></p>
+          </div>
+        </details>
+        <details class="qa">
+          <summary><span class="q">Nhóm trang tin tức gồm gì?</span></summary>
+          <div class="qa-body">
+            <p class="qa-answer"><strong>Trả lời ngắn:</strong> Trang danh sách tin (lưới bài + phân trang) và trang chi tiết bài viết (nội dung, tác giả, ngày đăng, bài liên quan); đều dùng header/footer chung và breadcrumb.</p>
+            <p class="qa-content"><strong>Kiến thức:</strong> Tin tức (2 trang): tin-tuc.html có lưới bài viết + phân trang (pagination); tin-tuc-chi-tiet.html có bài viết mẫu (&#x27;Giáng Sinh ngọt ngào cùng bộ sưu tập bánh Một Miếng&#x27;), thông tin tác giả, thời lượng đọc, ngày đăng, tin liên quan.</p>
+            <p class="qa-example"><strong>Ví dụ trong code:</strong> <code>pages/tin-tuc/</code></p>
+          </div>
+        </details>
+        <details class="qa">
+          <summary><span class="q">Vì sao có trang chính sách?</span></summary>
+          <div class="qa-body">
+            <p class="qa-answer"><strong>Trả lời ngắn:</strong> Để tăng uy tín và minh bạch (giống website thương mại thật): nêu rõ giao hàng, bảo mật, điều khoản; cũng là yêu cầu của Bộ Công Thương khi bán hàng online.</p>
+            <p class="qa-content"><strong>Kiến thức:</strong> Chính sách (3 trang): chính sách giao hàng, bảo mật thông tin, điều khoản sử dụng — nội dung văn bản, tiêu đề Georgia, breadcrumb; liên kết ở footer.</p>
+            <p class="qa-example"><strong>Ví dụ trong code:</strong> <code>pages/chinh-sach/</code></p>
+          </div>
+        </details></div></section>
+    <section class="know-group">
+      <h3 class="know-title">8. Header, footer &amp; nhận diện <span class="count">3 câu</span></h3>
+      <div class="qa-list">
+        <details class="qa">
+          <summary><span class="q">Header có những thành phần nào?</span></summary>
+          <div class="qa-body">
+            <p class="qa-answer"><strong>Trả lời ngắn:</strong> Logo dẫn về trang chủ, ô tìm kiếm (?q=), icon giỏ hàng + tài khoản, nút CTA &#x27;Đặt bánh&#x27;, cờ ngôn ngữ; bên dưới là nút Menu mở mega menu và thanh danh mục sản phẩm; tất cả nạp từ include/header.html.</p>
+            <p class="qa-content"><strong>Kiến thức:</strong> Header 3 phần: (1) logo + form tìm kiếm + giỏ hàng (badge 0) + tài khoản + nút &#x27;Đặt bánh&#x27; + chọn ngôn ngữ; (2) nút Menu + thanh danh mục 12 loại bánh cuộn ngang; (3) mega menu xổ xuống nền bg-noti.svg.</p>
+            <p class="qa-example"><strong>Ví dụ trong code:</strong> <code>include/header.html</code></p>
+          </div>
+        </details>
+        <details class="qa">
+          <summary><span class="q">Footer có những thông tin gì?</span></summary>
+          <div class="qa-body">
+            <p class="qa-answer"><strong>Trả lời ngắn:</strong> Thông tin doanh nghiệp, hotline, mạng xã hội, chứng nhận Bộ Công Thương và bản quyền; nền đỏ #C5001D phủ ảnh bg-ft.png độ mờ 0.35 để chữ dễ đọc.</p>
+            <p class="qa-content"><strong>Kiến thức:</strong> Footer: logo MotMieng-full.png, menu phụ 8 link, thông tin Công ty cổ phần Bánh Một Miếng (MST 0311426136, địa chỉ, điện thoại, fax, email), hotline HCM 0944 630 055 / (028) 3979 7350, CSKH 0906 990 898, 4 icon mạng xã hội SVG, logo Bộ Công Thương (online.gov.vn), bản quyền + link chính sách/bản đồ.</p>
+            <p class="qa-example"><strong>Ví dụ trong code:</strong> <code>include/footer.html</code></p>
+          </div>
+        </details>
+        <details class="qa">
+          <summary><span class="q">Ảnh trong bài được tổ chức thế nào?</span></summary>
+          <div class="qa-body">
+            <p class="qa-answer"><strong>Trả lời ngắn:</strong> Chia thư mục theo vai trò: logo thương hiệu; san-pham/&lt;loai-banh&gt;/; givral/ cho banner/icon/nền; icons/ cho icon mạng xã hội. Tất cả nằm trong repo, không hotlink ảnh ngoài.</p>
+            <p class="qa-content"><strong>Kiến thức:</strong> Logo &amp; ảnh: assets/img/logo/ có nhiều size (64/128/256/512, png/webp/jpg/svg); ảnh sản phẩm trong assets/img/san-pham/ chia theo loại bánh; ảnh giao diện/banner/social trong assets/img/givral/ và assets/img/icons/.</p>
+            <p class="qa-example"><strong>Ví dụ trong code:</strong> <code>assets/img/</code></p>
+          </div>
+        </details></div></section>
+    <section class="know-group">
+      <h3 class="know-title">9. Vận hành &amp; triển khai <span class="count">4 câu</span></h3>
+      <div class="qa-list">
+        <details class="qa">
+          <summary><span class="q">Làm sao chạy website? Làm gì khi header không hiện?</span></summary>
+          <div class="qa-body">
+            <p class="qa-answer"><strong>Trả lời ngắn:</strong> Chạy python3 -m http.server trong thư mục gốc rồi mở localhost:8000. Nếu header/footer không hiện: kiểm tra đang chạy http chứ không phải file://, và kiểm tra đường dẫn 3 thẻ script cùng 2 div #site-header/#site-footer.</p>
+            <p class="qa-content"><strong>Kiến thức:</strong> Cách chạy: mở terminal tại thư mục rễ dự án, chạy &#x27;python3 -m http.server&#x27; (cổng 8000), vào http://localhost:8000 (web khách) và http://localhost:8000/admin/ (trang quản trị). Lỗi hay gặp: mở file:// thì mất header/footer; ảnh sai đường dẫn khi copy trang sang thư mục khác.</p>
+            <p class="qa-example"><strong>Ví dụ trong code:</strong> <code>README.md — phần &#x27;Chạy dự án&#x27;</code></p>
+          </div>
+        </details>
+        <details class="qa">
+          <summary><span class="q">Muốn thêm một trang mới thì làm thế nào?</span></summary>
+          <div class="qa-body">
+            <p class="qa-answer"><strong>Trả lời ngắn:</strong> Đặt file vào đúng thư mục nhóm, copy khung trang có sẵn, giữ 2 placeholder header/footer và 3 script cuối trang; main.js (hoặc admin.js) tự lo đường dẫn, không cần sửa gì thêm; thêm xong vào menu admin ở include/sidebar.html.</p>
+            <p class="qa-content"><strong>Kiến thức:</strong> Thêm trang mới (web khách hay admin): copy khung 1 trang cùng thư mục → sửa &lt;main&gt; → giữ 2 div #site-header/#site-footer (admin: #adminSidebar/#adminMobileSidebar/#adminTopbar) → giữ đúng 3 thẻ script cuối trang (Popper → Bootstrap → main.js hoặc admin.js với đường dẫn tương ứng).</p>
+            <p class="qa-example"><strong>Ví dụ trong code:</strong> <code>README.md — &#x27;Thêm trang mới&#x27;</code></p>
+          </div>
+        </details>
+        <details class="qa">
+          <summary><span class="q">Nhóm kiểm thử website thế nào? Có dùng tool tự động không?</span></summary>
+          <div class="qa-body">
+            <p class="qa-answer"><strong>Trả lời ngắn:</strong> Nhóm kiểm thử tay theo checklist (mở từng trang, bấm link, thu nhỏ cửa sổ, xem console) kết hợp script Node đọc Chrome DevTools Protocol để đo scrollWidth/clientWidth, kiểm link/ảnh cho 35 trang admin; không dùng framework test tự động vì đồ án HTML tĩnh quy mô nhỏ; có dùng Git để quản lý phiên bản.</p>
+            <p class="qa-content"><strong>Kiến thức:</strong> Kiểm thử: rà soát 65 file HTML trên desktop lẫn kích thước nhỏ (responsive), kiểm tra link chết, ảnh lỗi, thứ tự script, chế độ chạy local server; 35 trang admin đo tràn ngang bằng CDP ở 5 kích thước (0 tràn); repo có 26 commit, nhánh main, .gitignore loại ._*, .DS_Store.</p>
+            <p class="qa-example"><strong>Ví dụ trong code:</strong> <code>git log, .gitignore</code></p>
+          </div>
+        </details>
+        <details class="qa">
+          <summary><span class="q">Điểm hạn chế và hướng phát triển của đồ án?</span></summary>
+          <div class="qa-body">
+            <p class="qa-answer"><strong>Trả lời ngắn:</strong> Hạn chế: chưa có xử lý phía server (đăng nhập, giỏ hàng, thanh toán), tìm kiếm/lọc mới là giao diện, ảnh chưa nén. Hướng phát triển: thêm backend + CSDL, dùng localStorage cho giỏ hàng, nén ảnh, tách CSS, thêm SEO/meta description.</p>
+            <p class="qa-content"><strong>Kiến thức:</strong> Giới hạn hiện tại: chưa có backend/CSDL (cả admin), chưa đăng nhập thật, giỏ hàng chưa lưu, tìm kiếm/lọc chưa chạy, admin và số liệu chỉ là mẫu, ảnh nặng (125MB). Hướng phát triển: thêm backend/PHP hoặc Firebase, giỏ hàng localStorage, tối ưu ảnh WebP, chuyển inline style sang CSS biến.</p>
+            <p class="qa-example"><strong>Ví dụ trong code:</strong> <code>toàn bộ dự án</code></p>
+          </div>
+        </details></div></section>
+    <section class="know-group">
+      <h3 class="know-title">10. Phân công &amp; báo cáo <span class="count">4 câu</span></h3>
+      <div class="qa-list">
+        <details class="qa">
+          <summary><span class="q">Nhóm phân công thế nào? Mỗi bạn làm gì?</span></summary>
+          <div class="qa-body">
+            <p class="qa-answer"><strong>Trả lời ngắn:</strong> Bình làm code chính: khung dùng chung, trang chính web khách và toàn bộ trang quản trị. Oanh phụ trách chính các trang phụ (9 trang thông tin/tin tức/chính sách); Thư và Uyên code ít (2 trang nhỏ mỗi người) để phụ Oanh, dành nhiều thời gian cho 3 chương báo cáo mỗi người.</p>
+            <p class="qa-content"><strong>Kiến thức:</strong> Phân công: Lê Thanh Bình — code chính toàn bộ khung, trang chủ, 14 trang sản phẩm, giỏ hàng/đăng nhập và 35 trang admin + rà soát; Lê Thị Kiều Oanh — trưởng nhóm trang phụ (5 trang nặng, ~2.140 dòng) + điều phối + 2 chương báo cáo; Trần Ngọc Anh Thư — 2 trang chính sách + 3 chương báo cáo; Lê Uyên — 2 trang nhỏ + ảnh + 3 chương báo cáo, slide, demo.</p>
+            <p class="qa-example"><strong>Ví dụ trong code:</strong> <code>Sheet &#x27;Phân công công việc&#x27; trong file này</code></p>
+          </div>
+        </details>
+        <details class="qa">
+          <summary><span class="q">Báo cáo đồ án gồm những chương nào?</span></summary>
+          <div class="qa-body">
+            <p class="qa-answer"><strong>Trả lời ngắn:</strong> Báo cáo gồm 7 chương: Mở đầu (Thư); Phân tích hệ thống (Thư); Kỹ thuật nền tảng (Oanh); Giao diện &amp; thương hiệu (Oanh); Trang quản trị (Uyên); Kiểm thử (Thư); Hạn chế — hướng phát triển (Uyên); Uyên tổng hợp, làm slide và demo. Nội dung lấy từ 2 sheet trong file này.</p>
+            <p class="qa-content"><strong>Kiến thức:</strong> Cấu trúc báo cáo đề xuất: Chương 1 Mở đầu → Chương 2 Phân tích hệ thống &amp; cấu trúc mã nguồn (65 file HTML, 2 khối web khách + admin) → Chương 3 Kỹ thuật nền tảng (include, main.js, admin.js, CSS) → Chương 4 Thiết kế giao diện Bootstrap &amp; thương hiệu → Chương 5 Trang quản trị (35 trang admin) → Chương 6 Kiểm thử &amp; đánh giá → Chương 7 Hạn chế &amp; hướng phát triển → Tài liệu tham khảo.</p>
+            <p class="qa-example"><strong>Ví dụ trong code:</strong> <code>Sheet &#x27;Tổng hợp kiến thức&#x27; + &#x27;Phân công công việc&#x27;</code></p>
+          </div>
+        </details>
+        <details class="qa">
+          <summary><span class="q">DOMContentLoaded là gì? Khác window.onload thế nào?</span></summary>
+          <div class="qa-body">
+            <p class="qa-answer"><strong>Trả lời ngắn:</strong> DOMContentLoaded bắn khi HTML được phân tích xong, chưa cần ảnh/CSS tải hết; window.onload đợi cả ảnh và style. main.js và admin.js đều dùng DOMContentLoaded để sớm có placeholder (#site-header/#site-footer hoặc #adminSidebar/#adminTopbar) rồi nạp partial ngay, không phải chờ ảnh nặng.</p>
+            <p class="qa-content"><strong>Kiến thức:</strong> Câu hỏi bảo vệ thường gặp ngoài từng mục: &#x27;Bootstrap là gì?&#x27;, &#x27;DOMContentLoaded là gì?&#x27;, &#x27;innerHTML khác textContent?&#x27;, &#x27;fetch khác XMLHttpRequest?&#x27;, &#x27;CORS là gì?&#x27;, &#x27;mục đích của href/src/action?&#x27;, &#x27;CSS inline vs stylesheet?&#x27;, &#x27;Git dùng để làm gì?&#x27;.</p>
+            <p class="qa-example"><strong>Ví dụ trong code:</strong> <code>cả nhóm</code></p>
+          </div>
+        </details>
+        <details class="qa">
+          <summary><span class="q">Giải thích &#x27;responsive&#x27;, &#x27;CDN&#x27;, &#x27;include&#x27; cho người không chuyên?</span></summary>
+          <div class="qa-body">
+            <p class="qa-answer"><strong>Trả lời ngắn:</strong> Responsive: giao diện tự co giãn theo kích thước màn hình. CDN: máy chủ lưu sẵn thư viện để website nhúng đường dẫn tải nhanh. Include: đưa cùng một đoạn HTML dùng chung vào nhiều trang thay vì chép lại.</p>
+            <p class="qa-content"><strong>Kiến thức:</strong> thuật ngữ cần nhớ: HTML tĩnh, partial/include, DOM, responsive, breakpoint, component/utility của Bootstrap, CDN, CORS, fetch, innerHTML, tệp JS/CSS nguồn, Git commit, SKU, breadcrumb, CTA, offcanvas, sidebar/topbar, CDP.</p>
+            <p class="qa-example"><strong>Ví dụ trong code:</strong> <code>toàn bộ</code></p>
+          </div>
+        </details></div></section>
+    <section class="know-group">
+      <h3 class="know-title">11. Trang quản trị (admin) <span class="count">9 câu</span></h3>
+      <div class="qa-list">
+        <details class="qa">
+          <summary><span class="q">Trang quản trị có bao nhiêu trang? Gồm những nhóm nào?</span></summary>
+          <div class="qa-body">
+            <p class="qa-answer"><strong>Trả lời ngắn:</strong> 35 trang (Dashboard + Đăng nhập + 33 trang pages): tổng quan; bán hàng (Orders, Order Detail, Customers, Customer Detail, Reviews); sản phẩm (Products, Product Detail, Categories, 12 trang danh mục bánh); nội dung &amp; cửa hàng (News, News Detail, Banners, Policies, Liên hệ, Stores, Store Detail); hệ thống (Users, Roles, Profile, Notifications, Search, Settings).</p>
+            <p class="qa-content"><strong>Kiến thức:</strong> Khối admin/ gồm 37 file HTML: admin/index.html (Dashboard 388 dòng), admin/dang-nhap.html (109), 33 trang trong admin/pages/, 2 partial admin/include/sidebar.html (89 dòng) + topbar.html (68 dòng); tổng 14.379 dòng HTML + admin.js 120, login.js 41, admin.css 81 dòng; dùng chung ảnh/CSS Bootstrap với web khách nhưng đường dẫn trỏ SITE_ROOT.</p>
+            <p class="qa-example"><strong>Ví dụ trong code:</strong> <code>admin/index.html, admin/include/, admin/assets/</code></p>
+          </div>
+        </details>
+        <details class="qa">
+          <summary><span class="q">Bố cục trang quản trị như thế nào? Menu mobile hoạt động sao?</span></summary>
+          <div class="qa-body">
+            <p class="qa-answer"><strong>Trả lời ngắn:</strong> Dùng d-lg-flex + sidebar #adminSidebar (hiện từ 992px) và offcanvas #adminSidebarOffcanvas cho màn nhỏ; nút bi-list ở topbar có data-bs-toggle=&#x27;offcanvas&#x27; data-bs-target=&#x27;#adminSidebarOffcanvas&#x27;; trên mobile sidebar ẩn hẳn để bảng rộng không bị tràn.</p>
+            <p class="qa-content"><strong>Kiến thức:</strong> Bố cục 2 cột: sidebar tối #240B12 (264px, sticky vh-100, nav-pills) + cột phải flex-grow-1 (topbar sticky-top, breadcrumb, main). Sidebar desktop #adminSidebar chỉ hiện từ lg (d-none d-lg-block); mobile dùng offcanvas #adminSidebarOffcanvas (offcanvas-start) mở bằng nút bi-list d-lg-none ở topbar.</p>
+            <p class="qa-example"><strong>Ví dụ trong code:</strong> <code>admin/index.html, admin/include/sidebar.html, admin/include/topbar.html</code></p>
+          </div>
+        </details>
+        <details class="qa">
+          <summary><span class="q">admin.js khác main.js thế nào? Vì sao cần ADMIN_BASE và SITE_ROOT?</span></summary>
+          <div class="qa-body">
+            <p class="qa-answer"><strong>Trả lời ngắn:</strong> Vì admin nằm trong thư mục con và có thêm 1 cấp pages/: ADMIN_BASE là gốc admin (link nội bộ admin/pages/*, include/*), SITE_ROOT là gốc repo (assets/img, assets/css của site). main.js chỉ có BASE_PATH nên admin viết riêng admin.js; cách làm vẫn là fetch partial + innerHTML.</p>
+            <p class="qa-content"><strong>Kiến thức:</strong> admin.js xác định ADMIN_BASE (&#x27;&#x27; ở admin/index.html hay &#x27;../&#x27; ở admin/pages/*) và SITE_ROOT = ADMIN_BASE + &#x27;../&#x27; từ src của thẻ script; loadAdminPartial() fetch partial rồi normalizeAdminPaths(): assets/... → SITE_ROOT + ..., pages/|index.html|dang-nhap.html → ADMIN_BASE + ...; data-site-href để trỏ ra web khách; style url(...) cũng được ghép tiền tố.</p>
+            <p class="qa-example"><strong>Ví dụ trong code:</strong> <code>admin/assets/js/admin.js — ADMIN_BASE, SITE_ROOT, normalizeAdminPaths(), loadAdminPartial()</code></p>
+          </div>
+        </details>
+        <details class="qa">
+          <summary><span class="q">Vì sao phải thêm tiền tố m- cho id sidebar mobile? Trùng id thì sao?</span></summary>
+          <div class="qa-body">
+            <p class="qa-answer"><strong>Trả lời ngắn:</strong> Vì cùng một file sidebar.html được nạp 2 lần vào 2 vùng khác nhau; nếu giữ nguyên id, data-bs-target/aria-controls sẽ trỏ nhầm hoặc trùng id. prefixSidebarIds đổi id, href, data-bs-target, aria-controls của bản mobile; mục active được đánh dấu theo tên file cuối của đường dẫn hiện tại.</p>
+            <p class="qa-content"><strong>Kiến thức:</strong> prefixSidebarIds(target, &#x27;m-&#x27;): bản mobile của sidebar là cùng nội dung nạp lần 2 nên được đổi hết id thêm tiền tố &#x27;m-&#x27; (và cả data-bs-target/href/aria-controls) để không trùng id với bản desktop; highlightActiveNav() so tên file cuối của URL với href để gắn class active fw-semibold, nền #C5001D, chữ trắng, aria-current=&#x27;page&#x27;.</p>
+            <p class="qa-example"><strong>Ví dụ trong code:</strong> <code>admin/assets/js/admin.js — prefixSidebarIds(), highlightActiveNav()</code></p>
+          </div>
+        </details>
+        <details class="qa">
+          <summary><span class="q">Trang quản trị dùng những thành phần Bootstrap nào? Dữ liệu có thật không?</span></summary>
+          <div class="qa-body">
+            <p class="qa-answer"><strong>Trả lời ngắn:</strong> Dùng grid, card, badge, dropdown, offcanvas, modal, table, progress, form, pagination, breadcrumb, tabs. Dữ liệu trong admin là mẫu (số liệu, sản phẩm, đơn hàng) vì đồ án không có CSDL; CRUD chỉ là giao diện: nút Sửa/Xóa mở modal rồi không lưu đi đâu.</p>
+            <p class="qa-content"><strong>Kiến thức:</strong> Màu &amp; thành phần admin: sidebar #240B12, mục đang xem nền #C5001D chữ trắng; nền trang bg-light; card bg-white border-0 shadow-sm; 4 thẻ số liệu col-6 col-xl-3; biểu đồ doanh thu bằng .progress; bảng .table-hover + ảnh thumbnail rounded; form lọc, ô search input-group, badge thông báo, modal #deleteModal (xóa), dropdown tài khoản; dữ liệu demo: 237 sản phẩm trong 12 danh mục bánh.</p>
+            <p class="qa-example"><strong>Ví dụ trong code:</strong> <code>admin/pages/products.html, admin/pages/san-pham-*.html, admin/index.html</code></p>
+          </div>
+        </details>
+        <details class="qa">
+          <summary><span class="q">Đăng nhập admin có bảo mật không? Vì sao để ai cũng vào được?</span></summary>
+          <div class="qa-body">
+            <p class="qa-answer"><strong>Trả lời ngắn:</strong> Là giao diện demo, không ràng buộc tài khoản: login.js chặn submit, hiện spinner rồi điều hướng sang index.html. Nếu làm thật cần backend xác thực, mật khẩu băm (bcrypt), session/cookie, HTTPS, phân quyền; nút Đăng xuất trỏ về trang đăng nhập.</p>
+            <p class="qa-content"><strong>Kiến thức:</strong> Đăng nhập admin: form #loginForm trong dang-nhap.html; login.js không kiểm tra tài khoản (để trống vẫn vào), submit bị chặn preventDefault(), hiện spinner 400ms rồi chuyển sang index.html; nút bi-eye/bi-eye-slash đổi type password↔text; có ghi chú vì sao để mở: đồ án chỉ làm giao diện, không có backend để xác thực.</p>
+            <p class="qa-example"><strong>Ví dụ trong code:</strong> <code>admin/dang-nhap.html, admin/assets/js/login.js</code></p>
+          </div>
+        </details>
+        <details class="qa">
+          <summary><span class="q">Vì sao admin.css không viết layout? Thanh cuộn tùy chỉnh thế nào?</span></summary>
+          <div class="qa-body">
+            <p class="qa-answer"><strong>Trả lời ngắn:</strong> Giữ quy ước 100% Bootstrap cho bố cục/màu bằng utility + inline style, admin.css chỉ có hiệu ứng hover và thanh cuộn; mọi layout vẫn là class Bootstrap. Thanh cuộn dùng ::-webkit-scrollbar và * { scrollbar-width: thin; scrollbar-color: ... }.</p>
+            <p class="qa-content"><strong>Kiến thức:</strong> admin.css chỉ chứa hover + thanh cuộn theo đúng quy ước dự án: #adminSidebar .nav-link:hover nền trắng mờ 14%, icon dịch 2px; .table .btn:hover nhấc -1px + bóng đỏ nhạt; dòng .table-hover nền #FFF3E6; .card.shadow-sm:hover nhấc -2px; ảnh thumbnail scale 1.08; ::-webkit-scrollbar 8px màu #C5001D trên nền #FFF3E6 + scrollbar-color cho Firefox.</p>
+            <p class="qa-example"><strong>Ví dụ trong code:</strong> <code>admin/assets/css/admin.css</code></p>
+          </div>
+        </details>
+        <details class="qa">
+          <summary><span class="q">Nhóm kiểm thử admin thế nào? Có dùng công cụ tự động không?</span></summary>
+          <div class="qa-body">
+            <p class="qa-answer"><strong>Trả lời ngắn:</strong> Có: dùng Chrome DevTools Protocol chạy script Node đo tràn ngang ở 5 kích thước, kiểm link/ảnh/sidebar active; ngoài ra kiểm thủ công bằng cách resize cửa sổ. Không có framework test chuyên nghiệp vì đây là HTML tĩnh.</p>
+            <p class="qa-content"><strong>Kiến thức:</strong> Kiểm thử giao diện admin: 35 trang × 5 kích thước (320/375/768/1024/1440) đo bằng CDP trên Chrome: documentElement.scrollWidth &lt;= clientWidth (0 trang tràn ngang); kiểm tra 0 link chết, 0 ảnh lỗi, sidebar active đúng trên từng trang, badge thông báo không bị menu tài khoản che (thêm me-2), 19 trang lọc và 14 hàng nút được đổi flex-wrap.</p>
+            <p class="qa-example"><strong>Ví dụ trong code:</strong> <code>admin/** — kiểm thử bằng Node WebSocket CDP cổng 18802</code></p>
+          </div>
+        </details>
+        <details class="qa">
+          <summary><span class="q">Trang quản trị đã hoạt động thật chưa? Muốn thành sản phẩm thật cần gì?</span></summary>
+          <div class="qa-body">
+            <p class="qa-answer"><strong>Trả lời ngắn:</strong> Chưa — chỉ là giao diện mẫu chỉnh chu như thật: dữ liệu nhập tay, nút bấm không gọi API. Muốn thành thật cần backend + CSDL + xác thực + phân quyền, khi đó các bảng/modal hiện có chỉ cần nối AJAX vào API.</p>
+            <p class="qa-content"><strong>Kiến thức:</strong> Giới hạn của admin: không có CSDL/backend, form và bảng không lưu dữ liệu, tìm kiếm/lọc/phân trang chỉ là giao diện, đăng nhập không xác thực; hướng phát triển: nối API (PHP/Node), CSDL MySQL/Firebase, phân quyền theo vai trò, upload ảnh, thông báo thật.</p>
+            <p class="qa-example"><strong>Ví dụ trong code:</strong> <code>admin/** — README.md mục &#x27;Trang quản trị&#x27;</code></p>
+          </div>
+        </details></div></section>
+    <p class="empty" id="emptyMsg" style="display:none">Không tìm thấy câu hỏi nào khớp.</p>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Một Miếng — Phân công &amp; Kiến thức · tổng hợp từ file <code>MotMieng-PhanCong-KienThuc.xlsx</code></span>
+    <span>15 đầu việc · 66 câu hỏi</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // tabs
+  var btns = document.querySelectorAll('.tab-btn');
+  var tabs = document.querySelectorAll('.tab');
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      btns.forEach(function (x) { x.classList.remove('active'); });
+      tabs.forEach(function (t) { t.classList.remove('active'); });
+      b.classList.add('active');
+      var el = document.getElementById('tab-' + b.dataset.tab);
+      if (el) el.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
+
+  // member filter
+  var workItems = document.querySelectorAll('.task');
+  var currentMember = 'all';
+  function applyMember() {
+    var n = 0;
+    workItems.forEach(function (el) {
+      var ok = currentMember === 'all' || el.dataset.member === currentMember;
+      el.style.display = ok ? '' : 'none';
+      if (ok) n++;
+    });
+    var empty = document.getElementById('emptyMsg');
+    if (empty) empty.style.display = n ? 'none' : '';
+  }
+  document.querySelectorAll('#memberFilter .pill').forEach(function (p) {
+    p.addEventListener('click', function () {
+      document.querySelectorAll('#memberFilter .pill').forEach(function (x) { x.classList.remove('active'); });
+      p.classList.add('active');
+      currentMember = p.dataset.member;
+      applyMember();
+      applySearch();
+    });
+  });
+
+  // search (both tabs, simple text filter)
+  var input = document.getElementById('searchInput');
+  function applySearch() {
+    if (!input) return;
+    var q = (input.value || '').trim().toLowerCase();
+    // tasks
+    var visible = 0;
+    workItems.forEach(function (el) {
+      var base = (currentMember === 'all' || el.dataset.member === currentMember);
+      if (!base) { el.style.display = 'none'; return; }
+      var ok = !q || el.textContent.toLowerCase().indexOf(q) !== -1;
+      el.style.display = ok ? '' : 'none';
+      if (ok) visible++;
+    });
+    // knowledge
+    var kVisible = 0;
+    document.querySelectorAll('.know-group').forEach(function (grp) {
+      var any = false;
+      grp.querySelectorAll('.qa').forEach(function (qa) {
+        var ok = !q || qa.textContent.toLowerCase().indexOf(q) !== -1;
+        qa.style.display = ok ? '' : 'none';
+        if (ok) { any = true; kVisible++; }
+        if (ok && q) qa.open = true;
+      });
+      grp.style.display = any ? '' : 'none';
+    });
+    var empty = document.getElementById('emptyMsg');
+    var activeTab = document.querySelector('.tab.active');
+    if (activeTab && activeTab.id === 'tab-tasks') {
+      if (empty) empty.style.display = visible ? 'none' : '';
+      var emptyK = document.getElementById('emptyMsg');
+    } else {
+      if (empty) empty.style.display = kVisible ? 'none' : '';
+    }
+  }
+  if (input) {
+    input.addEventListener('input', applySearch);
+  }
+})();
+</script>
+</body>
+</html>
